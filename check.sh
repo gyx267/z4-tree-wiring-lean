@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+export LEAN_PATH="$tmp"
+lean="${LEAN_BIN:-lean}"
+"$lean" --version
+for f in ExactWireLower ArithmeticAssembly ArithmeticStar ArithmeticRecursiveTree ArithmeticTreeCoordinates ArithmeticMatrixCoordinates ArithmeticLinearMatrix ArithmeticResidue4Smith ArithmeticResidue4TreeUpper ArithmeticResidue4PositiveTree ArithmeticResidue4TypedExact ArithmeticTreeCoherentRoutes ArithmeticAddressTree ArithmeticTreeFlatBlocks ArithmeticTreeWireLabels ArithmeticTreePhysicalPorts ArithmeticShapeAddresses ArithmeticAddressCuts ArithmeticAddressParentBridge ArithmeticTypedRegistry ArithmeticWireCatalog ArithmeticCanonicalRegistration ArithmeticAddressOrdered ArithmeticCatalogCost ArithmeticCanonicalRoutedLower ArithmeticTreeFocus ArithmeticFocusPositions ArithmeticFocusPhysicalAgreement ArithmeticFocusDimensions ArithmeticFocusRowTransport ArithmeticFocusRank ArithmeticRoutedZ4Optimum ArithmeticStaticCoefficients ArithmeticUniformRegistration ArithmeticStaticRegistry ArithmeticUniformRegistryCorrect ArithmeticUniformRoutedOptimum ArithmeticSingletonSubdivision ArithmeticSubdivisionAddresses ArithmeticSubdivisionMetric ArithmeticSubdivisionRoutedLower ArithmeticSubdivisionRegistry ArithmeticSubdivisionOptimum ArithmeticSubdivisionRank ArithmeticRationalScaling ArithmeticRationalSubdivision; do
+  "$lean" -DwarningAsError=true -o "$tmp/$f.olean" "$f.lean"
+done

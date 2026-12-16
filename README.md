@@ -1,2 +1,63 @@
-# z4-tree-wiring-lean
-AI-generated Lean 4 formalization of exact minimum wiring cost over Z/4 on finite rationally weighted trees.
+# Exact Z/4 wire-network optimum on rationally weighted subdivisions
+
+**AI disclosure.** AI agents developed the mathematical argument, wrote the
+Lean formalization, and performed the independent review and clean rebuild.
+This is not a claim of human peer review, publication priority, or a solution
+to general arithmetic tensor geometry.
+
+
+Lean 4.19.0, core/Std only. The endpoint is
+`AddressTree.Subdivision.z4_uniform_rational_subdivision_optimum`
+in `ArithmeticRationalSubdivision.lean`.
+
+For each finite numbered rooted tree with positive physical dimensions
+and each tensor over Z/4, choose a finite subdivision of each original
+edge and assign arbitrary nonnegative rational lengths to the pieces.
+The length of each original edge is derived as the sum of its pieces.
+The original tensor extends to the refined vertex set by giving inserted
+vertices singleton physical ports. One ordinary registry on stretched
+original direct wires attains the exact cost, and every competing
+ordinary local-factor registry realizing that tensor on the same refined
+tree costs at least as much. Competitor wire ends may be at any original
+or inserted vertex; wire lists are finite and duplicate-free with
+positive dimensions. The competitor topology is otherwise unrestricted.
+
+The comparison is an exact product of natural powers after clearing a
+positive common denominator. The very same attaining registry works
+under every equivalent fraction representation and every positive
+common clearing scale. Both the original-edge rank product and the
+refined-edge product agree with its cost. Per original edge the rank is
+the exact minimal number of generators of the cut-row span.
+`scaled_original_subdivision_sum` verifies that the recomputed original
+lengths are scaled versions of the same rational sums.
+`joint_scaled_subdivision_sum` verifies compatibility when original
+fractions are supplied independently and equal those sums.
+
+The theorem does not formalize real logarithms, arbitrary real lengths,
+competitor sites off the compared tree, general moduli, or asymptotic
+claims. It applies to each finite specified rational-weight subdivision;
+it does not impose a bound on the number of inserted sites.
+
+Replay:
+```sh
+sha256sum -c SHA256SUMS
+LEAN_BIN=/path/to/lean-4.19.0/bin/lean bash check.sh
+```
+The checker builds in a fresh temporary olean directory, with warnings
+as errors. The independently audited integer subdivision bundle is
+carried byte-for-byte unchanged. The rational scaling module is copied
+unchanged from the separately audited rational uniform optimum bundle.
+
+
+## Background
+
+- [Arithmetic Tensor Geometry](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex)
+- [Oseledets, Tensor-Train Decomposition](https://doi.org/10.1137/090752286)
+- [Grasedyck and Hackbusch, An Introduction to Hierarchical (H-) Rank and TT-Rank of Tensors with Examples](https://doi.org/10.2478/cmam-2011-0016)
+
+The public README adds attribution and scope notes. The 46 Lean source
+modules, toolchain pin, and replay script are unchanged from the independently
+checked bundle (archive SHA-256:
+`59857f37f8e39c7d4efff2b5e41c4d273afcf0676debd7d384505a25b82667c8`).
+The endpoint's axiom check reports only `propext`, `Classical.choice`, and
+`Quot.sound`.
