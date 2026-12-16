@@ -6,6 +6,17 @@ This is not a claim of human peer review, publication priority, or a solution
 to general arithmetic tensor geometry.
 
 
+## Extension to real edge lengths
+
+The [independently replayed real-length extension](real-lengths/REPLAY.md)
+proves exact optimality for arbitrary nonnegative real edge lengths
+using actual natural logarithms. For each fixed finite subdivision, a single
+registry is optimal simultaneously for all length assignments and admissible
+competitors. The extension uses pinned mathlib in addition to Lean 4.19.0.
+The original rational result below remains core/Std-only.
+
+## Original rational-length theorem
+
 Lean 4.19.0, core/Std only. The endpoint is
 `AddressTree.Subdivision.z4_uniform_rational_subdivision_optimum`
 in `ArithmeticRationalSubdivision.lean`.

@@ -1,0 +1,6 @@
+lean_version 4.19.0
+lean_commit 6caaee842e94
+mathlib_version v4.19.0
+mathlib_commit c44e0c8ee63ca166450922a373c7409c5d26b00b
+mathlib_lake_manifest_git_blob 92a8049abc1f1b43ae2b4a6605616034f0dd2682
+base_proof_commit 95c05ca1e6077953db7ffba620c9ce60e1cbfaba
