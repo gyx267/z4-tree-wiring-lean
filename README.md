@@ -6,6 +6,14 @@ This is not a claim of human peer review, publication priority, or a solution
 to general arithmetic tensor geometry.
 
 
+## Extension to prime-power moduli
+
+The [independently replayed prime-power extension](prime-power/REPLAY.md)
+proves exact attainment and optimality for every prime-power modulus and
+every nonnegative rational assignment of segment lengths to a fixed
+finite on-tree subdivision. It does not assert arbitrary moduli or extend
+this prime-power result to real lengths. It uses only Lean 4.19.0 core/Std.
+
 ## Extension to real edge lengths
 
 The [independently replayed real-length extension](real-lengths/REPLAY.md)
