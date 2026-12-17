@@ -6,6 +6,23 @@ This is not a claim of human peer review, publication priority, or a solution
 to general arithmetic tensor geometry.
 
 
+## All positive moduli and real edge lengths
+
+The [independently replayed Lean development](all-moduli-real/REPRODUCE.md)
+proves the exact wire-cost minimum over Z/m for every positive integer m.
+For each fixed finite subdivision **D**, one exact realizing registry is
+optimal for every nonnegative real assignment of segment lengths. Rival
+wire endpoints must be vertices of that same refined tree, including
+inserted vertices. The result does not cover off-tree endpoints or claim
+one registry works across all subdivisions.
+
+The replay rebuilt 66 project modules with warnings treated as errors using
+Lean 4.19.0 and pinned mathlib. This AI-developed extension is a scoped
+formalization, not a claim to priority. See its [mathematical context and
+attribution](all-moduli-real/REPRODUCE.md#mathematical-context) for Huang's
+*Arithmetic Tensor Fields* (Theorems 3.3 and 3.7), Ye–Lim's tree-rank work,
+and *Arithmetic Tensor Geometry*.
+
 ## Extension to prime-power moduli
 
 The [independently replayed prime-power extension](prime-power/REPLAY.md)

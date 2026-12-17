@@ -1,0 +1,7 @@
+import ArithmeticResidueNAllModuliRealOptimum
+import ArithmeticResidueNAllModuliOptimum
+#print AddressTree.Subdivision.ModRouting.realWireCost
+#print AddressTree.Subdivision.ModRouting.all_moduli_uniform_real_subdivision_optimum
+#print axioms AddressTree.Subdivision.ModRouting.all_moduli_uniform_real_subdivision_optimum
+#print axioms AddressTree.Subdivision.ModRouting.all_moduli_uniform_rational_subdivision_optimum
+#print axioms ArithmeticWire.residueN_freeSplit_all

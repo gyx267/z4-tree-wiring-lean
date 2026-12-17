@@ -1,0 +1,67 @@
+def AddressTree.Subdivision.ModRouting.realWireCost : {W : Type} →
+  (W → AddressTree.Address × AddressTree.Address) → (W → ℕ) → List W → (AddressTree.Address → ℝ) → ℝ :=
+fun {W} ends dim wires len =>
+  AddressTree.Subdivision.ModRouting.realSum
+    (fun w =>
+      Real.log ↑(dim w) * AddressTree.Subdivision.ModRouting.realSum len (AddressTree.simplePath (ends w).1 (ends w).2))
+    wires
+theorem AddressTree.Subdivision.ModRouting.all_moduli_uniform_real_subdivision_optimum : ∀ {mm loc : ℕ} {ds : List ℕ}
+  (ss : ArithmeticAssembly.Recursive.Shapes ds) (posRoot : 0 < loc)
+  (pos : ArithmeticAssembly.Recursive.PositiveShapes ss) (T : Fin loc → ArithmeticAssembly.Coords ds → Fin (mm + 1))
+  (D : AddressTree.Address → ℕ),
+  let shape := ArithmeticAssembly.Recursive.Shape.mk loc ss;
+  let oldTree := ArithmeticAssembly.Recursive.canonicalAddressTree shape;
+  let tree := AddressTree.Subdivision.subdividedTree oldTree D;
+  let dims := AddressTree.Subdivision.extDims D (ArithmeticAssembly.Recursive.addressDimensions shape);
+  let physical :=
+    ArithmeticAssembly.Recursive.ModRouting.canonicalTarget shape
+      (ArithmeticAssembly.Recursive.ModRouting.rootEntries T);
+  let tensor := AddressTree.Subdivision.extTargetN D physical;
+  let attainingEnds := AddressTree.Subdivision.stretchEnds D (ArithmeticAssembly.Recursive.safeDirectEnds oldTree);
+  ∃ rk wd C,
+    (∀ e ∈ oldTree.edges, wd e = max 1 (rk e)) ∧
+      (∀ e ∈ oldTree.edges, 1 ≤ wd e) ∧
+        (∀ (w : AddressTree.Address), (attainingEnds w).1 ∈ tree.vertices ∧ (attainingEnds w).2 ∈ tree.vertices) ∧
+          (∀ (x : (v : AddressTree.Address) → Fin (dims v)),
+              ArithmeticWire.registryEntry (ArithmeticWire.residueNOps mm) 1 attainingEnds wd tree.vertices
+                  oldTree.edges (fun x => 0) C x =
+                tensor x) ∧
+            (∀ (e : AddressTree.Address) (k : ℕ),
+                ArithmeticWire.HasSmallSpan (ArithmeticWire.columnOps (ArithmeticWire.residueNOps mm)) k
+                    (AddressTree.Subdivision.geometricRowsN
+                      (↑(ArithmeticAssembly.Recursive.canonicalAddressLabels shape)) physical
+                      (ArithmeticAssembly.Recursive.defaultPhysical shape ⋯) e) ↔
+                  rk e ≤ k) ∧
+              ∀ (len : AddressTree.Address → ℝ),
+                (∀ s ∈ tree.edges, 0 ≤ len s) →
+                  let opt :=
+                    AddressTree.Subdivision.ModRouting.realSum
+                      (fun s => len s * Real.log ↑(max 1 (rk (AddressTree.Subdivision.eraseZeros s)))) tree.edges;
+                  opt =
+                      AddressTree.Subdivision.ModRouting.realSum
+                        (fun e =>
+                          AddressTree.Subdivision.ModRouting.realSum len (AddressTree.Subdivision.edgeSegments D e) *
+                            Real.log ↑(max 1 (rk e)))
+                        oldTree.edges ∧
+                    AddressTree.Subdivision.ModRouting.realWireCost attainingEnds wd oldTree.edges len = opt ∧
+                      ∀ {W : Type} [inst : DecidableEq W] (ends : W → AddressTree.Address × AddressTree.Address)
+                        (otherDim : W → ℕ) (wires : List W),
+                        wires.Nodup →
+                          ∀ (env : W → ℕ) (other : (v : AddressTree.Address) → Fin (dims v) → (W → ℕ) → Fin (mm + 1)),
+                            (∀ (w : W), (ends w).1 ∈ tree.vertices ∧ (ends w).2 ∈ tree.vertices) →
+                              (∀ w ∈ wires, 1 ≤ otherDim w) →
+                                (∀ (x : (v : AddressTree.Address) → Fin (dims v)),
+                                    ArithmeticWire.registryEntry (ArithmeticWire.residueNOps mm) 1 ends otherDim
+                                        tree.vertices wires env other x =
+                                      tensor x) →
+                                  opt ≤ AddressTree.Subdivision.ModRouting.realWireCost ends otherDim wires len :=
+fun {mm loc} {ds} ss posRoot pos T D =>
+  AddressTree.Subdivision.ModRouting.uniform_real_subdivision_optimum (ArithmeticWire.residueN_freeSplit_all mm) ss
+    posRoot pos T D
+'AddressTree.Subdivision.ModRouting.all_moduli_uniform_real_subdivision_optimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AddressTree.Subdivision.ModRouting.all_moduli_uniform_rational_subdivision_optimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithmeticWire.residueN_freeSplit_all' depends on axioms: [propext, Classical.choice, Quot.sound]

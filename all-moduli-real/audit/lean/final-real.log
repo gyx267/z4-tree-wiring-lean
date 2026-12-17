@@ -1,0 +1,3 @@
+'AddressTree.Subdivision.ModRouting.all_moduli_uniform_real_subdivision_optimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
