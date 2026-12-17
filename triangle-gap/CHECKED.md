@@ -1,0 +1,9 @@
+# Verification and reproducibility
+
+- Lean **4.19.0**: 6caaee842e9495688c1567e78c0e68dbb96942aa.
+- Mathlib **v4.19.0**: c44e0c8ee63ca166450922a373c7409c5d26b00b. Exact dependency commits are checked against the pinned Mathlib manifest. Prebuilt dependencies were used; the audit did not rebuild all of Mathlib from source.
+- Eight SHA-256-pinned project modules rebuilt from source with zero warnings and no previously built project objects on the search path.
+- Independent replay started with external dependencies only. Lean.Environment.replay sent all 80 distinct safe project declarations to the same Lean kernel, including 61 theorem declarations (some generated). Two duplicate generated equation theorems were verified to have identical proof expressions, types, and universe parameters before reuse. The replay excluded 33 compiler-internal symbols that are not needed by the project's logic. This is not verification by a second kernel implementation.
+- The transitive axiom union is propext, Classical.choice, and Quot.sound. The 15 endpoint checks in [replay.sh](replay.sh) each reported those three axioms. There are no project axioms, sorry, admit, native_decide, or native-reduction axioms in the build. The bounded width arithmetic is checked by kernel reduction.
+- [SHA256SUMS](SHA256SUMS) pins the Lean sources. [Replay.lean](Replay.lean) and [replay.py](replay.py) are external verification tools, not mathematical imports. Replay produces per-module build logs, theorem types, axiom output, and the direct dependency list. This public snapshot contains no private working logs.
+- Scope is the three-site grouped width-product model. The raw-network equivalence and logarithmic interpretation are mathematical explanations, not formalized in these eight files. This package does not establish priority.

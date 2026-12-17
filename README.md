@@ -26,6 +26,15 @@ attribution](all-moduli-real/REPRODUCE.md#mathematical-context) for Huang's
 *Arithmetic Tensor Fields* (Theorems 3.3 and 3.7), Ye–Lim's tree-rank work,
 and *Arithmetic Tensor Geometry*.
 
+## Separate three-site triangle example
+
+The [independently replayed triangle example](triangle-gap/README.md) shows
+that two tensors with the same three cut ranks (4, 4, 4) have exact minimum
+width products 8 and 16. The Lean result holds over nonzero commutative
+rings with identity, in the three-site grouped model only. The example
+and its literature context are separate from the finite-tree theorem; no
+priority is claimed.
+
 ## Extension to prime-power moduli
 
 The [independently replayed prime-power extension](prime-power/REPLAY.md)
