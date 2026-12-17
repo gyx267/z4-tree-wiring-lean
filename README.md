@@ -8,6 +8,9 @@ to general arithmetic tensor geometry.
 
 ## All positive moduli and real edge lengths
 
+[Working paper: Exact Routing Cost for Tensor Networks on Subdivided Trees over Finite Residue Rings](paper/finite-tree-wiring.md)
+contains a self-contained mathematical proof and relates it to the Lean development.
+
 The [independently replayed Lean development](all-moduli-real/REPRODUCE.md)
 proves the exact wire-cost minimum over Z/m for every positive integer m.
 For each fixed finite subdivision **D**, one exact realizing registry is
