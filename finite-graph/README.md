@@ -59,6 +59,9 @@ auxiliary vertex has a different incidence problem. Grouping alone
 does not remove such vertices. For a separate result about three terminals
 with arbitrarily many scalar auxiliary sites see [terminal hosts](terminals/README.md).
 
+The [cycle threshold result](cycles/README.md) handles grouped paths when
+the terminal triangle is subdivided, and includes triangle-free cycles.
+
 ## Reproduce
 
 Use the [pinned Lean and Mathlib setup](../triangle-gap/README.md#lean-endpoints-and-replay).

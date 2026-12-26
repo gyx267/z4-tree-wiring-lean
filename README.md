@@ -46,6 +46,16 @@ transfers the same minima to every finite host containing the three terminal
 edges, even with arbitrary scalar auxiliary sites and unit tariffs. This result
 is separate from the finite-tree theorem and makes no priority claim.
 
+## Three terminals on a simple cycle
+
+The [cycle threshold theorem](finite-graph/cycles/README.md) solves the
+grouped three-path model for the same pair of targets. If the terminal
+path lengths are i,j,k bonds with k longest, the exact minimum products
+are 2^(i+j+min(k,i+j)) and 4^(i+j). The gap holds exactly for k < i+j.
+On a hexagon with evenly spaced terminals the products are 64 and 256.
+All internal vertices have a single physical state. No extra chords or
+branches are assumed in this cycle model.
+
 ## Extension to prime-power moduli
 
 The [independently replayed prime-power extension](prime-power/REPLAY.md)

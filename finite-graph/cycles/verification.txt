@@ -1,0 +1,239 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean-commit 6caaee842e9495688c1567e78c0e68dbb96942aa
+verifier-sha256 1c0fa6abf54b13bd804fe923b01764308964938ac3e8e6dbb655d32458241543
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets c4919189477c3221e6a204008998b0d724f49904
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries f5d04a9c4973d401c8c92500711518f7c656f034
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+source f20125f603c2540c14b82f03f40952124a8d3e4d15cb33be33d8b949e687184f  TriangleModel.lean
+source 0fb332cbe875478fdc659d6aa6f3b2557363d090866e6a7798bd2b7a2e8190d8  TriangleCuts.lean
+source 5c83dd692ed79a5a7c04dbe6360335fdc4e9dfc1eacbf400b255b85bac875f61  TriangleFieldLower.lean
+source 069401137c3842d742f4193be8f714815798c4bd24bc9311552682c8fc044a2b  TriangleExact.lean
+source 986fa638869855fd166fccbc6bc2847bbf8c3295eaf4a9d6c52b38ebd8ae519e  TriangleModuli.lean
+source 49168fa75275d12e1c2c540d6f00babfb3fb762c68eb30ce0efaa3a64648f232  TriangleEPR.lean
+source c549800877bd9ffa4ea5d88f99770f903f57f62f5a6f095bfd8312b7c9b909fe  TriangleEPRBound.lean
+source 4a8e5d678ee15a85ab717c743d679fda38552825193388cd47fe3469897dad18  TriangleSeparation.lean
+source 27160ebf4c684c2be61c29a98e0a8cc82b9659084d41635a25cc935df31be4c8  CycleThreshold.lean
+SOURCE SCREEN passed (including no project axiom/sorry/admit/unsafe/native_decide); fresh LEAN_PATH
+BUILT TriangleModel warnings=0
+BUILT TriangleCuts warnings=0
+BUILT TriangleFieldLower warnings=0
+'TriangleGap.triangle_lower_of_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.rank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleExact warnings=0
+'TriangleGap.diagonal_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.cut_only_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleModuli warnings=0
+'TriangleGap.map_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.zmod_reduce_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.diagonal_zmod_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.diagonal_commRing_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleEPR warnings=0
+BUILT TriangleEPRBound warnings=0
+BUILT TriangleSeparation warnings=0
+'TriangleGap.equal_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.generator_count_of_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.reverse_generator_count_of_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.epr_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.triangle_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.no_cut_rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT CycleThreshold warnings=0
+BASE imports=2834; direct=#[Init, Mathlib.Algebra.Ring.Defs, Mathlib.Data.Fintype.BigOperators, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Fintype.Basic, Mathlib.Data.Matrix.Rank, Mathlib.Tactic.Ring, Mathlib.Tactic.FinCases, Mathlib.Algebra.BigOperators.Fin, Mathlib.LinearAlgebra.Matrix.ToLin, Mathlib.LinearAlgebra.FiniteDimensional.Lemmas, Mathlib.LinearAlgebra.Dimension.Constructions, Mathlib.Algebra.Field.ZMod, Mathlib.RingTheory.Ideal.Quotient.Basic, Mathlib.RingTheory.Ideal.Maximal, Mathlib.Data.Fintype.Prod, Mathlib.LinearAlgebra.FreeModule.StrongRankCondition]; trust=0
+REPLAY TriangleModel declarations=2 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleCuts declarations=12 compilerSymbolsSkipped=0 identicalDuplicates=0
+DUPLICATE-IDENTICAL	TriangleFieldLower	TriangleGap.diagonal.eq_1
+REPLAY TriangleFieldLower declarations=13 compilerSymbolsSkipped=0 identicalDuplicates=1
+REPLAY TriangleExact declarations=1 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleModuli declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+DUPLICATE-IDENTICAL	TriangleEPR	TriangleGap.diagonal.eq_1
+REPLAY TriangleEPR declarations=39 compilerSymbolsSkipped=33 identicalDuplicates=1
+REPLAY TriangleEPRBound declarations=3 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleSeparation declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY CycleThreshold declarations=41 compilerSymbolsSkipped=0 identicalDuplicates=0
+VERIFIED modules=9 declarations=121 theoremDeclarations=86 axioms=#[propext, Classical.choice, Quot.sound]
+@TriangleGap.Cycle.route_factor.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {n a b p : Nat}
+  {M : TriangleGap.Cycle.Mat.{u_1} K a b},
+  TriangleGap.Cycle.Route.{u_1} n a b p M →
+    Exists.{1} fun (s : Nat) =>
+      Exists.{u_1 + 1} fun (L : TriangleGap.Cycle.Mat.{u_1} K a s) =>
+        Exists.{u_1 + 1} fun (R : TriangleGap.Cycle.Mat.{u_1} K s b) =>
+          And (LT.lt.{0} 0 s)
+            (And (LE.le.{0} (HPow.hPow.{0, 0, 0} s n) p) (Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} L R) M))
+'TriangleGap.Cycle.route_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Cycle.straight.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {n a : Nat},
+  LT.lt.{0} 0 n → LT.lt.{0} 0 a → TriangleGap.Cycle.Route.{u_1} n a a (HPow.hPow.{0, 0, 0} a n) 1
+'TriangleGap.Cycle.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Cycle.identity_value.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {a b c : Nat}
+  (A : TriangleGap.Cycle.Site.{u_1} K a b) (B : TriangleGap.Cycle.Site.{u_1} K a c)
+  (C : TriangleGap.Cycle.Site.{u_1} K b c),
+  Eq.{u_1 + 1} (TriangleGap.Cycle.value.{u_1} A B C 1 1 1) (TriangleGap.contract.{u_1} A B C)
+'TriangleGap.Cycle.identity_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Cycle.distribute.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {I J L : Type}
+  [inst_1 : Fintype.{0} I] [inst_2 : Fintype.{0} J] [inst_3 : Fintype.{0} L] (f : I → K) (g : J → K) (h : L → K),
+  Eq.{u_1 + 1}
+    (HMul.hMul.{u_1, u_1, u_1}
+      (HMul.hMul.{u_1, u_1, u_1} (Finset.sum.{0, u_1} Finset.univ.{0} fun (i : I) => f i)
+        (Finset.sum.{0, u_1} Finset.univ.{0} fun (j : J) => g j))
+      (Finset.sum.{0, u_1} Finset.univ.{0} fun (k : L) => h k))
+    (Finset.sum.{0, u_1} Finset.univ.{0} fun (i : I) =>
+      Finset.sum.{0, u_1} Finset.univ.{0} fun (j : J) =>
+        Finset.sum.{0, u_1} Finset.univ.{0} fun (k : L) =>
+          HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (f i) (g j)) (h k))
+'TriangleGap.Cycle.distribute' depends on axioms: [propext, Quot.sound]
+@TriangleGap.Cycle.compress.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {a b c a' b' c' s t l : Nat}
+  (A : TriangleGap.Cycle.Site.{u_1} K a b) (B : TriangleGap.Cycle.Site.{u_1} K a' c)
+  (C : TriangleGap.Cycle.Site.{u_1} K b' c') (L : TriangleGap.Cycle.Mat.{u_1} K a s)
+  (R : TriangleGap.Cycle.Mat.{u_1} K s a') (D : TriangleGap.Cycle.Mat.{u_1} K b t)
+  (E : TriangleGap.Cycle.Mat.{u_1} K t b') (F : TriangleGap.Cycle.Mat.{u_1} K c l)
+  (G : TriangleGap.Cycle.Mat.{u_1} K l c'),
+  Exists.{u_1 + 1} fun (U : TriangleGap.Cycle.Site.{u_1} K s t) =>
+    Exists.{u_1 + 1} fun (V : TriangleGap.Cycle.Site.{u_1} K s l) =>
+      Exists.{u_1 + 1} fun (W : TriangleGap.Cycle.Site.{u_1} K t l) =>
+        Eq.{u_1 + 1} (TriangleGap.contract.{u_1} U V W)
+          (TriangleGap.Cycle.value.{u_1} A B C (HMul.hMul.{u_1, u_1, u_1} L R) (HMul.hMul.{u_1, u_1, u_1} D E)
+            (HMul.hMul.{u_1, u_1, u_1} F G))
+'TriangleGap.Cycle.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Cycle.reduce.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {i j k d : Nat}
+  {T : Fin 4 → Fin 4 → Fin 4 → K},
+  TriangleGap.Cycle.Realizes.{u_1} i j k T d →
+    Exists.{1} fun (s : Nat) =>
+      Exists.{1} fun (t : Nat) =>
+        Exists.{1} fun (l : Nat) =>
+          Exists.{u_1 + 1} fun (U : TriangleGap.Cycle.Site.{u_1} K s t) =>
+            Exists.{u_1 + 1} fun (V : TriangleGap.Cycle.Site.{u_1} K s l) =>
+              Exists.{u_1 + 1} fun (W : TriangleGap.Cycle.Site.{u_1} K t l) =>
+                And (LT.lt.{0} 0 s)
+                  (And (LT.lt.{0} 0 t)
+                    (And (LT.lt.{0} 0 l)
+                      (And (Eq.{u_1 + 1} (TriangleGap.contract.{u_1} U V W) T)
+                        (LE.le.{0}
+                          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} s i) (HPow.hPow.{0, 0, 0} t j))
+                            (HPow.hPow.{0, 0, 0} l k))
+                          d))))
+'TriangleGap.Cycle.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Cycle.extend_paths.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {a b c i j k : Nat}
+  {T : Fin 4 → Fin 4 → Fin 4 → K},
+  LT.lt.{0} 0 i →
+    LT.lt.{0} 0 j →
+      LT.lt.{0} 0 k →
+        LT.lt.{0} 0 a →
+          LT.lt.{0} 0 b →
+            LT.lt.{0} 0 c →
+              ∀ (A : TriangleGap.Cycle.Site.{u_1} K a b) (B : TriangleGap.Cycle.Site.{u_1} K a c)
+                (C : TriangleGap.Cycle.Site.{u_1} K b c),
+                Eq.{u_1 + 1} (TriangleGap.contract.{u_1} A B C) T →
+                  TriangleGap.Cycle.Realizes.{u_1} i j k T
+                    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} a i) (HPow.hPow.{0, 0, 0} b j))
+                      (HPow.hPow.{0, 0, 0} c k))
+'TriangleGap.Cycle.extend_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Cycle.balanced.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {n d : Nat}
+  {T : Fin 4 → Fin 4 → Fin 4 → K},
+  LT.lt.{0} 0 n → TriangleGap.ProductOptimum.{u_1} T d → TriangleGap.Cycle.Best.{u_1} n n n T (HPow.hPow.{0, 0, 0} d n)
+'TriangleGap.Cycle.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Cycle.star.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {i j k : Nat},
+  LT.lt.{0} 0 i →
+    LT.lt.{0} 0 j →
+      LT.lt.{0} 0 k →
+        ∀ (T : Fin 4 → Fin 4 → Fin 4 → K),
+          TriangleGap.Cycle.Realizes.{u_1} i j k T (HPow.hPow.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} i j))
+'TriangleGap.Cycle.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Cycle.long_bound : ∀ {a b c i j k : Nat},
+  LE.le.{0} (HAdd.hAdd.{0, 0, 0} i j) k →
+    LT.lt.{0} 0 c →
+      LE.le.{0} 4 (HMul.hMul.{0, 0, 0} a c) →
+        LE.le.{0} 4 (HMul.hMul.{0, 0, 0} b c) →
+          LE.le.{0} (HPow.hPow.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} i j))
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} a i) (HPow.hPow.{0, 0, 0} b j))
+              (HPow.hPow.{0, 0, 0} c k))
+'TriangleGap.Cycle.long_bound' depends on axioms: [propext, Quot.sound]
+@TriangleGap.Cycle.copy_bound : ∀ {a b c i j k : Nat},
+  LE.le.{0} i k →
+    LE.le.{0} j k →
+      LT.lt.{0} 0 c →
+        LE.le.{0} 4 (HMul.hMul.{0, 0, 0} a c) →
+          LE.le.{0} 4 (HMul.hMul.{0, 0, 0} b c) →
+            LE.le.{0} 16 (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} a b) c) →
+              LE.le.{0} (HPow.hPow.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} i j))
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} a i) (HPow.hPow.{0, 0, 0} b j))
+                  (HPow.hPow.{0, 0, 0} c k))
+'TriangleGap.Cycle.copy_bound' depends on axioms: [propext, Quot.sound]
+@TriangleGap.Cycle.short_bound : ∀ {a b c i j k : Nat},
+  LE.le.{0} i k →
+    LE.le.{0} j k →
+      LE.le.{0} k (HAdd.hAdd.{0, 0, 0} i j) →
+        LE.le.{0} 4 (HMul.hMul.{0, 0, 0} a c) →
+          LE.le.{0} 4 (HMul.hMul.{0, 0, 0} b c) →
+            LE.le.{0} 8 (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} a b) c) →
+              LE.le.{0} (HPow.hPow.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i j) k))
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} a i) (HPow.hPow.{0, 0, 0} b j))
+                  (HPow.hPow.{0, 0, 0} c k))
+'TriangleGap.Cycle.short_bound' depends on axioms: [propext, Quot.sound]
+@TriangleGap.Cycle.copy_best.{u_1} : ∀ {i j k : Nat} (R : Type u_1) [inst : CommRing.{u_1} R]
+  [inst_1 : Nontrivial.{u_1} R],
+  LT.lt.{0} 0 i →
+    LT.lt.{0} 0 j →
+      LT.lt.{0} 0 k →
+        LE.le.{0} i k →
+          LE.le.{0} j k →
+            TriangleGap.Cycle.Best.{u_1} i j k (TriangleGap.diagonal.{u_1} R)
+              (HPow.hPow.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} i j))
+'TriangleGap.Cycle.copy_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Cycle.epr_best.{u_1} : ∀ {i j k : Nat} (R : Type u_1) [inst : CommRing.{u_1} R]
+  [inst_1 : Nontrivial.{u_1} R],
+  LT.lt.{0} 0 i →
+    LT.lt.{0} 0 j →
+      LT.lt.{0} 0 k →
+        LE.le.{0} i k →
+          LE.le.{0} j k →
+            TriangleGap.Cycle.Best.{u_1} i j k (TriangleGap.epr.{u_1} R)
+              (HPow.hPow.{0, 0, 0} 2
+                (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i j) (min.{0} k (HAdd.hAdd.{0, 0, 0} i j))))
+'TriangleGap.Cycle.epr_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Cycle.sharp_threshold.{u_1} : ∀ {i j k : Nat} (R : Type u_1) [inst : CommRing.{u_1} R]
+  [inst_1 : Nontrivial.{u_1} R],
+  LT.lt.{0} 0 i →
+    LT.lt.{0} 0 j →
+      LT.lt.{0} 0 k →
+        LE.le.{0} i k →
+          LE.le.{0} j k →
+            And (TriangleGap.cutsFour.{u_1} (TriangleGap.epr.{u_1} R))
+              (And (TriangleGap.cutsFour.{u_1} (TriangleGap.diagonal.{u_1} R))
+                (And
+                  (TriangleGap.Cycle.Best.{u_1} i j k (TriangleGap.epr.{u_1} R)
+                    (HPow.hPow.{0, 0, 0} 2
+                      (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i j) (min.{0} k (HAdd.hAdd.{0, 0, 0} i j)))))
+                  (And
+                    (TriangleGap.Cycle.Best.{u_1} i j k (TriangleGap.diagonal.{u_1} R)
+                      (HPow.hPow.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} i j)))
+                    (Iff
+                      (LT.lt.{0}
+                        (HPow.hPow.{0, 0, 0} 2
+                          (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i j) (min.{0} k (HAdd.hAdd.{0, 0, 0} i j))))
+                        (HPow.hPow.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} i j)))
+                      (LT.lt.{0} k (HAdd.hAdd.{0, 0, 0} i j))))))
+'TriangleGap.Cycle.sharp_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Cycle.no_rank_formula.{u_1} : ∀ {i j k : Nat} (R : Type u_1) [inst : CommRing.{u_1} R]
+  [inst_1 : Nontrivial.{u_1} R],
+  LT.lt.{0} 0 i →
+    LT.lt.{0} 0 j →
+      LT.lt.{0} 0 k →
+        LE.le.{0} i k →
+          LE.le.{0} j k →
+            LT.lt.{0} k (HAdd.hAdd.{0, 0, 0} i j) →
+              Not
+                (Exists.{1} fun (f : Nat → Nat → Nat → Nat) =>
+                  ∀ (S : Fin 4 → Fin 4 → Fin 4 → R),
+                    TriangleGap.Cycle.Best.{u_1} i j k S
+                      (f (Matrix.rank.{0, 0, u_1} (TriangleGap.flatA.{u_1} S))
+                        (Matrix.rank.{0, 0, u_1} (TriangleGap.flatB.{u_1} S))
+                        (Matrix.rank.{0, 0, u_1} (TriangleGap.flatC.{u_1} S))))
+'TriangleGap.Cycle.no_rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: project source build + safe declaration kernel replay + public theorem and axiom checks.
+Relaxation: 650 length triples, widths 1..10, 364 strict, 286 equal
+Raw bonds vs matrix transfers: 6144 scalar checks over Z/2, Z/3, Z/4, Z/6
+PASS. Eight full witnesses over Z/6, including C4 equality and C5/C6 separation.
