@@ -1,0 +1,215 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean-commit 6caaee842e9495688c1567e78c0e68dbb96942aa
+verifier-sha256 1c0fa6abf54b13bd804fe923b01764308964938ac3e8e6dbb655d32458241543
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets c4919189477c3221e6a204008998b0d724f49904
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries f5d04a9c4973d401c8c92500711518f7c656f034
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+source f20125f603c2540c14b82f03f40952124a8d3e4d15cb33be33d8b949e687184f  TriangleModel.lean
+source 0fb332cbe875478fdc659d6aa6f3b2557363d090866e6a7798bd2b7a2e8190d8  TriangleCuts.lean
+source 5c83dd692ed79a5a7c04dbe6360335fdc4e9dfc1eacbf400b255b85bac875f61  TriangleFieldLower.lean
+source 069401137c3842d742f4193be8f714815798c4bd24bc9311552682c8fc044a2b  TriangleExact.lean
+source 986fa638869855fd166fccbc6bc2847bbf8c3295eaf4a9d6c52b38ebd8ae519e  TriangleModuli.lean
+source 49168fa75275d12e1c2c540d6f00babfb3fb762c68eb30ce0efaa3a64648f232  TriangleEPR.lean
+source c549800877bd9ffa4ea5d88f99770f903f57f62f5a6f095bfd8312b7c9b909fe  TriangleEPRBound.lean
+source 4a8e5d678ee15a85ab717c743d679fda38552825193388cd47fe3469897dad18  TriangleSeparation.lean
+source 27160ebf4c684c2be61c29a98e0a8cc82b9659084d41635a25cc935df31be4c8  CycleThreshold.lean
+source cd1efcb42fb68fff8dc90c7e44155b26cee58938c80d6bd95d694171f8583070  FiniteWire.lean
+source 6d6cf5e6bc1e5563b65217bea8837e68d02ece350541f4abcc47a037b585bc7f  PathTransfer.lean
+source e036142e871f23f319ad0b2b6ff180af5f0b9d151e1a9b040d7450715c556deb  PathExpansion.lean
+source 9442dc08a54f3267b8e96ce976ec816cae45d6d9fd1a97f96ffc951af86e792b  CycleBridge.lean
+source 8141a486a0a1aa1acc414371d2c653db2e0362f8212f5da5d9a56ba9b8304e3b  Attachments.lean
+SOURCE SCREEN passed (including no project axiom/sorry/admit/unsafe/native_decide); fresh LEAN_PATH
+BUILT TriangleModel warnings=0
+BUILT TriangleCuts warnings=0
+BUILT TriangleFieldLower warnings=0
+'TriangleGap.triangle_lower_of_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.rank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleExact warnings=0
+'TriangleGap.diagonal_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.cut_only_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleModuli warnings=0
+'TriangleGap.map_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.zmod_reduce_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.diagonal_zmod_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.diagonal_commRing_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleEPR warnings=0
+BUILT TriangleEPRBound warnings=0
+BUILT TriangleSeparation warnings=0
+'TriangleGap.equal_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.generator_count_of_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.reverse_generator_count_of_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.epr_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.triangle_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.no_cut_rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT CycleThreshold warnings=0
+BUILT FiniteWire warnings=0
+BUILT PathTransfer warnings=0
+BUILT PathExpansion warnings=0
+BUILT CycleBridge warnings=0
+BUILT Attachments warnings=0
+BASE imports=3173; direct=#[Init, Mathlib.Algebra.Ring.Defs, Mathlib.Data.Fintype.BigOperators, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Fintype.Basic, Mathlib.Data.Matrix.Rank, Mathlib.Tactic.Ring, Mathlib.Tactic.FinCases, Mathlib.Algebra.BigOperators.Fin, Mathlib.LinearAlgebra.Matrix.ToLin, Mathlib.LinearAlgebra.FiniteDimensional.Lemmas, Mathlib.LinearAlgebra.Dimension.Constructions, Mathlib.Algebra.Field.ZMod, Mathlib.RingTheory.Ideal.Quotient.Basic, Mathlib.RingTheory.Ideal.Maximal, Mathlib.Data.Fintype.Prod, Mathlib.LinearAlgebra.FreeModule.StrongRankCondition, Mathlib.Analysis.SpecialFunctions.Log.Basic]; trust=0
+REPLAY TriangleModel declarations=2 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleCuts declarations=12 compilerSymbolsSkipped=0 identicalDuplicates=0
+DUPLICATE-IDENTICAL	TriangleFieldLower	TriangleGap.diagonal.eq_1
+REPLAY TriangleFieldLower declarations=13 compilerSymbolsSkipped=0 identicalDuplicates=1
+REPLAY TriangleExact declarations=1 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleModuli declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+DUPLICATE-IDENTICAL	TriangleEPR	TriangleGap.diagonal.eq_1
+REPLAY TriangleEPR declarations=39 compilerSymbolsSkipped=33 identicalDuplicates=1
+REPLAY TriangleEPRBound declarations=3 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleSeparation declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY CycleThreshold declarations=41 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY FiniteWire declarations=52 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PathTransfer declarations=19 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PathExpansion declarations=7 compilerSymbolsSkipped=8 identicalDuplicates=0
+REPLAY CycleBridge declarations=63 compilerSymbolsSkipped=5 identicalDuplicates=0
+REPLAY Attachments declarations=57 compilerSymbolsSkipped=15 identicalDuplicates=0
+VERIFIED modules=14 declarations=319 theoremDeclarations=200 axioms=#[propext, Classical.choice, Quot.sound]
+@TriangleGap.Attach.not_root : ∀ {V E H J : Type} (G : V → E → Prop) (root : V) (hit : J → Prop) (extra : H → J → Prop)
+  (D : E → Nat) (F : J → Nat) (v : V),
+  Ne.{1} v root →
+    ∀ (s : TriangleGap.Attach.Ports G D v) (u w : WireGraph.Labels F),
+      Eq.{1} (TriangleGap.Attach.old G root hit extra D F v s u) (TriangleGap.Attach.old G root hit extra D F v s w)
+'TriangleGap.Attach.not_root' depends on axioms: [Quot.sound]
+@TriangleGap.Attach.root_sum.{u_1} : ∀ {V J : Type} (root : V) (F : J → Nat) {K : Type u_1}
+  [inst : CommSemiring.{u_1} K] [inst_1 : Fintype.{0} J] [inst_2 : DecidableEq.{1} J] [inst_3 : DecidableEq.{1} V]
+  [inst_4 : Fintype.{0} V] (A : V → WireGraph.Labels F → K) (B : WireGraph.Labels F → K) (u₀ : WireGraph.Labels F),
+  (∀ (v : V), Ne.{1} v root → ∀ (u : WireGraph.Labels F), Eq.{u_1 + 1} (A v u) (A v u₀)) →
+    Eq.{u_1 + 1}
+      (Finset.sum.{0, u_1} Finset.univ.{0} fun (u : WireGraph.Labels F) =>
+        HMul.hMul.{u_1, u_1, u_1} (Finset.prod.{0, u_1} Finset.univ.{0} fun (v : V) => A v u) (B u))
+      (Finset.prod.{0, u_1} Finset.univ.{0} fun (v : V) =>
+        ite.{u_1 + 1} (Eq.{1} v root)
+          (Finset.sum.{0, u_1} Finset.univ.{0} fun (u : WireGraph.Labels F) => HMul.hMul.{u_1, u_1, u_1} (A v u) (B u))
+          (A v u₀))
+'TriangleGap.Attach.root_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Attach.absorb_eval.{u_1} : ∀ {V E H J : Type} (G : V → E → Prop) (root : V) (hit : J → Prop)
+  (extra : H → J → Prop) (D : E → Nat) (F : J → Nat) {X : V → Type} {K : Type u_1} [inst : CommSemiring.{u_1} K]
+  [inst_1 : Fintype.{0} H] [inst_2 : Fintype.{0} J] [inst_3 : DecidableEq.{1} J] [inst_4 : DecidableEq.{1} V]
+  [inst_5 : Fintype.{0} V] [inst_6 : Fintype.{0} E] [inst_7 : DecidableEq.{1} E]
+  (U :
+    WireGraph.GroupLocal.{u_1} (TriangleGap.Attach.join G root hit extra) (TriangleGap.Attach.physical X) K
+      (Sum.elim.{0, 0, 1} D F))
+  (u₀ : WireGraph.Labels F),
+  Eq.{u_1 + 1} (WireGraph.grouped.{u_1} (TriangleGap.Attach.join G root hit extra) (Sum.elim.{0, 0, 1} D F) U)
+    (TriangleGap.Attach.extend.{u_1 + 1}
+      (WireGraph.grouped.{u_1} G D (TriangleGap.Attach.absorb.{u_1} G root hit extra D F U u₀)))
+'TriangleGap.Attach.absorb_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Attach.pad_eval.{u_1} : ∀ {V E H J : Type} (G : V → E → Prop) (root : V) (hit : J → Prop)
+  (extra : H → J → Prop) (D : E → Nat) {X : V → Type} {K : Type u_1} [inst : CommSemiring.{u_1} K]
+  [inst_1 : Fintype.{0} H] [inst_2 : Fintype.{0} J] [inst_3 : DecidableEq.{1} J] [inst_4 : DecidableEq.{1} V]
+  [inst_5 : Fintype.{0} V] [inst_6 : Fintype.{0} E] [inst_7 : DecidableEq.{1} E]
+  (U : WireGraph.GroupLocal.{u_1} G X K D),
+  Eq.{u_1 + 1}
+    (WireGraph.grouped.{u_1} (TriangleGap.Attach.join G root hit extra) (Sum.elim.{0, 0, 1} D fun (x : J) => 1)
+      (TriangleGap.Attach.pad.{u_1} G root hit extra D U))
+    (TriangleGap.Attach.extend.{u_1 + 1} (WireGraph.grouped.{u_1} G D U))
+'TriangleGap.Attach.pad_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Attach.rep_iff.{u_1} : ∀ {V E : Type} (G : V → E → Prop) {X : V → Type} {K : Type u_1}
+  [inst : CommSemiring.{u_1} K] [inst_1 : DecidableEq.{1} V] [inst_2 : Fintype.{0} V] [inst_3 : Fintype.{0} E]
+  [inst_4 : DecidableEq.{1} E] {T : ((v : V) → X v) → K} {p : Nat},
+  Iff (TriangleGap.Attach.Rep.{u_1} G T p)
+    (Exists.{1} fun (D : E → Nat) =>
+      Exists.{0} fun (x : ∀ (e : E), LT.lt.{0} 0 (D e)) =>
+        Exists.{u_1 + 1} fun (A : WireGraph.GroupLocal.{u_1} G X K D) =>
+          And (Eq.{1} (Finset.prod.{0, 0} Finset.univ.{0} fun (e : E) => D e) p)
+            (Eq.{u_1 + 1} (WireGraph.grouped.{u_1} G D A) T))
+'TriangleGap.Attach.rep_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Attach.insert.{u_1} : ∀ {V E H J : Type} (G : V → E → Prop) (root : V) (hit : J → Prop)
+  (extra : H → J → Prop) {X : V → Type} {K : Type u_1} [inst : CommSemiring.{u_1} K] [inst_1 : Fintype.{0} H]
+  [inst_2 : Fintype.{0} J] [inst_3 : DecidableEq.{1} J] [inst_4 : DecidableEq.{1} V] [inst_5 : Fintype.{0} V]
+  [inst_6 : Fintype.{0} E] [inst_7 : DecidableEq.{1} E] [inst_8 : DecidableEq.{1} H] {T : ((v : V) → X v) → K}
+  {p : Nat},
+  TriangleGap.Attach.Rep.{u_1} G T p →
+    TriangleGap.Attach.Rep.{u_1} (TriangleGap.Attach.join G root hit extra) (TriangleGap.Attach.extend.{u_1 + 1} T) p
+'TriangleGap.Attach.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Attach.remove.{u_1} : ∀ {V E H J : Type} (G : V → E → Prop) (root : V) (hit : J → Prop)
+  (extra : H → J → Prop) {X : V → Type} {K : Type u_1} [inst : CommSemiring.{u_1} K] [inst_1 : Fintype.{0} H]
+  [inst_2 : Fintype.{0} J] [inst_3 : DecidableEq.{1} J] [inst_4 : DecidableEq.{1} V] [inst_5 : Fintype.{0} V]
+  [inst_6 : Fintype.{0} E] [inst_7 : DecidableEq.{1} E] [inst_8 : DecidableEq.{1} H] {T : ((v : V) → X v) → K}
+  {p : Nat},
+  TriangleGap.Attach.Rep.{u_1} (TriangleGap.Attach.join G root hit extra) (TriangleGap.Attach.extend.{u_1 + 1} T) p →
+    Exists.{1} fun (q : Nat) => And (TriangleGap.Attach.Rep.{u_1} G T q) (LE.le.{0} q p)
+'TriangleGap.Attach.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Attach.budget_iff.{u_1} : ∀ {V E H J : Type} (G : V → E → Prop) (root : V) (hit : J → Prop)
+  (extra : H → J → Prop) {X : V → Type} {K : Type u_1} [inst : CommSemiring.{u_1} K] [inst_1 : Fintype.{0} H]
+  [inst_2 : Fintype.{0} J] [inst_3 : DecidableEq.{1} J] [inst_4 : DecidableEq.{1} V] [inst_5 : Fintype.{0} V]
+  [inst_6 : Fintype.{0} E] [inst_7 : DecidableEq.{1} E] [inst_8 : DecidableEq.{1} H] {T : ((v : V) → X v) → K}
+  {p : Nat},
+  Iff
+    (Exists.{1} fun (q : Nat) =>
+      And
+        (TriangleGap.Attach.Rep.{u_1} (TriangleGap.Attach.join G root hit extra) (TriangleGap.Attach.extend.{u_1 + 1} T)
+          q)
+        (LE.le.{0} q p))
+    (Exists.{1} fun (q : Nat) => And (TriangleGap.Attach.Rep.{u_1} G T q) (LE.le.{0} q p))
+'TriangleGap.Attach.budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Attach.optimum_iff.{u_1} : ∀ {V E H J : Type} (G : V → E → Prop) (root : V) (hit : J → Prop)
+  (extra : H → J → Prop) {X : V → Type} {K : Type u_1} [inst : CommSemiring.{u_1} K] [inst_1 : Fintype.{0} H]
+  [inst_2 : Fintype.{0} J] [inst_3 : DecidableEq.{1} J] [inst_4 : DecidableEq.{1} V] [inst_5 : Fintype.{0} V]
+  [inst_6 : Fintype.{0} E] [inst_7 : DecidableEq.{1} E] [inst_8 : DecidableEq.{1} H] {T : ((v : V) → X v) → K}
+  {p : Nat},
+  Iff
+    (TriangleGap.Attach.Opt.{u_1} (TriangleGap.Attach.join G root hit extra) (TriangleGap.Attach.extend.{u_1 + 1} T) p)
+    (TriangleGap.Attach.Opt.{u_1} G T p)
+'TriangleGap.Attach.optimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Attach.cycle_rep.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {p i j k : Nat}
+  (S : Fin 4 → Fin 4 → Fin 4 → K),
+  Iff (TriangleGap.Attach.Rep.{u_1} TriangleGap.Bridge.inc (TriangleGap.Attach.target.{u_1} i j k S) p)
+    (TriangleGap.Bridge.OrdinaryRep.{u_1} i j k S p)
+'TriangleGap.Attach.cycle_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Attach.decorated_cycle.{u_1} : ∀ {H J : Type} (hit : J → Prop) (extra : H → J → Prop) {K : Type u_1}
+  [inst : CommSemiring.{u_1} K] [inst_1 : Fintype.{0} H] [inst_2 : Fintype.{0} J] [inst_3 : DecidableEq.{1} J]
+  [inst_4 : DecidableEq.{1} H] {p i j k : Nat} (v : TriangleGap.Bridge.Vtx i j k) (S : Fin 4 → Fin 4 → Fin 4 → K),
+  Iff
+    (TriangleGap.Attach.Opt.{u_1} (TriangleGap.Attach.join TriangleGap.Bridge.inc v hit extra)
+      (TriangleGap.Attach.extend.{u_1 + 1} (TriangleGap.Attach.target.{u_1} i j k S)) p)
+    (TriangleGap.Bridge.RawBest.{u_1} i j k S p)
+'TriangleGap.Attach.decorated_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Attach.decorated_threshold.{u_1} : ∀ {H J : Type} (hit : J → Prop) (extra : H → J → Prop)
+  [inst : Fintype.{0} H] [inst_1 : Fintype.{0} J] [inst_2 : DecidableEq.{1} J] [inst_3 : DecidableEq.{1} H]
+  {i j k : Nat} (v : TriangleGap.Bridge.Vtx i j k) (R : Type u_1) [inst_4 : CommRing.{u_1} R]
+  [inst_5 : Nontrivial.{u_1} R],
+  LE.le.{0} i k →
+    LE.le.{0} j k →
+      And (TriangleGap.cutsFour.{u_1} (TriangleGap.epr.{u_1} R))
+        (And (TriangleGap.cutsFour.{u_1} (TriangleGap.diagonal.{u_1} R))
+          (And
+            (TriangleGap.Attach.Opt.{u_1} (TriangleGap.Attach.join TriangleGap.Bridge.inc v hit extra)
+              (TriangleGap.Attach.extend.{u_1 + 1} (TriangleGap.Attach.target.{u_1} i j k (TriangleGap.epr.{u_1} R)))
+              (HPow.hPow.{0, 0, 0} 2
+                (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i 1) (HAdd.hAdd.{0, 0, 0} j 1))
+                  (min.{0} (HAdd.hAdd.{0, 0, 0} k 1)
+                    (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i 1) (HAdd.hAdd.{0, 0, 0} j 1))))))
+            (And
+              (TriangleGap.Attach.Opt.{u_1} (TriangleGap.Attach.join TriangleGap.Bridge.inc v hit extra)
+                (TriangleGap.Attach.extend.{u_1 + 1}
+                  (TriangleGap.Attach.target.{u_1} i j k (TriangleGap.diagonal.{u_1} R)))
+                (HPow.hPow.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i 1) (HAdd.hAdd.{0, 0, 0} j 1))))
+              (Iff
+                (LT.lt.{0}
+                  (HPow.hPow.{0, 0, 0} 2
+                    (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i 1) (HAdd.hAdd.{0, 0, 0} j 1))
+                      (min.{0} (HAdd.hAdd.{0, 0, 0} k 1)
+                        (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i 1) (HAdd.hAdd.{0, 0, 0} j 1)))))
+                  (HPow.hPow.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i 1) (HAdd.hAdd.{0, 0, 0} j 1))))
+                (LT.lt.{0} (HAdd.hAdd.{0, 0, 0} k 1)
+                  (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i 1) (HAdd.hAdd.{0, 0, 0} j 1)))))))
+'TriangleGap.Attach.decorated_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Attach.TwoPoint.impossible.{u_1} : ∀ (R : Type u_1) [inst : CommSemiring.{u_1} R]
+  [inst_1 : Nontrivial.{u_1} R] (d : Nat),
+  Not (TriangleGap.Attach.Rep.{u_1} TriangleGap.Attach.TwoPoint.isolated (TriangleGap.Attach.TwoPoint.delta.{u_1} R) d)
+'TriangleGap.Attach.TwoPoint.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Attach.TwoPoint.possible.{u_1} : ∀ (R : Type u_1) [inst : CommSemiring.{u_1} R],
+  TriangleGap.Attach.Rep.{u_1} TriangleGap.Attach.TwoPoint.path
+    (TriangleGap.Attach.extend.{u_1 + 1} (TriangleGap.Attach.TwoPoint.delta.{u_1} R)) 4
+'TriangleGap.Attach.TwoPoint.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: project source build + safe declaration kernel replay + public theorem and axiom checks.
+PASS: 768 sampled tables on all edge subsets, 6144 physical entries.
+Two-point negative control: binary identity absent from all 16 local pairs, attained at price 4.

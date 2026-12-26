@@ -64,6 +64,8 @@ identifies the incidence and path models for every attainable cost, including
 parallel wires, empty bundles and free private loops. The same sharp threshold
 therefore holds for ordinary wires on the cycle.
 
+The [one-point attachment theorem](finite-graph/attachments/README.md) preserves every budget and minimum on any finite base network when the added sites have singleton physical inputs and all new edges together meet at most one old vertex. This extends the cycle formulas to such attachments. A verified two-contact example changes feasibility.
+
 ## Extension to prime-power moduli
 
 The [independently replayed prime-power extension](prime-power/REPLAY.md)
