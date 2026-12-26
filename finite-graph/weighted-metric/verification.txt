@@ -1,0 +1,73 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+rebuild TriangleModel.lean
+rebuild TriangleCuts.lean
+24 clean source-built project modules, final two rebuilt with explicit noncomputable proof-only definitions; no verifier rules changed.
+BASE imports=3173; direct=#[Init, Mathlib.Algebra.Ring.Defs, Mathlib.Data.Fintype.BigOperators, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Fintype.Basic, Mathlib.Data.Matrix.Rank, Mathlib.Tactic.Ring, Mathlib.Tactic.FinCases, Mathlib.Algebra.BigOperators.Fin, Mathlib.LinearAlgebra.Matrix.ToLin, Mathlib.LinearAlgebra.FiniteDimensional.Lemmas, Mathlib.LinearAlgebra.Dimension.Constructions, Mathlib.Algebra.Field.ZMod, Mathlib.RingTheory.Ideal.Quotient.Basic, Mathlib.RingTheory.Ideal.Maximal, Mathlib.Data.Fintype.Prod, Mathlib.LinearAlgebra.FreeModule.StrongRankCondition, Mathlib.Analysis.SpecialFunctions.Log.Basic]; trust=0
+REPLAY TriangleModel declarations=2 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleCuts declarations=12 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleFieldLower declarations=13 compilerSymbolsSkipped=0 identicalDuplicates=1
+REPLAY TriangleExact declarations=1 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleModuli declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleEPR declarations=39 compilerSymbolsSkipped=33 identicalDuplicates=1
+REPLAY TriangleEPRBound declarations=3 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleSeparation declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY CycleThreshold declarations=41 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY FiniteWire declarations=52 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PathTransfer declarations=19 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PathExpansion declarations=7 compilerSymbolsSkipped=8 identicalDuplicates=0
+REPLAY CycleBridge declarations=63 compilerSymbolsSkipped=5 identicalDuplicates=0
+REPLAY Attachments declarations=57 compilerSymbolsSkipped=15 identicalDuplicates=0
+REPLAY Branches declarations=110 compilerSymbolsSkipped=13 identicalDuplicates=0
+REPLAY Certificates declarations=75 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PairRoutes declarations=37 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Distance declarations=55 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY WireMetric declarations=59 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Partitions declarations=51 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Weighted declarations=23 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY MetricLower declarations=40 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY WeightedEPR declarations=31 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY WeightedSteiner declarations=12 compilerSymbolsSkipped=0 identicalDuplicates=0
+VERIFIED modules=24 declarations=812 theoremDeclarations=474 axioms=#[propext, Classical.choice, Quot.sound]
+'TriangleGap.Branch.RealDistance.minimum_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.Branch.RealDistance.dist_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.Branch.weighted_lane_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.Branch.fits_epr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.Branch.priced_epr_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.Branch.weighted_perimeter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.Branch.weighted_epr_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Branch.weighted_epr_exact.{u_2} (N : TriangleGap.Branch.Net) (R : Type u_2) [CommRing R] [Nontrivial R]
+  (w : N.E → ℝ) (hw : ∀ (e : N.E), 0 ≤ w e) (hc : TriangleGap.Branch.Connected N) (l r : N.E → N.V)
+  (ends : ∀ (v : N.V) (e : N.E), N.G v e ↔ v = l e ∨ v = r e) :
+  TriangleGap.Branch.OptCost N (TriangleGap.epr R) w
+    (TriangleGap.Branch.RealDistance.dist N w hc (N.pos 0) (N.pos 1) +
+        TriangleGap.Branch.RealDistance.dist N w hc (N.pos 0) (N.pos 2) +
+      TriangleGap.Branch.RealDistance.dist N w hc (N.pos 1) (N.pos 2))
+'TriangleGap.Branch.weighted_steiner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.Branch.weighted_steiner_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.Branch.route_from_spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.Branch.steiner_priced_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.Branch.weighted_median_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Branch.weighted_steiner_iff (N : TriangleGap.Branch.Net) (w : N.E → ℝ) (hw : ∀ (e : N.E), 0 ≤ w e)
+  (hc : TriangleGap.Branch.Connected N) (bin : TriangleGap.Branch.Binary N) (s : ℝ) :
+  TriangleGap.Branch.WeightedSteiner N w s ↔
+    (∃ v, TriangleGap.Branch.meetCost N w hc v = s) ∧ ∀ (v : N.V), s ≤ TriangleGap.Branch.meetCost N w hc v
+TriangleGap.Branch.weighted_median_exact.{u_1} (N : TriangleGap.Branch.Net) (w : N.E → ℝ) (hw : ∀ (e : N.E), 0 ≤ w e)
+  (hc : TriangleGap.Branch.Connected N) {R : Type u_1} [CommRing R] [Nontrivial R] (T : TriangleGap.Branch.Tensor R)
+  (l r : N.E → N.V) (ends : ∀ (v : N.V) (e : N.E), N.G v e ↔ v = l e ∨ v = r e) (ht : TriangleGap.cutsFour T) (v : N.V)
+  (tight :
+    2 * TriangleGap.Branch.meetCost N w hc v =
+      TriangleGap.Branch.RealDistance.dist N w hc (N.pos 0) (N.pos 1) +
+          TriangleGap.Branch.RealDistance.dist N w hc (N.pos 0) (N.pos 2) +
+        TriangleGap.Branch.RealDistance.dist N w hc (N.pos 1) (N.pos 2)) :
+  TriangleGap.Branch.OptCost N T w
+    (TriangleGap.Branch.RealDistance.dist N w hc (N.pos 0) (N.pos 1) +
+        TriangleGap.Branch.RealDistance.dist N w hc (N.pos 0) (N.pos 2) +
+      TriangleGap.Branch.RealDistance.dist N w hc (N.pos 1) (N.pos 2))
+up to n = 1 [1, 1, 0, 1, 0, 1]
+up to n = 2 [2, 5, 4, 5, 0, 2]
+up to n = 3 [6, 45, 94, 41, 1, 6]
+up to n = 4 [44, 805, 2974, 649, 15, 37]
+up to n = 5 [772, 26285, 147874, 18849, 330, 399]
+up to n = 6 [6658, 355901, 2123722, 230745, 10330, 6075]
+PASS: graphs, triples, edge loads, repeated-site triples, strict cactus triples, cacti = [6658, 355901, 2123722, 230745, 10330, 6075]
