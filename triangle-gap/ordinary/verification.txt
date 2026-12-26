@@ -1,0 +1,176 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean-commit 6caaee842e9495688c1567e78c0e68dbb96942aa
+verifier-sha256 1c0fa6abf54b13bd804fe923b01764308964938ac3e8e6dbb655d32458241543
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets c4919189477c3221e6a204008998b0d724f49904
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries f5d04a9c4973d401c8c92500711518f7c656f034
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+source f20125f603c2540c14b82f03f40952124a8d3e4d15cb33be33d8b949e687184f  TriangleModel.lean
+source 0fb332cbe875478fdc659d6aa6f3b2557363d090866e6a7798bd2b7a2e8190d8  TriangleCuts.lean
+source 5c83dd692ed79a5a7c04dbe6360335fdc4e9dfc1eacbf400b255b85bac875f61  TriangleFieldLower.lean
+source 069401137c3842d742f4193be8f714815798c4bd24bc9311552682c8fc044a2b  TriangleExact.lean
+source 986fa638869855fd166fccbc6bc2847bbf8c3295eaf4a9d6c52b38ebd8ae519e  TriangleModuli.lean
+source 49168fa75275d12e1c2c540d6f00babfb3fb762c68eb30ce0efaa3a64648f232  TriangleEPR.lean
+source c549800877bd9ffa4ea5d88f99770f903f57f62f5a6f095bfd8312b7c9b909fe  TriangleEPRBound.lean
+source 4a8e5d678ee15a85ab717c743d679fda38552825193388cd47fe3469897dad18  TriangleSeparation.lean
+source c3688aa4c97e4392d7e57635f92f9b82da88f5234902a3156369c03dee6a77ad  TriangleOrdinary.lean
+SOURCE SCREEN passed (including no project axiom/sorry/admit/unsafe/native_decide); fresh LEAN_PATH
+BUILT TriangleModel warnings=0
+BUILT TriangleCuts warnings=0
+BUILT TriangleFieldLower warnings=0
+'TriangleGap.triangle_lower_of_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.rank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleExact warnings=0
+'TriangleGap.diagonal_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.cut_only_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleModuli warnings=0
+'TriangleGap.map_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.zmod_reduce_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.diagonal_zmod_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.diagonal_commRing_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleEPR warnings=0
+BUILT TriangleEPRBound warnings=0
+BUILT TriangleSeparation warnings=0
+'TriangleGap.equal_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.generator_count_of_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.reverse_generator_count_of_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.epr_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.triangle_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.no_cut_rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleOrdinary warnings=0
+BASE imports=3173; direct=#[Init, Mathlib.Algebra.Ring.Defs, Mathlib.Data.Fintype.BigOperators, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Fintype.Basic, Mathlib.Data.Matrix.Rank, Mathlib.Tactic.Ring, Mathlib.Tactic.FinCases, Mathlib.Algebra.BigOperators.Fin, Mathlib.LinearAlgebra.Matrix.ToLin, Mathlib.LinearAlgebra.FiniteDimensional.Lemmas, Mathlib.LinearAlgebra.Dimension.Constructions, Mathlib.Algebra.Field.ZMod, Mathlib.RingTheory.Ideal.Quotient.Basic, Mathlib.RingTheory.Ideal.Maximal, Mathlib.Data.Fintype.Prod, Mathlib.LinearAlgebra.FreeModule.StrongRankCondition, Mathlib.Analysis.SpecialFunctions.Log.Basic]; trust=0
+REPLAY TriangleModel declarations=2 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleCuts declarations=12 compilerSymbolsSkipped=0 identicalDuplicates=0
+DUPLICATE-IDENTICAL	TriangleFieldLower	TriangleGap.diagonal.eq_1
+REPLAY TriangleFieldLower declarations=13 compilerSymbolsSkipped=0 identicalDuplicates=1
+REPLAY TriangleExact declarations=1 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleModuli declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+DUPLICATE-IDENTICAL	TriangleEPR	TriangleGap.diagonal.eq_1
+REPLAY TriangleEPR declarations=39 compilerSymbolsSkipped=33 identicalDuplicates=1
+REPLAY TriangleEPRBound declarations=3 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleSeparation declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleOrdinary declarations=120 compilerSymbolsSkipped=17 identicalDuplicates=0
+VERIFIED modules=9 declarations=200 theoremDeclarations=114 axioms=#[propext, Classical.choice, Quot.sound]
+TriangleGap.Ordinary.port_card : ∀ (L : TriangleGap.Ordinary.Layout) (t : TriangleGap.Ordinary.Tag),
+  Eq.{1} (Fintype.card.{0} (TriangleGap.Ordinary.Port L t)) (TriangleGap.Ordinary.width L t)
+'TriangleGap.Ordinary.port_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Ordinary.width_pos : ∀ (L : TriangleGap.Ordinary.Layout) (t : TriangleGap.Ordinary.Tag),
+  LT.lt.{0} 0 (TriangleGap.Ordinary.width L t)
+'TriangleGap.Ordinary.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Ordinary.cost_eq : ∀ (L : TriangleGap.Ordinary.Layout),
+  Eq.{1} (TriangleGap.Ordinary.cost L)
+    (HMul.hMul.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} (TriangleGap.Ordinary.width L TriangleGap.Ordinary.Tag.ab)
+        (TriangleGap.Ordinary.width L TriangleGap.Ordinary.Tag.ac))
+      (TriangleGap.Ordinary.width L TriangleGap.Ordinary.Tag.bc))
+'TriangleGap.Ordinary.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Ordinary.logCost_eq : ∀ (L : TriangleGap.Ordinary.Layout),
+  Eq.{1} (TriangleGap.Ordinary.logCost L) (Real.log ↑(TriangleGap.Ordinary.cost L))
+'TriangleGap.Ordinary.logCost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Ordinary.normalize.{u_1} : ∀ {L : TriangleGap.Ordinary.Layout} {K : Type u_1} [inst : CommSemiring.{u_1} K]
+  (U : TriangleGap.Ordinary.Local.{u_1} L K),
+  Eq.{u_1 + 1} (TriangleGap.Ordinary.raw.{u_1} U)
+    (TriangleGap.contract.{u_1} (TriangleGap.Ordinary.packA.{u_1} U) (TriangleGap.Ordinary.packB.{u_1} U)
+      (TriangleGap.Ordinary.packC.{u_1} U))
+'TriangleGap.Ordinary.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Ordinary.cut_ranks.{u_1} : ∀ {L : TriangleGap.Ordinary.Layout} {R : Type u_1} [inst : CommRing.{u_1} R]
+  (V : TriangleGap.Ordinary.Local.{u_1} L R),
+  And
+    (Eq.{1} (Matrix.rank.{0, 0, u_1} (TriangleGap.flatA.{u_1} (TriangleGap.Ordinary.raw.{u_1} V)))
+      (Matrix.rank.{0, 0, u_1}
+        (TriangleGap.flatA.{u_1}
+          (TriangleGap.contract.{u_1} (TriangleGap.Ordinary.packA.{u_1} V) (TriangleGap.Ordinary.packB.{u_1} V)
+            (TriangleGap.Ordinary.packC.{u_1} V)))))
+    (And
+      (Eq.{1} (Matrix.rank.{0, 0, u_1} (TriangleGap.flatB.{u_1} (TriangleGap.Ordinary.raw.{u_1} V)))
+        (Matrix.rank.{0, 0, u_1}
+          (TriangleGap.flatB.{u_1}
+            (TriangleGap.contract.{u_1} (TriangleGap.Ordinary.packA.{u_1} V) (TriangleGap.Ordinary.packB.{u_1} V)
+              (TriangleGap.Ordinary.packC.{u_1} V)))))
+      (Eq.{1} (Matrix.rank.{0, 0, u_1} (TriangleGap.flatC.{u_1} (TriangleGap.Ordinary.raw.{u_1} V)))
+        (Matrix.rank.{0, 0, u_1}
+          (TriangleGap.flatC.{u_1}
+            (TriangleGap.contract.{u_1} (TriangleGap.Ordinary.packA.{u_1} V) (TriangleGap.Ordinary.packB.{u_1} V)
+              (TriangleGap.Ordinary.packC.{u_1} V))))))
+'TriangleGap.Ordinary.cut_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Ordinary.lift_arrays.{u_1} : ∀ {L : TriangleGap.Ordinary.Layout} {K : Type u_1}
+  [inst : CommSemiring.{u_1} K]
+  (A :
+    Fin 4 →
+      Fin (TriangleGap.Ordinary.width L TriangleGap.Ordinary.Tag.ab) →
+        Fin (TriangleGap.Ordinary.width L TriangleGap.Ordinary.Tag.ac) → K)
+  (B :
+    Fin 4 →
+      Fin (TriangleGap.Ordinary.width L TriangleGap.Ordinary.Tag.ab) →
+        Fin (TriangleGap.Ordinary.width L TriangleGap.Ordinary.Tag.bc) → K)
+  (C :
+    Fin 4 →
+      Fin (TriangleGap.Ordinary.width L TriangleGap.Ordinary.Tag.ac) →
+        Fin (TriangleGap.Ordinary.width L TriangleGap.Ordinary.Tag.bc) → K),
+  Exists.{u_1 + 1} fun (V : TriangleGap.Ordinary.Local.{u_1} L K) =>
+    Eq.{u_1 + 1} (TriangleGap.Ordinary.raw.{u_1} V) (TriangleGap.contract.{u_1} A B C)
+'TriangleGap.Ordinary.lift_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Ordinary.fixed_layout.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K]
+  (L : TriangleGap.Ordinary.Layout) (T : Fin 4 → Fin 4 → Fin 4 → K),
+  Iff
+    (Exists.{u_1 + 1} fun (V : TriangleGap.Ordinary.Local.{u_1} L K) =>
+      Eq.{u_1 + 1} (TriangleGap.Ordinary.raw.{u_1} V) T)
+    (TriangleGap.Ordinary.Feasible.{u_1} T (TriangleGap.Ordinary.width L TriangleGap.Ordinary.Tag.ab)
+      (TriangleGap.Ordinary.width L TriangleGap.Ordinary.Tag.ac)
+      (TriangleGap.Ordinary.width L TriangleGap.Ordinary.Tag.bc))
+'TriangleGap.Ordinary.fixed_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Ordinary.attainable.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] (T : Fin 4 → Fin 4 → Fin 4 → K)
+  (d : Nat),
+  Iff
+    (Exists.{1} fun (L : TriangleGap.Ordinary.Layout) =>
+      Exists.{u_1 + 1} fun (V : TriangleGap.Ordinary.Local.{u_1} L K) =>
+        And (Eq.{1} (TriangleGap.Ordinary.cost L) d) (Eq.{u_1 + 1} (TriangleGap.Ordinary.raw.{u_1} V) T))
+    (Exists.{1} fun (a : Nat) =>
+      Exists.{1} fun (b : Nat) =>
+        Exists.{1} fun (c : Nat) =>
+          And (LT.lt.{0} 0 a)
+            (And (LT.lt.{0} 0 b)
+              (And (LT.lt.{0} 0 c)
+                (And (Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} a b) c) d)
+                  (TriangleGap.Ordinary.Feasible.{u_1} T a b c)))))
+'TriangleGap.Ordinary.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Ordinary.transfer.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {T : Fin 4 → Fin 4 → Fin 4 → K}
+  {d : Nat}, TriangleGap.ProductOptimum.{u_1} T d → TriangleGap.Ordinary.Opt.{u_1} T d
+'TriangleGap.Ordinary.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Ordinary.opt_iff.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {T : Fin 4 → Fin 4 → Fin 4 → K}
+  {d : Nat}, Ne.{u_1 + 1} T 0 → Iff (TriangleGap.Ordinary.Opt.{u_1} T d) (TriangleGap.ProductOptimum.{u_1} T d)
+'TriangleGap.Ordinary.opt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Ordinary.cost_pos : ∀ (M : TriangleGap.Ordinary.Layout), LT.lt.{0} 0 (TriangleGap.Ordinary.cost M)
+'TriangleGap.Ordinary.cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Ordinary.log_transfer.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K]
+  {T : Fin 4 → Fin 4 → Fin 4 → K} {d : Nat},
+  TriangleGap.Ordinary.Opt.{u_1} T d → TriangleGap.Ordinary.LogOpt.{u_1} T (Real.log ↑d)
+'TriangleGap.Ordinary.log_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Ordinary.zero_exception.{u_1} : ∀ (K : Type u_1) [inst : CommSemiring.{u_1} K],
+  And (TriangleGap.Ordinary.Opt.{u_1} 0 1) (Not (TriangleGap.ProductOptimum.{u_1} 0 1))
+'TriangleGap.Ordinary.zero_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Ordinary.separation.{u_1} : ∀ (R : Type u_1) [inst : CommRing.{u_1} R] [inst_1 : Nontrivial.{u_1} R],
+  And (TriangleGap.cutsFour.{u_1} (TriangleGap.epr.{u_1} R))
+    (And (TriangleGap.cutsFour.{u_1} (TriangleGap.diagonal.{u_1} R))
+      (And (TriangleGap.Ordinary.Opt.{u_1} (TriangleGap.epr.{u_1} R) 8)
+        (And (TriangleGap.Ordinary.Opt.{u_1} (TriangleGap.diagonal.{u_1} R) 16)
+          (And (TriangleGap.Ordinary.LogOpt.{u_1} (TriangleGap.epr.{u_1} R) (Real.log 8))
+            (TriangleGap.Ordinary.LogOpt.{u_1} (TriangleGap.diagonal.{u_1} R) (Real.log 16))))))
+'TriangleGap.Ordinary.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Ordinary.no_rank_formula.{u_1} : ∀ (R : Type u_1) [inst : CommRing.{u_1} R] [inst_1 : Nontrivial.{u_1} R],
+  Not
+    (Exists.{1} fun (f : Nat → Nat → Nat → Nat) =>
+      ∀ (S : Fin 4 → Fin 4 → Fin 4 → R),
+        TriangleGap.Ordinary.Opt.{u_1} S
+          (f (Matrix.rank.{0, 0, u_1} (TriangleGap.flatA.{u_1} S)) (Matrix.rank.{0, 0, u_1} (TriangleGap.flatB.{u_1} S))
+            (Matrix.rank.{0, 0, u_1} (TriangleGap.flatC.{u_1} S))))
+'TriangleGap.Ordinary.no_rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: project source build + safe declaration kernel replay + public theorem and axiom checks.
+F2 exhaustive scalar entries, n<=3, width 2, <=12 bits: 220 layouts, 213272 checks
+Z/m for m=2,3,4,6: 96 sampled 4x4x4 tensors, 6144 coefficient checks
+PASS. Negative control: inconsistent relabeling changes 1 to 0.

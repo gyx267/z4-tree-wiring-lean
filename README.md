@@ -31,9 +31,11 @@ and *Arithmetic Tensor Geometry*.
 The [independently replayed triangle example](triangle-gap/README.md) shows
 that two tensors with the same three cut ranks (4, 4, 4) have exact minimum
 width products 8 and 16. The Lean result holds over nonzero commutative
-rings with identity, in the three-site grouped model only. The example
-and its literature context are separate from the finite-tree theorem; no
-priority is claimed.
+rings with identity. The [ordinary-wire extension](triangle-gap/ordinary/README.md)
+proves the same optima for arbitrary finite lists of positive-width wires on
+these three sites, including free private loops. It also checks the natural-log
+costs and the zero-target caveat. No auxiliary sites are allowed. This result
+is separate from the finite-tree theorem and makes no priority claim.
 
 ## Extension to prime-power moduli
 
