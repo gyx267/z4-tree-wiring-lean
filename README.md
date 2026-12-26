@@ -26,6 +26,13 @@ attribution](all-moduli-real/REPRODUCE.md#mathematical-context) for Huang's
 *Arithmetic Tensor Fields* (Theorems 3.3 and 3.7), Ye–Lim's tree-rank work,
 and *Arithmetic Tensor Geometry*.
 
+## Finite-graph normalization
+
+The [finite-graph theorem](finite-graph/README.md) groups parallel wires
+and sums out private loops on arbitrary finite graphs. It preserves the
+tensor, cut ranks, nonloop width product and edge-weighted log costs with
+free loops. This representation equivalence does not give a general optimum.
+
 ## Separate three-site triangle example
 
 The [independently replayed triangle example](triangle-gap/README.md) shows

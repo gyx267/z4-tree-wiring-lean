@@ -1,0 +1,92 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean-commit 6caaee842e9495688c1567e78c0e68dbb96942aa
+verifier-sha256 1c0fa6abf54b13bd804fe923b01764308964938ac3e8e6dbb655d32458241543
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets c4919189477c3221e6a204008998b0d724f49904
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries f5d04a9c4973d401c8c92500711518f7c656f034
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+source cd1efcb42fb68fff8dc90c7e44155b26cee58938c80d6bd95d694171f8583070  FiniteWire.lean
+SOURCE SCREEN passed (including no project axiom/sorry/admit/unsafe/native_decide); fresh LEAN_PATH
+BUILT FiniteWire warnings=0
+BASE imports=3169; direct=#[Init, Mathlib.Analysis.SpecialFunctions.Log.Basic, Mathlib.Data.Fintype.BigOperators, Mathlib.Data.Matrix.Rank]; trust=0
+REPLAY FiniteWire declarations=52 compilerSymbolsSkipped=0 identicalDuplicates=0
+VERIFIED modules=1 declarations=52 theoremDeclarations=23 axioms=#[propext, Classical.choice, Quot.sound]
+@WireGraph.width_pos : ∀ {V E W : Type} [inst : DecidableEq.{1} V] [inst_1 : DecidableEq.{1} E] [inst_2 : Fintype.{0} W]
+  (L : WireGraph.Layout V E W) (e : E), LT.lt.{0} 0 (WireGraph.width L e)
+'WireGraph.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.bundle_card : ∀ {V E W : Type} [inst : DecidableEq.{1} V] [inst_1 : DecidableEq.{1} E]
+  [inst_2 : DecidableEq.{1} W] [inst_3 : Fintype.{0} W] (L : WireGraph.Layout V E W) (e : E),
+  Eq.{1} (Fintype.card.{0} (WireGraph.Bundle L (Sum.inl.{0, 0} e))) (WireGraph.width L e)
+'WireGraph.bundle_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.normalize.{u_1} : ∀ {V E W : Type} [inst : DecidableEq.{1} V] [inst_1 : DecidableEq.{1} E]
+  [inst_2 : DecidableEq.{1} W] [inst_3 : Fintype.{0} V] [inst_4 : Fintype.{0} E] [inst_5 : Fintype.{0} W]
+  (L : WireGraph.Layout V E W) (inc : V → E → Prop) {X : V → Type} {K : Type u_1} [inst_6 : CommSemiring.{u_1} K]
+  (A : WireGraph.RawLocal.{u_1} L inc X K),
+  Eq.{u_1 + 1} (WireGraph.raw.{u_1} L inc A)
+    (WireGraph.grouped.{u_1} inc (WireGraph.width L) (WireGraph.pack.{u_1} L inc A))
+'WireGraph.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.lift_arrays.{u_1} : ∀ {V E W : Type} [inst : DecidableEq.{1} V] [inst_1 : DecidableEq.{1} E]
+  [inst_2 : DecidableEq.{1} W] [inst_3 : Fintype.{0} W] (L : WireGraph.Layout V E W) (inc : V → E → Prop) {X : V → Type}
+  {K : Type u_1} [inst_4 : CommSemiring.{u_1} K] (B : WireGraph.GroupLocal.{u_1} inc X K (WireGraph.width L)),
+  Exists.{u_1 + 1} fun (A : WireGraph.RawLocal.{u_1} L inc X K) => Eq.{u_1 + 1} (WireGraph.pack.{u_1} L inc A) B
+'WireGraph.lift_arrays' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.fixed_layout.{u_1} : ∀ {V E W : Type} [inst : DecidableEq.{1} V] [inst_1 : DecidableEq.{1} E]
+  [inst_2 : DecidableEq.{1} W] [inst_3 : Fintype.{0} V] [inst_4 : Fintype.{0} E] [inst_5 : Fintype.{0} W]
+  (L : WireGraph.Layout V E W) (inc : V → E → Prop) {X : V → Type} {K : Type u_1} [inst_6 : CommSemiring.{u_1} K]
+  (T : ((v : V) → X v) → K),
+  Iff (Exists.{u_1 + 1} fun (A : WireGraph.RawLocal.{u_1} L inc X K) => Eq.{u_1 + 1} (WireGraph.raw.{u_1} L inc A) T)
+    (Exists.{u_1 + 1} fun (B : WireGraph.GroupLocal.{u_1} inc X K (WireGraph.width L)) =>
+      Eq.{u_1 + 1} (WireGraph.grouped.{u_1} inc (WireGraph.width L) B) T)
+'WireGraph.fixed_layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.product_eq : ∀ {V E W : Type} [inst : DecidableEq.{1} V] [inst_1 : DecidableEq.{1} E]
+  [inst_2 : Fintype.{0} V] [inst_3 : Fintype.{0} E] [inst_4 : Fintype.{0} W] (L : WireGraph.Layout V E W),
+  Eq.{1} (WireGraph.productCost L) (Finset.prod.{0, 0} Finset.univ.{0} fun (e : E) => WireGraph.width L e)
+'WireGraph.product_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.log_eq : ∀ {V E W : Type} [inst : DecidableEq.{1} V] [inst_1 : DecidableEq.{1} E] [inst_2 : Fintype.{0} V]
+  [inst_3 : Fintype.{0} E] [inst_4 : Fintype.{0} W] (L : WireGraph.Layout V E W) (w : E → Real),
+  Eq.{1} (WireGraph.logCost L w)
+    (Finset.sum.{0, 0} Finset.univ.{0} fun (e : E) => HMul.hMul.{0, 0, 0} (w e) (Real.log ↑(WireGraph.width L e)))
+'WireGraph.log_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.single_width : ∀ {V E : Type} [inst : DecidableEq.{1} V] [inst_1 : DecidableEq.{1} E]
+  [inst_2 : Fintype.{0} E] (D : E → Nat) (h : ∀ (e : E), LT.lt.{0} 0 (D e)),
+  Eq.{1} (WireGraph.width (WireGraph.single V D h)) D
+'WireGraph.single_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.attainable.{u_1} : ∀ {V E : Type} [inst : DecidableEq.{1} V] [inst : DecidableEq.{1} E]
+  [inst_1 : Fintype.{0} V] [inst_2 : Fintype.{0} E] (inc : V → E → Prop) {X : V → Type} {K : Type u_1}
+  [inst_3 : CommSemiring.{u_1} K] (T : ((v : V) → X v) → K) (d : Nat) (r : (E → Real) → Real),
+  Iff
+    (Exists.{2} fun (I : Type) =>
+      Exists.{1} fun (x : Fintype.{0} I) =>
+        Exists.{1} fun (x_1 : DecidableEq.{1} I) =>
+          Exists.{1} fun (M : WireGraph.Layout V E I) =>
+            Exists.{u_1 + 1} fun (A : WireGraph.RawLocal.{u_1} M inc X K) =>
+              And (Eq.{u_1 + 1} (WireGraph.raw.{u_1} M inc A) T)
+                (And (Eq.{1} (WireGraph.productCost M) d) (Eq.{1} (WireGraph.logCost M) r)))
+    (Exists.{1} fun (D : E → Nat) =>
+      Exists.{0} fun (x : ∀ (e : E), LT.lt.{0} 0 (D e)) =>
+        Exists.{u_1 + 1} fun (B : WireGraph.GroupLocal.{u_1} inc X K D) =>
+          And (Eq.{u_1 + 1} (WireGraph.grouped.{u_1} inc D B) T)
+            (And (Eq.{1} (Finset.prod.{0, 0} Finset.univ.{0} fun (e : E) => D e) d)
+              (Eq.{1}
+                (fun (w : E → Real) =>
+                  Finset.sum.{0, 0} Finset.univ.{0} fun (e : E) => HMul.hMul.{0, 0, 0} (w e) (Real.log ↑(D e)))
+                r)))
+'WireGraph.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.cut_rank.{u_1} : ∀ {V E W : Type} [inst : DecidableEq.{1} V] [inst_1 : DecidableEq.{1} E]
+  [inst_2 : DecidableEq.{1} W] [inst_3 : Fintype.{0} V] [inst_4 : Fintype.{0} E] [inst_5 : Fintype.{0} W]
+  (L : WireGraph.Layout V E W) (inc : V → E → Prop) {X : V → Type} {R : Type u_1} [inst_6 : CommRing.{u_1} R]
+  {I J : Type} [inst_7 : Fintype.{0} J] (join : I → J → (v : V) → X v) (A : WireGraph.RawLocal.{u_1} L inc X R),
+  Eq.{1} (Matrix.rank.{0, 0, u_1} (Matrix.of.{u_1, 0, 0} fun (i : I) (j : J) => WireGraph.raw.{u_1} L inc A (join i j)))
+    (Matrix.rank.{0, 0, u_1}
+      (Matrix.of.{u_1, 0, 0} fun (i : I) (j : J) =>
+        WireGraph.grouped.{u_1} inc (WireGraph.width L) (WireGraph.pack.{u_1} L inc A) (join i j)))
+'WireGraph.cut_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: project source build + safe declaration kernel replay + public theorem and axiom checks.
+F2 exhaustive scalar: 171 layouts, 37187 assignments of local tables
+Random mixed dimensions, m=2,3,4,6, n=1..8: 320 scalar checks
+PASS. Charged-loop and inconsistent-tariff negative controls separated.
