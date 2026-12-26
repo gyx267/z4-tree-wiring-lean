@@ -66,6 +66,18 @@ therefore holds for ordinary wires on the cycle.
 
 The [one-point attachment theorem](finite-graph/attachments/README.md) preserves every budget and minimum on any finite base network when the added sites have singleton physical inputs and all new edges together meet at most one old vertex. This extends the cycle formulas to such attachments. A verified two-contact example changes feasibility.
 
+## Three-terminal distances and branches
+
+The [branch and routing results](finite-graph/branches/README.md) give the EPR minimum
+$2^P$ for the sum $P$ of the three pairwise graph distances, with unit
+tariffs and free loops. A matching median route gives the same minimum
+for any tensor with three singleton ranks four. On a connected unicyclic
+graph the copy minimum is $4^s$ for the smallest number $s$ of edges
+connecting the terminals. The gap is strict precisely for three distinct
+cycle projections with the longest arc shorter than the other two together.
+The linked note distinguishes Lean proofs for explicit witnesses from
+the graph arguments constructing them.
+
 ## Extension to prime-power moduli
 
 The [independently replayed prime-power extension](prime-power/REPLAY.md)
