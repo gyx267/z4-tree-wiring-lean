@@ -1,6 +1,6 @@
 # Three-terminal copy tensors: asymptotic minimum cost and fixed-resource capacity
 
-AI-developed mathematical appendix. The results below are mathematical proofs, not Lean statements; the companion verifier is finite arithmetic and coefficient testing, not a substitute for a proof or a claim of priority.
+AI-developed mathematical appendix. Theorems A and B below are mathematical proofs, not complete Lean statements. Their exact integer helper-filtering core is formalized separately in `Filter.lean` (see Section 7). The companion verifier is finite arithmetic and coefficient testing, not a substitute for a proof or a claim of priority.
 
 ## Setting and statements
 
@@ -181,3 +181,25 @@ Run the independent small verifier from repository root:
 python3 finite-graph/asymptotic-copy/check_small.py
 ```
 It tests the exact integer filtering, local coefficient uniqueness, padded helper labels, and the weighted ball-load inequality; it is not a Lean kernel check.
+
+
+## 7. Lean verification boundary
+
+[Filter.lean](Filter.lean) is an independent Lean 4.19.0 source using the repository's pinned Mathlib version. It formalizes the integer filtering and exact local coefficient contraction, not the complete graph-level Theorems A and B.
+
+* For arbitrary positive or zero block parameters, `square_identity`, `sum_squares`, and `good_iff_zero` show that the local integer exponent tests agree exactly with the blockwise triple-sum test. `pairA_unique`, `pairB_unique`, and `pairC_unique` establish the three local inverses.
+* `signed_injective`, `signed_surjective`, `support_good`, `support_words`, `support_unique` and `support_exists` prove correctness and uniqueness of signed finite helper labels. `entryA`, `entryB`, `entryC` are actual local 0/1 indicator tables; their three-table finite contraction is `filtered`. `filter_eval` proves it equals the exact copy tensor over any commutative semiring. `fA_bound`, `fB_bound`, `fC_bound`, `SA_bound`, `SB_bound`, `SC_bound` and `filter_eval_bounded` give the uniform signed helper bound $15M^2t$.
+* `word_cardinality`, `helper_cardinality`, and `exists_large_fiber` prove the block alphabet count and an integer pigeonhole bound, using $3M$ possible sum buckets (the slightly sharper $3M-2$ count used in the written proof is not needed for the stated error bound). `exists_large_binary_fiber` and `exists_binary_output_embedding` construct the finite output alphabet restriction for $q\ge2$ and $r\le(2q-2)t$.
+* The most direct endpoint is `exists_exact_binary_filter`: for arbitrary $q,t,r$ in that range it proves there exist a sum value and an injective map from the $2^r$ physical letters into the legal block alphabet, such that the actual finite contraction equals the $D_{2^r}$ indicator tensor for **any** commutative semiring.
+* The file uses the native finite product helper alphabet of dimension $(2B+1)^2$. Its binary padding, graph-specific tree and path implementations, graph metric lower bound, cost multiplication, hypergraph splitting operations and limiting asymptotic estimates are written mathematical arguments, not part of this Lean file.
+
+Verification was performed by elaboration and kernel checking with trust zero and warnings as errors, directly from the complete source. Reproduction with the pinned Lean executable and a Mathlib checkout with the relevant imports built or cached:
+
+```bash
+# Set MATHLIB to the pinned Mathlib directory.
+# Set LEAN_BIN to the Lean 4.19.0 executable.
+export LEAN_PATH="$MATHLIB/.lake/build/lib/lean:$(find "$MATHLIB/.lake/packages" -path '*/.lake/build/lib/lean' -type d | paste -sd:)"
+"$LEAN_BIN" --trust=0 -DwarningAsError=true --stdin < finite-graph/asymptotic-copy/Filter.lean
+```
+
+Recorded local check: exit code 0, no compiler warnings; each of the nine printed proof endpoints uses only the standard Lean axioms. The square identity uses only `propext` and `Quot.sound`; all other printed endpoints use `propext`, `Classical.choice`, and `Quot.sound`. This is a source-level Lean verification of the filtering module, not a claim that the complete graph results have been formalized.
