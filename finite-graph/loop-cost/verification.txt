@@ -1,0 +1,65 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean-commit 6caaee842e9495688c1567e78c0e68dbb96942aa
+verifier-sha256 1c0fa6abf54b13bd804fe923b01764308964938ac3e8e6dbb655d32458241543
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets c4919189477c3221e6a204008998b0d724f49904
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries f5d04a9c4973d401c8c92500711518f7c656f034
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+source cd1efcb42fb68fff8dc90c7e44155b26cee58938c80d6bd95d694171f8583070  FiniteWire.lean
+source d2178f7c44ba914492ea8171e9fb831078ffff26c82dc1fae38eaf784d844f01  LoopBoundary.lean
+SOURCE SCREEN passed (including no project axiom/sorry/admit/unsafe/native_decide); fresh LEAN_PATH
+BUILT FiniteWire warnings=0
+BUILT LoopBoundary warnings=0
+BASE imports=3169; direct=#[Init, Mathlib.Analysis.SpecialFunctions.Log.Basic, Mathlib.Data.Fintype.BigOperators, Mathlib.Data.Matrix.Rank]; trust=0
+REPLAY FiniteWire declarations=52 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY LoopBoundary declarations=17 compilerSymbolsSkipped=0 identicalDuplicates=0
+VERIFIED modules=2 declarations=69 theoremDeclarations=35 axioms=#[propext, Classical.choice, Quot.sound]
+@WireGraph.LoopCost.decompose : ∀ {V E W : Type} [inst : Fintype.{0} V] [inst : Fintype.{0} E] [inst_1 : Fintype.{0} W]
+  [inst_2 : DecidableEq.{1} V] [inst_3 : DecidableEq.{1} E] (L : WireGraph.Layout V E W) (w : E → Real) (u : V → Real),
+  Eq.{1} (WireGraph.LoopCost.paid L w u)
+    (HAdd.hAdd.{0, 0, 0} (WireGraph.LoopCost.groupedPrice (WireGraph.width L) w)
+      (Finset.sum.{0, 0} Finset.univ.{0} fun (i : W) => WireGraph.LoopCost.extra L u i))
+'WireGraph.LoopCost.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.LoopCost.extra_nonneg : ∀ {V E W : Type} (L : WireGraph.Layout V E W) (u : V → Real),
+  (∀ (v : V), LE.le.{0} 0 (u v)) → ∀ (i : W), LE.le.{0} 0 (WireGraph.LoopCost.extra L u i)
+'WireGraph.LoopCost.extra_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.LoopCost.fixed_price_iff : ∀ {V E W : Type} [inst : Fintype.{0} V] [inst : Fintype.{0} E]
+  [inst_1 : Fintype.{0} W] [inst_2 : DecidableEq.{1} V] [inst_3 : DecidableEq.{1} E] (L : WireGraph.Layout V E W)
+  (w : E → Real) (u : V → Real),
+  (∀ (v : V), LE.le.{0} 0 (u v)) →
+    Iff (Eq.{1} (WireGraph.LoopCost.paid L w u) (WireGraph.LoopCost.groupedPrice (WireGraph.width L) w))
+      (∀ (i : W) (v : V),
+        Eq.{1} (WireGraph.Layout.tag L i) (Sum.inr.{0, 0} v) →
+          Or (Eq.{1} (u v) 0) (Eq.{1} (WireGraph.Layout.dim L i) 1))
+'WireGraph.LoopCost.fixed_price_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.LoopCost.single_price : ∀ {V E : Type} [inst : Fintype.{0} E] (D : E → Nat)
+  (h : ∀ (e : E), LT.lt.{0} 0 (D e)) (w : E → Real) (u : V → Real),
+  Eq.{1} (WireGraph.LoopCost.paid (WireGraph.single V D h) w u) (WireGraph.LoopCost.groupedPrice D w)
+'WireGraph.LoopCost.single_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.LoopCost.loop_price : ∀ {V E : Type} (v : V) (w : E → Real) (u : V → Real),
+  Eq.{1}
+    (WireGraph.LoopCost.paid { tag := fun (x : Unit) => Sum.inr.{0, 0} v, dim := fun (x : Unit) => 2, pos := ⋯ } w u)
+    (HMul.hMul.{0, 0, 0} (u v) (Real.log 2))
+'WireGraph.LoopCost.loop_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.LoopCost.universal_price : ∀ {V E : Type} [inst : Fintype.{0} V] [inst : Fintype.{0} E]
+  [inst_1 : DecidableEq.{1} V] [inst_2 : DecidableEq.{1} E] (w : E → Real) (u : V → Real),
+  Iff
+    (∀ (I : Type) (x : Fintype.{0} I) (M : WireGraph.Layout V E I),
+      Eq.{1} (WireGraph.LoopCost.paid M w u) (WireGraph.LoopCost.groupedPrice (WireGraph.width M) w))
+    (∀ (v : V), Eq.{1} (u v) 0)
+'WireGraph.LoopCost.universal_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WireGraph.LoopCost.budget_iff.{u_1} : ∀ {V E : Type} [inst : Fintype.{0} V] [inst_1 : Fintype.{0} E]
+  [inst_2 : DecidableEq.{1} V] [inst_3 : DecidableEq.{1} E] (inc : V → E → Prop) (X : V → Type) (K : Type u_1)
+  [inst_4 : CommSemiring.{u_1} K] (u : V → Real),
+  Iff
+    (∀ (w : E → Real) (T : ((v : V) → X v) → K) (b : Real),
+      Iff (WireGraph.LoopCost.RawBudget.{u_1} inc X K w u T b) (WireGraph.LoopCost.GroupBudget.{u_1} inc X K w T b))
+    (∀ (v : V), LE.le.{0} 0 (u v))
+'WireGraph.LoopCost.budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: project source build + safe declaration kernel replay + public theorem and axiom checks.
+PASS. 2880 fixed-price cases, 5040 budget cases, 12 negative-tariff witnesses.

@@ -62,6 +62,10 @@ with arbitrarily many scalar auxiliary sites see [terminal hosts](terminals/READ
 The [cycle threshold result](cycles/README.md) handles grouped paths when
 the terminal triangle is subdivided, and includes triangle-free cycles.
 
+The [loop tariff theorem](loop-cost/README.md) distinguishes preservation
+of every individual price (zero loop tariffs) from preservation of feasibility
+at every budget for all edge tariffs and targets (nonnegative loop tariffs).
+
 ## Reproduce
 
 Use the [pinned Lean and Mathlib setup](../triangle-gap/README.md#lean-endpoints-and-replay).

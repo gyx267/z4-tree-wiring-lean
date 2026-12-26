@@ -31,7 +31,10 @@ and *Arithmetic Tensor Geometry*.
 The [finite-graph theorem](finite-graph/README.md) groups parallel wires
 and sums out private loops on arbitrary finite graphs. It preserves the
 tensor, cut ranks, nonloop width product and edge-weighted log costs with
-free loops. This representation equivalence does not give a general optimum.
+free loops. The [loop tariff result](finite-graph/loop-cost/README.md)
+proves that nonnegative private charges suffice for equivalence at every
+budget, while preserving every layout's price requires free loops.
+This representation equivalence does not give a general optimum.
 
 ## Separate three-site triangle example
 
