@@ -1,0 +1,134 @@
+Independent verification (AI-developed proof, Lean 4.19.0)
+
+Lean commit: 6caaee842e9495688c1567e78c0e68dbb96942aa
+Mathlib commit: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Mathlib manifest SHA-256: 5c6421b650bc87a2427a892a39e5522dc44543ca4ac1bd6e9f08d536c044a752
+External verifier Replay.lean SHA-256: 1c0fa6abf54b13bd804fe923b01764308964938ac3e8e6dbb655d32458241543
+Public baseline: 46a32a0ee0d5d70701b5e92c3592aa02f7612d56
+All eighteen pre-existing source dependency Git blob identifiers matched the public baseline.
+All forty source SHA-256 entries in SHA256SUMS match the checked source bytes.
+Conservative source screen as in triangle-gap/replay.py passed without relaxing its blocked tokens.
+
+Clean source verification:
+- Original 37-module source build passed with warnings treated as errors, zero warnings.
+- Initial strict replay rejected an unsafe compiler-generated specialization for the executable Finset.filter edge definition in ConeMasks. This was not a project axiom or a mathematical proof failure. The source correction marks the four finite data definitions explicitly noncomputable. The new model certificate definitions in CutRoutes, SteinerWeight and AllWeights are likewise explicitly noncomputable to avoid executable compiler artifacts. No change was made to the strict kernel replay verifier.
+- Every affected cone and final model module was independently rebuilt from the corrected sources against the freshly rebuilt original model dependencies. The final forty-module LEAN_PATH uses only those independent builds and the locked Mathlib dependencies.
+- Final strict trust-zero replay passed for all forty modules, without loosening the verifier, and eight selected public statements were checked.
+
+Generator verification:
+- python3 finite-graph/cone/generate.py NEW_DIRECTORY
+- All eight regenerated ConePart*.lean files byte-identical to source.
+- 48 stages, 2911 pair identities, 2747 decomposed pairs, 11261 greedy reductions, 27 terminal rays.
+- Every finite certificate uses kernel reduction (decide), not native_decide.
+- Independently reproduced integer checks and final ray set with a separate BigInt algorithm.
+
+Final kernel replay result:
+VERIFIED modules=40 declarations=2081 theoremDeclarations=1240 axioms=#[propext, Classical.choice, Quot.sound]
+
+Module replay summaries:
+REPLAY TriangleModel declarations=2 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleCuts declarations=12 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleFieldLower declarations=13 compilerSymbolsSkipped=0 identicalDuplicates=1
+REPLAY TriangleExact declarations=1 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleModuli declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleEPR declarations=39 compilerSymbolsSkipped=33 identicalDuplicates=1
+REPLAY TriangleEPRBound declarations=3 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleSeparation declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY CycleThreshold declarations=41 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY FiniteWire declarations=52 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PathTransfer declarations=19 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PathExpansion declarations=7 compilerSymbolsSkipped=8 identicalDuplicates=0
+REPLAY CycleBridge declarations=63 compilerSymbolsSkipped=5 identicalDuplicates=0
+REPLAY Attachments declarations=57 compilerSymbolsSkipped=15 identicalDuplicates=0
+REPLAY Branches declarations=110 compilerSymbolsSkipped=13 identicalDuplicates=0
+REPLAY Certificates declarations=75 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PairRoutes declarations=37 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Distance declarations=55 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY WireMetric declarations=59 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ButterflyCore declarations=31 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ButterflyUnit declarations=31 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Partitions declarations=51 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Weighted declarations=23 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY UnitExact declarations=10 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY MetricLower declarations=40 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ConeMasks declarations=4 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ConeCheck declarations=50 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ConeDual declarations=57 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ConePart0 declarations=64 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ConePart1 declarations=116 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ConePart2 declarations=132 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ConePart3 declarations=113 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ConePart4 declarations=188 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ConePart5 declarations=151 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ConePart6 declarations=159 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ConePart7 declarations=108 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ConeBound declarations=1 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY CutRoutes declarations=72 compilerSymbolsSkipped=2 identicalDuplicates=1
+REPLAY SteinerWeight declarations=14 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY AllWeights declarations=11 compilerSymbolsSkipped=0 identicalDuplicates=0
+
+Public theorem signatures and axioms:
+TriangleGap.Butterfly.UnitGraph.strict : ∀ (R : Type u_1) [inst : CommRing R] [inst_1 : Nontrivial R],
+  TriangleGap.Branch.Connected TriangleGap.Butterfly.UnitGraph.net ∧
+    TriangleGap.Branch.Binary TriangleGap.Butterfly.UnitGraph.net ∧
+      Function.Injective TriangleGap.Butterfly.UnitGraph.net.pos ∧
+        TriangleGap.Branch.Steiner TriangleGap.Butterfly.UnitGraph.net 8 ∧
+          TriangleGap.Branch.Best TriangleGap.Butterfly.UnitGraph.net (TriangleGap.diagonal R) 32768 ∧
+            32768 < 4 ^ 8 ∧
+              ¬TriangleGap.Branch.Best TriangleGap.Butterfly.UnitGraph.net (TriangleGap.diagonal R) (4 ^ 8)
+'TriangleGap.Butterfly.UnitGraph.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Butterfly.UnitGraph.not_universal : ∀ (R : Type u_1) [inst : CommRing R] [inst_1 : Nontrivial R],
+  ¬∀ (N : TriangleGap.Branch.Net),
+      TriangleGap.Branch.Connected N →
+        TriangleGap.Branch.Binary N →
+          Function.Injective N.pos →
+            ∀ (s : ℕ), TriangleGap.Branch.Steiner N s → TriangleGap.Branch.Best N (TriangleGap.diagonal R) (4 ^ s)
+'TriangleGap.Butterfly.UnitGraph.not_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Butterfly.Core.all_weights : ∀ (R : Type u_1) [inst : CommRing R] [inst_1 : Nontrivial R] (w : Fin 9 → ℝ),
+  (∀ (e : Fin 9), 0 ≤ w e) →
+    TriangleGap.Branch.OptCost TriangleGap.Butterfly.Core.net (TriangleGap.diagonal R) w
+      (TriangleGap.Butterfly.Core.bestPrice w)
+'TriangleGap.Butterfly.Core.all_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Butterfly.Core.all_weights_steiner : ∀ (R : Type u_1) [inst : CommRing R] [inst_1 : Nontrivial R]
+  (w : Fin 9 → ℝ),
+  (∀ (e : Fin 9), 0 ≤ w e) →
+    TriangleGap.Branch.OptCost TriangleGap.Butterfly.Core.net (TriangleGap.diagonal R) w
+      (min (∑ e, w e) (2 * TriangleGap.Butterfly.Core.steinerPrice w))
+'TriangleGap.Butterfly.Core.all_weights_steiner' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Butterfly.Core.steinerPrice_exact : ∀ (w : Fin 9 → ℝ),
+  (∀ (e : Fin 9), 0 ≤ w e) →
+    (∃ S,
+        TriangleGap.Branch.Spans TriangleGap.Butterfly.Core.net S ∧
+          TriangleGap.Butterfly.Core.steinerPrice w = ∑ e ∈ S, w e) ∧
+      ∀ (S : Finset (Fin 9)),
+        TriangleGap.Branch.Spans TriangleGap.Butterfly.Core.net S →
+          TriangleGap.Butterfly.Core.steinerPrice w ≤ ∑ e ∈ S, w e
+'TriangleGap.Butterfly.Core.steinerPrice_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Cone9.complete_chain : TriangleGap.Cone9.Chain TriangleGap.Cone9.startRows TriangleGap.Cone9.forms
+  TriangleGap.Cone9.r48
+'TriangleGap.Cone9.complete_chain' depends on axioms: [propext]
+TriangleGap.Cone9.lower : ∀ (w x : Fin 9 → ℝ) (c : ℝ),
+  (∀ (e : Fin 9), 0 ≤ w e) →
+    (∀ (e : Fin 9), 0 ≤ x e) →
+      (∀ m ∈ TriangleGap.Cone9.twoCuts, 2 ≤ ∑ e ∈ TriangleGap.Cone9.edges m, x e) →
+        (∀ m ∈ TriangleGap.Cone9.threeCuts, 4 ≤ ∑ e ∈ TriangleGap.Cone9.edges m, x e) →
+          c ≤ ∑ e, w e →
+            (∀ m ∈ TriangleGap.Cone9.trees, c ≤ 2 * ∑ e ∈ TriangleGap.Cone9.edges m, w e) → c ≤ ∑ e, w e * x e
+'TriangleGap.Cone9.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Branch.weighted_perimeter_bound : ∀ (N : TriangleGap.Branch.Net) (w : N.E → ℝ) (l r : N.E → N.V),
+  (∀ (v : N.V) (e : N.E), N.G v e ↔ v = l e ∨ v = r e) →
+    (∀ (e : N.E), 0 ≤ w e) →
+      ∀ (d : N.V → N.V → ℝ),
+        (∀ (v : N.V), d v v = 0) →
+          (∀ (v u : N.V), d v u = d u v) →
+            (∀ (v u z : N.V), d v z ≤ d v u + d u z) →
+              (∀ (e : N.E), d (l e) (r e) ≤ w e) →
+                ∀ {K : Type u_1} [inst : CommRing K] [inst_1 : Nontrivial K] {T : TriangleGap.Branch.Tensor K}
+                  {D : N.E → ℕ},
+                  TriangleGap.cutsFour T →
+                    TriangleGap.Branch.Fits N T D →
+                      d (N.pos 0) (N.pos 1) + d (N.pos 0) (N.pos 2) + d (N.pos 1) (N.pos 2) ≤
+                        TriangleGap.Branch.Charge N w D
+'TriangleGap.Branch.weighted_perimeter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Full local replay log SHA-256: e3400c2468b5ea812c82fc5632d1d839e32a1445aaecbba889a688ecef37ec1f
