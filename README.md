@@ -59,6 +59,11 @@ On a hexagon with evenly spaced terminals the products are 64 and 256.
 All internal vertices have a single physical state. No extra chords or
 branches are assumed in this cycle model.
 
+The [ordinary-wire cycle bridge](finite-graph/bridge/README.md)
+identifies the incidence and path models for every attainable cost, including
+parallel wires, empty bundles and free private loops. The same sharp threshold
+therefore holds for ordinary wires on the cycle.
+
 ## Extension to prime-power moduli
 
 The [independently replayed prime-power extension](prime-power/REPLAY.md)

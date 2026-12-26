@@ -66,6 +66,11 @@ The [loop tariff theorem](loop-cost/README.md) distinguishes preservation
 of every individual price (zero loop tariffs) from preservation of feasibility
 at every budget for all edge tariffs and targets (nonnegative loop tariffs).
 
+The [ordinary-wire cycle bridge](bridge/README.md)
+identifies the incidence and path models for every attainable cost, including
+parallel wires, empty bundles and free private loops. The same sharp threshold
+therefore holds for ordinary wires on the cycle.
+
 ## Reproduce
 
 Use the [pinned Lean and Mathlib setup](../triangle-gap/README.md#lean-endpoints-and-replay).

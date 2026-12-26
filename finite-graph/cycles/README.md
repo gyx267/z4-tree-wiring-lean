@@ -80,8 +80,9 @@ gives optimum d^n. It does not require a field or a rank hypothesis.
 The formal model uses three matrix paths, with no internal branches, extra
 chords, or additional physical inputs. It is a grouped model with unit edge
 tariffs. The [general normalization](../README.md) treats raw parallel wires
-and free loops separately. A direct Lean identification of that incidence
-API with this path API is not included. The [host theorem](../terminals/README.md)
+and free loops separately. The [ordinary-wire bridge](../bridge/README.md)
+now identifies that incidence API with this path API in Lean, including
+the equality of attainable product costs. The [host theorem](../terminals/README.md)
 instead allows arbitrary extra edges when the terminal triangle is present.
 
 Use [the parent triangle setup](../../triangle-gap/README.md#lean-endpoints-and-replay)

@@ -1,0 +1,261 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean-commit 6caaee842e9495688c1567e78c0e68dbb96942aa
+verifier-sha256 1c0fa6abf54b13bd804fe923b01764308964938ac3e8e6dbb655d32458241543
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets c4919189477c3221e6a204008998b0d724f49904
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries f5d04a9c4973d401c8c92500711518f7c656f034
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+source f20125f603c2540c14b82f03f40952124a8d3e4d15cb33be33d8b949e687184f  TriangleModel.lean
+source 0fb332cbe875478fdc659d6aa6f3b2557363d090866e6a7798bd2b7a2e8190d8  TriangleCuts.lean
+source 5c83dd692ed79a5a7c04dbe6360335fdc4e9dfc1eacbf400b255b85bac875f61  TriangleFieldLower.lean
+source 069401137c3842d742f4193be8f714815798c4bd24bc9311552682c8fc044a2b  TriangleExact.lean
+source 986fa638869855fd166fccbc6bc2847bbf8c3295eaf4a9d6c52b38ebd8ae519e  TriangleModuli.lean
+source 49168fa75275d12e1c2c540d6f00babfb3fb762c68eb30ce0efaa3a64648f232  TriangleEPR.lean
+source c549800877bd9ffa4ea5d88f99770f903f57f62f5a6f095bfd8312b7c9b909fe  TriangleEPRBound.lean
+source 4a8e5d678ee15a85ab717c743d679fda38552825193388cd47fe3469897dad18  TriangleSeparation.lean
+source 27160ebf4c684c2be61c29a98e0a8cc82b9659084d41635a25cc935df31be4c8  CycleThreshold.lean
+source cd1efcb42fb68fff8dc90c7e44155b26cee58938c80d6bd95d694171f8583070  FiniteWire.lean
+source 6d6cf5e6bc1e5563b65217bea8837e68d02ece350541f4abcc47a037b585bc7f  PathTransfer.lean
+source e036142e871f23f319ad0b2b6ff180af5f0b9d151e1a9b040d7450715c556deb  PathExpansion.lean
+source 9442dc08a54f3267b8e96ce976ec816cae45d6d9fd1a97f96ffc951af86e792b  CycleBridge.lean
+SOURCE SCREEN passed (including no project axiom/sorry/admit/unsafe/native_decide); fresh LEAN_PATH
+BUILT TriangleModel warnings=0
+BUILT TriangleCuts warnings=0
+BUILT TriangleFieldLower warnings=0
+'TriangleGap.triangle_lower_of_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.rank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleExact warnings=0
+'TriangleGap.diagonal_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.cut_only_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleModuli warnings=0
+'TriangleGap.map_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.zmod_reduce_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.diagonal_zmod_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.diagonal_commRing_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleEPR warnings=0
+BUILT TriangleEPRBound warnings=0
+BUILT TriangleSeparation warnings=0
+'TriangleGap.equal_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.generator_count_of_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.reverse_generator_count_of_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.epr_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.triangle_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.no_cut_rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT CycleThreshold warnings=0
+BUILT FiniteWire warnings=0
+BUILT PathTransfer warnings=0
+BUILT PathExpansion warnings=0
+BUILT CycleBridge warnings=0
+BASE imports=3173; direct=#[Init, Mathlib.Algebra.Ring.Defs, Mathlib.Data.Fintype.BigOperators, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Fintype.Basic, Mathlib.Data.Matrix.Rank, Mathlib.Tactic.Ring, Mathlib.Tactic.FinCases, Mathlib.Algebra.BigOperators.Fin, Mathlib.LinearAlgebra.Matrix.ToLin, Mathlib.LinearAlgebra.FiniteDimensional.Lemmas, Mathlib.LinearAlgebra.Dimension.Constructions, Mathlib.Algebra.Field.ZMod, Mathlib.RingTheory.Ideal.Quotient.Basic, Mathlib.RingTheory.Ideal.Maximal, Mathlib.Data.Fintype.Prod, Mathlib.LinearAlgebra.FreeModule.StrongRankCondition, Mathlib.Analysis.SpecialFunctions.Log.Basic]; trust=0
+REPLAY TriangleModel declarations=2 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleCuts declarations=12 compilerSymbolsSkipped=0 identicalDuplicates=0
+DUPLICATE-IDENTICAL	TriangleFieldLower	TriangleGap.diagonal.eq_1
+REPLAY TriangleFieldLower declarations=13 compilerSymbolsSkipped=0 identicalDuplicates=1
+REPLAY TriangleExact declarations=1 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleModuli declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+DUPLICATE-IDENTICAL	TriangleEPR	TriangleGap.diagonal.eq_1
+REPLAY TriangleEPR declarations=39 compilerSymbolsSkipped=33 identicalDuplicates=1
+REPLAY TriangleEPRBound declarations=3 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleSeparation declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY CycleThreshold declarations=41 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY FiniteWire declarations=52 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PathTransfer declarations=19 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PathExpansion declarations=7 compilerSymbolsSkipped=8 identicalDuplicates=0
+REPLAY CycleBridge declarations=63 compilerSymbolsSkipped=5 identicalDuplicates=0
+VERIFIED modules=13 declarations=262 theoremDeclarations=168 axioms=#[propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.sum_cons.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {m : Nat}
+  (D : Fin (HAdd.hAdd.{0, 0, 0} m 1) → Nat) (F : ((i : Fin (HAdd.hAdd.{0, 0, 0} m 1)) → Fin (D i)) → K),
+  Eq.{u_1 + 1} (Finset.sum.{0, u_1} Finset.univ.{0} fun (f : (i : Fin (HAdd.hAdd.{0, 0, 0} m 1)) → Fin (D i)) => F f)
+    (Finset.sum.{0, u_1} Finset.univ.{0} fun (x : Fin (D 0)) =>
+      Finset.sum.{0, u_1} Finset.univ.{0} fun (g : (i : Fin m) → Fin (D (Fin.succ i))) => F (Fin.cons.{1} x g))
+'TriangleGap.Bridge.sum_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.single_transfer.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K]
+  (D : TriangleGap.Bridge.Dim 0) (X : TriangleGap.Bridge.Inner.{u_1} K D),
+  Eq.{u_1 + 1} (TriangleGap.Bridge.transfer.{u_1} D X) 1
+'TriangleGap.Bridge.single_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.step_transfer.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {n : Nat}
+  (D : TriangleGap.Bridge.Dim (HAdd.hAdd.{0, 0, 0} n 1)) (X : TriangleGap.Bridge.Inner.{u_1} K D),
+  Eq.{u_1 + 1} (TriangleGap.Bridge.transfer.{u_1} D X)
+    (HMul.hMul.{u_1, u_1, u_1} (X 0)
+      (TriangleGap.Bridge.transfer.{u_1} (fun (i : Fin (HAdd.hAdd.{0, 0, 0} n 1)) => D (Fin.succ i)) fun (i : Fin n) =>
+        X (Fin.succ i)))
+'TriangleGap.Bridge.step_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.compress_route.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {n : Nat}
+  (D : TriangleGap.Bridge.Dim n) (X : TriangleGap.Bridge.Inner.{u_1} K D),
+  (∀ (i : Fin (HAdd.hAdd.{0, 0, 0} n 1)), LT.lt.{0} 0 (D i)) →
+    TriangleGap.Cycle.Route.{u_1} (HAdd.hAdd.{0, 0, 0} n 1) (D 0) (D (Fin.last n))
+      (Finset.prod.{0, 0} Finset.univ.{0} fun (i : Fin (HAdd.hAdd.{0, 0, 0} n 1)) => D i)
+      (TriangleGap.Bridge.transfer.{u_1} D X)
+'TriangleGap.Bridge.compress_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.expand_route.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {m a b p : Nat}
+  {M : TriangleGap.Cycle.Mat.{u_1} K a b},
+  TriangleGap.Cycle.Route.{u_1} m a b p M →
+    ∀ (P : Nat → (a b : Nat) → Nat → TriangleGap.Cycle.Mat.{u_1} K a b → Prop),
+      (∀ (l : Nat) (D : TriangleGap.Bridge.Dim l) (X : TriangleGap.Bridge.Inner.{u_1} K D),
+          (∀ (i : Fin (HAdd.hAdd.{0, 0, 0} l 1)), LT.lt.{0} 0 (D i)) →
+            P (HAdd.hAdd.{0, 0, 0} l 1) (D 0) (D (Fin.last l))
+              (Finset.prod.{0, 0} Finset.univ.{0} fun (i : Fin (HAdd.hAdd.{0, 0, 0} l 1)) => D i)
+              (TriangleGap.Bridge.transfer.{u_1} D X)) →
+        P m a b p M
+'TriangleGap.Bridge.expand_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.expand_value.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {i j k : Nat}
+  (D : TriangleGap.Bridge.Dim i) (E : TriangleGap.Bridge.Dim j) (F : TriangleGap.Bridge.Dim k)
+  (X : TriangleGap.Bridge.Inner.{u_1} K D) (Y : TriangleGap.Bridge.Inner.{u_1} K E)
+  (Z : TriangleGap.Bridge.Inner.{u_1} K F) (A : TriangleGap.Cycle.Site.{u_1} K (D 0) (E 0))
+  (B : TriangleGap.Cycle.Site.{u_1} K (D (Fin.last i)) (F 0))
+  (C : TriangleGap.Cycle.Site.{u_1} K (E (Fin.last j)) (F (Fin.last k))) (x y z : Fin 4),
+  Eq.{u_1 + 1}
+    (TriangleGap.Cycle.value.{u_1} A B C (TriangleGap.Bridge.transfer.{u_1} D X) (TriangleGap.Bridge.transfer.{u_1} E Y)
+      (TriangleGap.Bridge.transfer.{u_1} F Z) x y z)
+    (Finset.sum.{0, u_1} Finset.univ.{0} fun (f : TriangleGap.Bridge.Lab D) =>
+      Finset.sum.{0, u_1} Finset.univ.{0} fun (g : TriangleGap.Bridge.Lab E) =>
+        Finset.sum.{0, u_1} Finset.univ.{0} fun (h : TriangleGap.Bridge.Lab F) =>
+          HMul.hMul.{u_1, u_1, u_1}
+            (HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (A x (f 0) (g 0)) (B y (f (Fin.last i)) (h 0)))
+              (C z (g (Fin.last j)) (h (Fin.last k))))
+            (HMul.hMul.{u_1, u_1, u_1}
+              (HMul.hMul.{u_1, u_1, u_1} (TriangleGap.Bridge.weight.{u_1} D X f)
+                (TriangleGap.Bridge.weight.{u_1} E Y g))
+              (TriangleGap.Bridge.weight.{u_1} F Z h)))
+'TriangleGap.Bridge.expand_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.different : ∀ {i j k : Nat} (v : TriangleGap.Bridge.Vtx i j k),
+  Ne.{1} (TriangleGap.Bridge.ends v).1 (TriangleGap.Bridge.ends v).2
+'TriangleGap.Bridge.different' depends on axioms: [propext, Quot.sound]
+@TriangleGap.Bridge.input_eta : ∀ {i j k : Nat} (f : (v : TriangleGap.Bridge.Vtx i j k) → TriangleGap.Bridge.Phys v),
+  Eq.{1} (TriangleGap.Bridge.input (f none.{0}) (f (some.{0} none.{0})) (f (some.{0} (some.{0} none.{0})))) f
+'TriangleGap.Bridge.input_eta' depends on axioms: [Quot.sound]
+@TriangleGap.Bridge.tab_loc.{u_1} : ∀ {K : Type u_1} {i j k : Nat} (d : TriangleGap.Bridge.Dims i j k)
+  (A : TriangleGap.Bridge.Table.{u_1} K d),
+  Eq.{u_1 + 1} (TriangleGap.Bridge.tab.{u_1} d (TriangleGap.Bridge.loc.{u_1} d A)) A
+'TriangleGap.Bridge.tab_loc' depends on axioms: [propext, Quot.sound]
+@TriangleGap.Bridge.loc_tab.{u_1} : ∀ {K : Type u_1} {i j k : Nat} (d : TriangleGap.Bridge.Dims i j k)
+  (B : WireGraph.GroupLocal.{u_1} TriangleGap.Bridge.inc TriangleGap.Bridge.Phys K d),
+  Eq.{u_1 + 1} (TriangleGap.Bridge.loc.{u_1} d (TriangleGap.Bridge.tab.{u_1} d B)) B
+'TriangleGap.Bridge.loc_tab' depends on axioms: [propext, Quot.sound]
+@TriangleGap.Bridge.dims_surj : ∀ {i j k : Nat} (d : TriangleGap.Bridge.Dims i j k),
+  Exists.{1} fun (D : TriangleGap.Bridge.Dim i) =>
+    Exists.{1} fun (E : TriangleGap.Bridge.Dim j) =>
+      Exists.{1} fun (F : TriangleGap.Bridge.Dim k) => Eq.{1} (TriangleGap.Bridge.dims D E F) d
+'TriangleGap.Bridge.dims_surj' depends on axioms: [Quot.sound]
+@TriangleGap.Bridge.assemble_eta.{u_1} : ∀ {K : Type u_1} {i j k : Nat} (D : TriangleGap.Bridge.Dim i)
+  (E : TriangleGap.Bridge.Dim j) (F : TriangleGap.Bridge.Dim k)
+  (U : TriangleGap.Bridge.Table.{u_1} K (TriangleGap.Bridge.dims D E F)),
+  Eq.{u_1 + 1}
+    (TriangleGap.Bridge.assemble.{u_1} D E F
+      (fun (l : Fin i) => U (some.{0} (some.{0} (some.{0} (Sum.inl.{0, 0} l)))) Unit.unit)
+      (fun (l : Fin j) => U (some.{0} (some.{0} (some.{0} (Sum.inr.{0, 0} (Sum.inl.{0, 0} l))))) Unit.unit)
+      (fun (l : Fin k) => U (some.{0} (some.{0} (some.{0} (Sum.inr.{0, 0} (Sum.inr.{0, 0} l))))) Unit.unit) (U none.{0})
+      (U (some.{0} none.{0})) (U (some.{0} (some.{0} none.{0}))))
+    U
+'TriangleGap.Bridge.assemble_eta' depends on axioms: [propext, Quot.sound]
+@TriangleGap.Bridge.sum_split.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {I J : Type}
+  [inst_1 : Fintype.{0} I] [inst_2 : Fintype.{0} J] [inst_3 : DecidableEq.{1} I] [inst_4 : DecidableEq.{1} J]
+  (d : Sum.{0, 0} I J → Nat) (H : WireGraph.Labels d → K),
+  Eq.{u_1 + 1} (Finset.sum.{0, u_1} Finset.univ.{0} fun (f : WireGraph.Labels d) => H f)
+    (Finset.sum.{0, u_1} Finset.univ.{0} fun (g : (i : I) → Fin (d (Sum.inl.{0, 0} i))) =>
+      Finset.sum.{0, u_1} Finset.univ.{0} fun (h : (j : J) → Fin (d (Sum.inr.{0, 0} j))) =>
+        H
+          ((Equiv.symm.{1, 1} (Equiv.sumPiEquivProdPi.{0, 0, 0} fun (x : Sum.{0, 0} I J) => Fin (d x)))
+            (Prod.mk.{0, 0} g h)))
+'TriangleGap.Bridge.sum_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.price_split : ∀ {i j k : Nat} (D : TriangleGap.Bridge.Dim i) (E : TriangleGap.Bridge.Dim j)
+  (F : TriangleGap.Bridge.Dim k),
+  Eq.{1} (Finset.prod.{0, 0} Finset.univ.{0} fun (e : TriangleGap.Bridge.Edge i j k) => TriangleGap.Bridge.dims D E F e)
+    (HMul.hMul.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} (Finset.prod.{0, 0} Finset.univ.{0} fun (l : Fin (HAdd.hAdd.{0, 0, 0} i 1)) => D l)
+        (Finset.prod.{0, 0} Finset.univ.{0} fun (l : Fin (HAdd.hAdd.{0, 0, 0} j 1)) => E l))
+      (Finset.prod.{0, 0} Finset.univ.{0} fun (l : Fin (HAdd.hAdd.{0, 0, 0} k 1)) => F l))
+'TriangleGap.Bridge.price_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.assemble_eval.{u_1} : ∀ {K : Type u_1} {i j k : Nat} [inst : CommSemiring.{u_1} K]
+  (D : TriangleGap.Bridge.Dim i) (E : TriangleGap.Bridge.Dim j) (F : TriangleGap.Bridge.Dim k)
+  (X : TriangleGap.Bridge.Inner.{u_1} K D) (Y : TriangleGap.Bridge.Inner.{u_1} K E)
+  (Z : TriangleGap.Bridge.Inner.{u_1} K F) (A : TriangleGap.Cycle.Site.{u_1} K (D 0) (E 0))
+  (B : TriangleGap.Cycle.Site.{u_1} K (D (Fin.last i)) (F 0))
+  (C : TriangleGap.Cycle.Site.{u_1} K (E (Fin.last j)) (F (Fin.last k))) (x y z : Fin 4),
+  Eq.{u_1 + 1}
+    (WireGraph.grouped.{u_1} TriangleGap.Bridge.inc (TriangleGap.Bridge.dims D E F)
+      (TriangleGap.Bridge.loc.{u_1} (TriangleGap.Bridge.dims D E F)
+        (TriangleGap.Bridge.assemble.{u_1} D E F X Y Z A B C))
+      (TriangleGap.Bridge.input x y z))
+    (TriangleGap.Cycle.value.{u_1} A B C (TriangleGap.Bridge.transfer.{u_1} D X) (TriangleGap.Bridge.transfer.{u_1} E Y)
+      (TriangleGap.Bridge.transfer.{u_1} F Z) x y z)
+'TriangleGap.Bridge.assemble_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.ordinary_grouped.{u_1} : ∀ {K : Type u_1} {i j k : Nat} [inst : CommSemiring.{u_1} K] {p : Nat}
+  {T : Fin 4 → Fin 4 → Fin 4 → K},
+  Iff (TriangleGap.Bridge.OrdinaryRep.{u_1} i j k T p) (TriangleGap.Bridge.GroupedRep.{u_1} i j k T p)
+'TriangleGap.Bridge.ordinary_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.to_paths.{u_1} : ∀ {K : Type u_1} {i j k : Nat} [inst : CommSemiring.{u_1} K] {p : Nat}
+  {T : Fin 4 → Fin 4 → Fin 4 → K},
+  TriangleGap.Bridge.GroupedRep.{u_1} i j k T p →
+    TriangleGap.Cycle.Realizes.{u_1} (HAdd.hAdd.{0, 0, 0} i 1) (HAdd.hAdd.{0, 0, 0} j 1) (HAdd.hAdd.{0, 0, 0} k 1) T p
+'TriangleGap.Bridge.to_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.from_paths.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K] {p : Nat}
+  {T : Fin 4 → Fin 4 → Fin 4 → K} {m n l : Nat},
+  TriangleGap.Cycle.Realizes.{u_1} m n l T p →
+    TriangleGap.Bridge.GroupedRep.{u_1} (HSub.hSub.{0, 0, 0} m 1) (HSub.hSub.{0, 0, 0} n 1) (HSub.hSub.{0, 0, 0} l 1) T
+      p
+'TriangleGap.Bridge.from_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.exact_bridge.{u_1} : ∀ {K : Type u_1} {i j k : Nat} [inst : CommSemiring.{u_1} K] {p : Nat}
+  {T : Fin 4 → Fin 4 → Fin 4 → K},
+  Iff (TriangleGap.Bridge.OrdinaryRep.{u_1} i j k T p)
+    (TriangleGap.Cycle.Realizes.{u_1} (HAdd.hAdd.{0, 0, 0} i 1) (HAdd.hAdd.{0, 0, 0} j 1) (HAdd.hAdd.{0, 0, 0} k 1) T p)
+'TriangleGap.Bridge.exact_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.best_iff.{u_1} : ∀ {K : Type u_1} {i j k : Nat} [inst : CommSemiring.{u_1} K] {p : Nat}
+  {T : Fin 4 → Fin 4 → Fin 4 → K},
+  Iff (TriangleGap.Bridge.RawBest.{u_1} i j k T p)
+    (TriangleGap.Cycle.Best.{u_1} (HAdd.hAdd.{0, 0, 0} i 1) (HAdd.hAdd.{0, 0, 0} j 1) (HAdd.hAdd.{0, 0, 0} k 1) T p)
+'TriangleGap.Bridge.best_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.balanced_raw.{u_1} : ∀ {K : Type u_1} {i : Nat} [inst : CommSemiring.{u_1} K] {p : Nat}
+  {T : Fin 4 → Fin 4 → Fin 4 → K},
+  TriangleGap.ProductOptimum.{u_1} T p →
+    TriangleGap.Bridge.RawBest.{u_1} i i i T (HPow.hPow.{0, 0, 0} p (HAdd.hAdd.{0, 0, 0} i 1))
+'TriangleGap.Bridge.balanced_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.unit_log : ∀ {i j k : Nat} (W : Type) [inst : Fintype.{0} W]
+  (L : WireGraph.Layout (TriangleGap.Bridge.Vtx i j k) (TriangleGap.Bridge.Edge i j k) W),
+  Eq.{1} (WireGraph.logCost L fun (x : TriangleGap.Bridge.Edge i j k) => 1) (Real.log ↑(WireGraph.productCost L))
+'TriangleGap.Bridge.unit_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Bridge.raw_threshold.{u_1} : ∀ (R : Type u_1) [inst : CommRing.{u_1} R] [inst_1 : Nontrivial.{u_1} R]
+  {m n l : Nat},
+  LT.lt.{0} 0 m →
+    LT.lt.{0} 0 n →
+      LT.lt.{0} 0 l →
+        LE.le.{0} m l →
+          LE.le.{0} n l →
+            And (TriangleGap.cutsFour.{u_1} (TriangleGap.epr.{u_1} R))
+              (And (TriangleGap.cutsFour.{u_1} (TriangleGap.diagonal.{u_1} R))
+                (And
+                  (TriangleGap.Bridge.RawBest.{u_1} (HSub.hSub.{0, 0, 0} m 1) (HSub.hSub.{0, 0, 0} n 1)
+                    (HSub.hSub.{0, 0, 0} l 1) (TriangleGap.epr.{u_1} R)
+                    (HPow.hPow.{0, 0, 0} 2
+                      (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} m n) (min.{0} l (HAdd.hAdd.{0, 0, 0} m n)))))
+                  (And
+                    (TriangleGap.Bridge.RawBest.{u_1} (HSub.hSub.{0, 0, 0} m 1) (HSub.hSub.{0, 0, 0} n 1)
+                      (HSub.hSub.{0, 0, 0} l 1) (TriangleGap.diagonal.{u_1} R)
+                      (HPow.hPow.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} m n)))
+                    (Iff
+                      (LT.lt.{0}
+                        (HPow.hPow.{0, 0, 0} 2
+                          (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} m n) (min.{0} l (HAdd.hAdd.{0, 0, 0} m n))))
+                        (HPow.hPow.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} m n)))
+                      (LT.lt.{0} l (HAdd.hAdd.{0, 0, 0} m n))))))
+'TriangleGap.Bridge.raw_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Bridge.no_raw_rank_formula.{u_1} : ∀ {i j k : Nat} (R : Type u_1) [inst : CommRing.{u_1} R]
+  [inst_1 : Nontrivial.{u_1} R],
+  LE.le.{0} i k →
+    LE.le.{0} j k →
+      LT.lt.{0} (HAdd.hAdd.{0, 0, 0} k 1) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} i 1) (HAdd.hAdd.{0, 0, 0} j 1)) →
+        Not
+          (Exists.{1} fun (f : Nat → Nat → Nat → Nat) =>
+            ∀ (S : Fin 4 → Fin 4 → Fin 4 → R),
+              TriangleGap.Bridge.RawBest.{u_1} i j k S
+                (f (Matrix.rank.{0, 0, u_1} (TriangleGap.flatA.{u_1} S))
+                  (Matrix.rank.{0, 0, u_1} (TriangleGap.flatB.{u_1} S))
+                  (Matrix.rank.{0, 0, u_1} (TriangleGap.flatC.{u_1} S))))
+'TriangleGap.Bridge.no_raw_rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: project source build + safe declaration kernel replay + public theorem and axiom checks.
+PASS: 432 full tensors, 27648 coefficients; 27 ordered length triples, m=2,3,4,6.
