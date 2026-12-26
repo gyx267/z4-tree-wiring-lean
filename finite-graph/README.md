@@ -56,7 +56,8 @@ bond of dimension D(e) per edge and no loops (`fixed_layout`).
 
 Empty and disconnected finite graphs are allowed. A graph with a new
 auxiliary vertex has a different incidence problem. Grouping alone
-does not remove such vertices.
+does not remove such vertices. For a separate result about three terminals
+with arbitrarily many scalar auxiliary sites see [terminal hosts](terminals/README.md).
 
 ## Reproduce
 

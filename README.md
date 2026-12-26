@@ -41,7 +41,9 @@ width products 8 and 16. The Lean result holds over nonzero commutative
 rings with identity. The [ordinary-wire extension](triangle-gap/ordinary/README.md)
 proves the same optima for arbitrary finite lists of positive-width wires on
 these three sites, including free private loops. It also checks the natural-log
-costs and the zero-target caveat. No auxiliary sites are allowed. This result
+costs and the zero-target caveat. The [terminal-host theorem](finite-graph/terminals/README.md)
+transfers the same minima to every finite host containing the three terminal
+edges, even with arbitrary scalar auxiliary sites and unit tariffs. This result
 is separate from the finite-tree theorem and makes no priority claim.
 
 ## Extension to prime-power moduli
