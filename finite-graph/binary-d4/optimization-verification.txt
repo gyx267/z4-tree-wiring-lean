@@ -1,0 +1,44 @@
+Unrestricted weighted D4 optimization verification
+AI-developed mathematical proofs and executable certificate checks.
+General graph proof is written, not a general Lean theorem.
+Scripts executed exactly as stored via stdin, loading dependencies into modules
+(no third-party packages, no files needed for the execution).
+Equivalent commands from repo:
+python3 finite-graph/binary-d4/round_cost.py
+python3 finite-graph/binary-d4/metric_cost.py
+
+round_cost.py:
+host n=4 m=6: 4096 vectors; 2874 product-feasible; 94 needed trit upgrades
+host n=5 m=6: 4096 vectors; 1012 product-feasible; 188 needed trit upgrades
+fixture 9 9 upgrades [0, 1, 2] [3, 4, 5]
+fixture 6 6 upgrades [3] [4]
+fixture 4 6 upgrades [] []
+fixture 5 6 upgrades [4] [5]
+fixture 3 2 upgrades [] []
+total width vectors 8192 product-feasible 3886 requiring upgrades 282
+both rounded plans checked as exact D4 constructions for every product-feasible vector and fixture
+Exit 0.
+
+metric_cost.py:
+metric fixture 7 9 cost 15 optimal widths [2, 2, 2, 2, 2, 2, 2, 2, 2]
+metric fixture 7 9 cost 8 optimal widths [4, 4, 4, 4, 1, 1, 1, 1, 1]
+metric fixture 7 9 cost 24 optimal widths [4, 1, 4, 4, 1, 1, 4, 4, 1]
+metric fixture 7 9 cost 32 optimal widths [1, 4, 4, 4, 1, 1, 4, 4, 1]
+metric fixture 3 3 cost 8 optimal widths [4, 4, 1]
+metric fixture 4 5 cost 2 optimal widths [1, 4, 4, 1, 1]
+metric fixture 2 1 cost 0 optimal widths [1]
+metric formula equals exhaustive integer cut optimum, with both packed and capped concrete indicator certificates: 84 small connected graph/tariff cases and 7 fixtures
+Exit 0.
+
+Arithmetic component:
+Lean 4.19.0 (commit 6caaee842e94), Std only.
+lean --trust=0 -DwarningAsError=true --stdin < finite-graph/binary-d4/OptimizationArithmetic.lean
+Exit 0, warnings 0.
+
+'BinaryD4Optimization.average_width' depends on axioms: [propext, Quot.sound]
+'BinaryD4Optimization.roundWidth_cases' depends on axioms: [propext]
+'BinaryD4Optimization.two_trit_minima' depends on axioms: [propext]
+'BinaryD4Optimization.two_trit_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The arithmetic endpoints are general natural-number statements.
+The graph argument and real weighted metric objective are written proofs.
