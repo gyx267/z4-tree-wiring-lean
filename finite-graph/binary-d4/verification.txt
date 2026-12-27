@@ -17,3 +17,16 @@ chain proof branch counts {'terminal-opposite': 15447, 'articulation': 4646, 'pa
 Exit 0. The theorem is a written proof; solver and verifier are finite executable checks
 of actual local 0/1 indicator tables. The verifier validates their locality,
 dimension-two solution space, injective physical projection and diagonal support.
+
+Arithmetic component:
+Lean 4.19.0 (commit 6caaee842e94), Std only.
+lean --trust=0 -DwarningAsError=true --stdin < finite-graph/binary-d4/Rounding.lean
+Exit 0, warnings 0.
+
+'BinaryD4Rounding.two_cut_round' depends on axioms: [propext, Quot.sound]
+'BinaryD4Rounding.three_cut_round' depends on axioms: [propext, Quot.sound]
+'BinaryD4Rounding.unit_pow_le' depends on axioms: [propext, Quot.sound]
+'BinaryD4Rounding.triangle_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryD4Rounding.no_trit_bundle_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+This is the arithmetic layer, not a general graph-theoretic Lean proof.
