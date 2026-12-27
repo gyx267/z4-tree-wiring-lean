@@ -311,6 +311,17 @@ unweighted product. If nonmonotone modifications are allowed, setting
 XB to 4 and reducing YC to 2 gives the same solution at product 128.
 We do not claim optimality among all width assignments on the graph.
 
+In particular, the original fixed-width impossibility does not establish
+an optimization gap for unrestricted nonnegative edge fees. The two feasible
+binary assignments (in edge-table order) (2,2,2,2,4,2) and
+(2,2,2,2,2,4) have coordinatewise average base-two log widths
+(1,1,1,1,1.5,1.5), bounded above by the original log widths since
+log₂(3)>1.5. At least one costs no more than the original pattern for
+every nonnegative weighted sum of log widths. The unobstructed unrestricted
+cost question is treated by a separate structural/metric argument; this
+note proves fixed-dimension nonrealizability and does not contradict a
+weighted optimum achieved by binary width assignments.
+
 The finite checker also reports that upgrading AX, AY or XY alone to
 4 leaves a rounded binary three-cut of size 3. This is only a statement
 about the rounded resource, not a proof of arbitrary-coefficient
@@ -345,16 +356,22 @@ decision axioms. The all-fields proof in Sections 2--6 remains written
 mathematics; the finite certificate does not formalize it end to end.
 
 A second module, `TritCore.lean`, independently kernel-checks the pure
-finite algebra used in Sections 2 and 4: expansion of a row or column
+finite algebra used in Sections 2, 4 and 5: expansion of a row or column
 against a supplied dual-completeness identity, bilinear scaling,
 coefficient extraction against a supplied left inverse of the M-basis
 matrix, and the contradiction that a nonzero outer product equals a
 scalar identity (using the hypothesis that a scalar with square zero is
-zero). This module uses only Std and explicit scalar-law assumptions.
-It does not derive those basis/inverse hypotheses from arbitrary local
-tensors, nor formalize the rank-one-map cases, graph semantics, or
-residue-field reduction. Its five printed endpoints depend only on
-`propext` and `Quot.sound`; the independent replay command was
+zero). Further lemmas prove that three dual vectors cannot lie in a
+two-vector span, that a nonzero one-dimensional annihilator condition
+allows explicit two-factor decomposition, and that a union of two
+shared-kernel conditions contradicts tensor dual completeness. These are
+standalone algebraic sublemmas using only Std and explicit scalar-law
+assumptions. They do not derive all basis/inverse hypotheses from arbitrary
+local tensors, nor assemble the complete rank-case dichotomy, graph
+semantics, or residue-field reduction. Fourteen printed endpoints depend
+only on the three standard axioms (thirteen need just `propext` and
+`Quot.sound`; the factorization lemma also uses `Classical.choice`).
+The independent replay command was
 
     lean --trust=0 -DwarningAsError=true --stdin < TritCore.lean
 
