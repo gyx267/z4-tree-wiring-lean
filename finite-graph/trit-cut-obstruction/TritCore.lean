@@ -166,9 +166,83 @@ theorem dot4_scale_outer (p q : Fin 4→K) (α β : K) :
   change (α * p i) * (q i * β) = (α * β) * (p i * q i)
   ac_rfl
 
+theorem rank2_cannot_span_three
+    (A : Fin 3 → Fin 2 → K) (B : Fin 2 → Fin 3 → K)
+    (h : ∀ i j, A i 0 * B 0 j + A i 1 * B 1 j = delta i j)
+    (one_ne_zero : (1:K) ≠ 0) : False := by
+  let P := fun i j => A i 0 * B 0 j + A i 1 * B 1 j
+  have det : P 0 0 * P 1 1 * P 2 2 +
+      P 0 1 * P 1 2 * P 2 0 +
+      P 0 2 * P 1 0 * P 2 1 =
+    P 0 2 * P 1 1 * P 2 0 +
+      P 0 0 * P 1 2 * P 2 1 +
+      P 0 1 * P 1 0 * P 2 2 := by
+    simp only [P,ScalarLaws.add_mul,ScalarLaws.mul_add]
+    ac_rfl
+  change _ = _ at det
+  have hP : ∀ i j, P i j = delta i j := h
+  simp [hP,delta,ScalarLaws.zero_mul,ScalarLaws.mul_zero,
+    ScalarLaws.one_mul,ScalarLaws.mul_one,ScalarLaws.zero_add,
+    ScalarLaws.add_zero] at det
+  exact one_ne_zero det
+
+theorem sum4_add (f g : Fin 4 → K) :
+    sum4 (fun k => f k + g k) = sum4 f + sum4 g := by
+  simp only [sum4]
+  ac_rfl
+
+theorem three_dual_vectors_in_two_span_false
+    (p q : Fin 3 → Fin 4 → K) (u : Fin 2 → Fin 4 → K)
+    (A : Fin 3 → Fin 2 → K)
+    (hp : ∀ i k, p i k = A i 0 * u 0 k + A i 1 * u 1 k)
+    (hpair : ∀ i j, dot4 (p i) (q j) = delta i j)
+    (one_ne_zero : (1:K) ≠ 0) : False := by
+  let B := fun t j => dot4 (u t) (q j)
+  apply rank2_cannot_span_three A B _ one_ne_zero
+  intro i j
+  calc
+    A i 0 * B 0 j + A i 1 * B 1 j =
+        sum4 (fun k => A i 0 * (u 0 k * q j k)) +
+        sum4 (fun k => A i 1 * (u 1 k * q j k)) := by
+      simp only [B,dot4,mul_sum4]
+    _ = sum4 (fun k => (A i 0 * u 0 k + A i 1 * u 1 k) * q j k) := by
+      simp only [ScalarLaws.add_mul,Std.Associative.assoc,sum4_add]
+    _ = dot4 (p i) (q j) := by simp only [dot4,hp]
+    _ = delta i j := hpair i j
+
+theorem no_three_dual_subset_in_two_span
+    (p q : Fin 4 → Fin 4 → K) (u : Fin 2 → Fin 4 → K)
+    (r : Fin 3 → Fin 4) (hr : ∀ i j, r i = r j → i=j)
+    (A : Fin 3 → Fin 2 → K)
+    (hp : ∀ i k, p (r i) k = A i 0 * u 0 k + A i 1 * u 1 k)
+    (hpair : ∀ a b, dot4 (p a) (q b) = delta a b)
+    (one_ne_zero : (1:K) ≠ 0) : False := by
+  apply three_dual_vectors_in_two_span_false
+    (fun i => p (r i)) (fun j => q (r j)) u A hp _ one_ne_zero
+  intro i j
+  rw [hpair]
+  by_cases hij : i=j
+  · subst j
+    simp [delta]
+  · have hr' : r i ≠ r j := fun he => hij (hr i j he)
+    simp [delta,hij,hr']
+
+theorem dual_complete_annihilator_zero
+    (pBase qBase : Fin 4 → Fin 4 → K)
+    (hInv : ∀ m k, sum4 (fun b => qBase b m * pBase b k) = delta m k)
+    (p : Fin 4 → K)
+    (ann : ∀ b, dot4 p (qBase b) = 0) : ∀ k, p k = 0 := by
+  intro k
+  rw [dual_expand_row pBase qBase hInv p 0 (fun b _ => ann b) k,
+    ann 0, ScalarLaws.zero_mul]
+
 end TritCore
 #print axioms TritCore.coeff_comparison
 #print axioms TritCore.product_basis_false
 #print axioms TritCore.dual_expand_row
 #print axioms TritCore.dual_expand_col
 #print axioms TritCore.dot4_scale_outer
+#print axioms TritCore.rank2_cannot_span_three
+#print axioms TritCore.three_dual_vectors_in_two_span_false
+#print axioms TritCore.no_three_dual_subset_in_two_span
+#print axioms TritCore.dual_complete_annihilator_zero
