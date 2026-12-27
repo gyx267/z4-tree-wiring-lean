@@ -1,0 +1,358 @@
+# A mixed-width obstruction to the three-terminal D4 cut criterion
+
+**AI-developed mathematical argument; independent AI review.** No claim of
+academic priority is made. The all-fields result below is a written proof,
+not yet a Lean-formalized impossibility theorem. The accompanying Lean file
+certifies the finite cut inequalities.
+
+## Statement and scope
+
+Use the ordinary tensor-network convention in which each undirected edge
+has one shared label of the specified finite dimension, and each graph
+vertex is assigned an arbitrary local tensor over a nonzero commutative
+unital ring. Contract by summing over every shared edge label. Terminals
+have physical labels in a set of size four, and the other vertices have
+singleton physical labels. Write
+
+$$D_4(a,b,c)=\begin{cases}1&a=b=c,\\0&\text{otherwise.}\end{cases}$$
+
+Let A,B,C be three terminals, X,Y be two auxiliary vertices, and let the
+six edges have dimensions as follows.
+
+| Edge | AX | AY | XY | BC | XB | YC |
+|---|---:|---:|---:|---:|---:|---:|
+| dimension | 2 | 2 | 2 | 2 | 3 | 3 |
+
+The graph can be drawn schematically as
+
+    A
+   / \     AX, AY, XY, BC: dimension 2
+  X---Y    XB, YC: dimension 3
+  |   |
+  B---C
+
+**Theorem.** Every two-part vertex partition separating terminals has
+crossing-dimension product at least 4, and every three-part partition with
+one terminal per part has crossing-dimension product at least 16.
+Nevertheless this graph with exactly the listed dimensions does not
+realize D4 over *any* nonzero commutative ring. In particular there is no
+realization over any field, including fields of characteristic two.
+
+The impossibility is not restricted to nonnegative or 0/1 tensors, to
+deterministic communication, or to tensors linear in their edge labels.
+It allows arbitrary local tensor entries, so cancellations are included.
+
+## 1. Exact cut certificates
+
+For two-part partitions, fix the color of A to 0 and use binary colors.
+The table displays crossing products, with columns ordered by (X,Y).
+
+| (B,C) | (0,0) | (0,1) | (1,0) | (1,1) |
+|---|---:|---:|---:|---:|
+| (0,1) | 6 | 8 | 72 | 24 |
+| (1,0) | 6 | 72 | 8 | 24 |
+| (1,1) | 9 | 12 | 12 | 4 |
+
+Thus the exact minimum is 4, attained by the singleton cut {A}.
+
+For three-part partitions, fix A=0, B=1, C=2. Rows correspond to X and
+columns to Y.
+
+| X \ Y | 0 | 1 | 2 |
+|---|---:|---:|---:|
+| 0 | 18 | 72 | 24 |
+| 1 | 24 | 24 | 16 |
+| 2 | 72 | 144 | 24 |
+
+The exact minimum is 16, attained by the partition
+{A}, {B,X}, {C,Y}. Every relevant coloring is represented in the tables:
+permute colors to fix the listed terminal colors.
+
+## 2. Reduction to four diagonal matrix products
+
+Suppose a realization exists over a field K. Index AX, AY, XY, BC
+respectively by binary labels \(i,j,k,\ell\), and XB, YC by ternary labels
+\(u,v\). Denote the five tensors by \(\mathsf A,\mathsf B,\mathsf C,\mathsf X,\mathsf Y\).
+Their contraction is
+
+$$
+ D_4(a,b,c)=
+ \sum_{i,j,k,\ell,u,v}
+ \mathsf A(a,i,j)\mathsf X(i,k,u)\mathsf Y(j,k,v)
+ \mathsf B(b,u,\ell)\mathsf C(c,v,\ell).
+$$
+
+The A-versus-BC flattening of D4 has rank 4, since its four rows have
+distinct unit entries. It factors through the four-dimensional pair
+\((i,j)\). Hence the square 4-by-4 matrix
+\(\mathsf A_{a,(i,j)}\) is invertible.
+
+For each \(i,j\) put
+
+$$
+ (P_i)_{b,(k,\ell)}=\sum_u\mathsf B(b,u,\ell)\mathsf X(i,k,u),
+ \qquad
+ (Q_j)_{(k,\ell),c}=\sum_v\mathsf Y(j,k,v)\mathsf C(c,v,\ell).
+$$
+
+These are 4-by-4 matrices. The four target A slices are the four
+diagonal matrix units. Since the matrix at A is invertible, the four
+products \(P_iQ_j\) also form a basis of the space of diagonal 4-by-4
+matrices.
+
+Write \(p_{a,i}\) for row \(a\) of \(P_i\) and \(q_{a,j}\) for column
+\(a\) of \(Q_j\). Diagonality gives
+
+$$ p_{a,i}q_{b,j}=0\qquad(a\ne b). $$
+
+For each \(a\), at least one diagonal entry of some \(P_iQ_j\) in position
+\(a\) is nonzero, because the four products span the diagonal space.
+Choose one such row and column for each \(a\), and scale to define
+\(p_a,q_a\) with \(p_aq_a=1\). Then \(p_aq_b=\delta_{ab}\).
+Consequently the four \(p_a\)'s and the four \(q_a\)'s are dual bases.
+Every \(p_{a,i}\) is a multiple of \(p_a\): it annihilates the other
+three basis vectors \(q_b\). Likewise every \(q_{a,j}\) is a multiple
+of \(q_a\). Thus there are nonzero vectors \(\alpha_a,\beta_a\in K^2\)
+with
+
+$$ p_{a,i}=(\alpha_a)_i p_a,\qquad q_{a,j}=(\beta_a)_j q_a.$$
+
+It follows that
+
+$$ (P_iQ_j)_{a,a}=(\alpha_a)_i(\beta_a)_j. $$
+
+Since the diagonal products form a basis, the four-by-four matrix
+of these entries (row \(a\), column \((i,j)\)) is invertible. In
+particular the four rank-one tensors
+
+$$ F_a=\alpha_a\otimes\beta_a,\quad a=0,1,2,3 $$
+
+are linearly independent in \(K^2\otimes K^2\).
+
+## 3. Kernel constraints from the trit edges
+
+Let \(V=K^2\) be the space indexed by \(k\) and \(L=K^2\) that indexed
+by \(\ell\). Thus \(p_a\in(V\otimes L)^*\), \(q_a\in V\otimes L\).
+
+The three-by-four matrix with entries
+\(\mathsf X(i,k,u)\), row \(u\), column \((i,k)\), has a nonzero
+kernel vector \(r=(r_{ik})\). Define a nonzero linear map \(R:K^2\to V\)
+by \((R\alpha)_k=\sum_i r_{ik}\alpha_i\).
+For each \(\ell\), the kernel relation implies
+
+$$
+ 0=\sum_{i,k}r_{ik}(P_i)_{a,(k,\ell)}
+   =\sum_k(R\alpha_a)_k\,p_a(k,\ell).
+$$
+
+Equivalently,
+
+$$p_a((R\alpha_a)\otimes L)=0. \tag{X}$$
+
+Similarly choose a nonzero kernel vector \(s=(s_{jk})\) of the
+three-by-four matrix \(\mathsf Y(j,k,v)\). Define \(S:K^2\to V^*\)
+by \((S\beta)(e_k)=\sum_j s_{jk}\beta_j\) for the standard basis
+\(e_k\) of \(V\). The analogous relation is
+
+$$((S\beta_a)\otimes L^*)(q_a)=0. \tag{Y}$$
+
+This notation means vanishing for every vector or covector in the
+second factor. Each of the maps \(R,S\) has rank either 1 or 2.
+We derive a contradiction in all four possible rank cases.
+
+## 4. Case: both kernel maps have rank 2
+
+Because \(\alpha_a,\beta_a\) are nonzero and \(R,S\) are invertible,
+(X) places \(p_a\) in the tensor product of the one-dimensional annihilator
+of \(R\alpha_a\) with \(L^*\). Similarly (Y) places \(q_a\) in the
+tensor product of the one-dimensional kernel of \(S\beta_a\) with \(L\).
+Thus write
+
+$$
+ p_a=s_a\otimes t_a,\qquad q_a=w_a\otimes z_a
+$$
+
+with each factor nonzero, \(s_a\in V^*,t_a\in L^*,w_a\in V,z_a\in L\).
+The line \(K s_a\) is the annihilator of \(R\alpha_a\); the line
+\(K w_a\) is the kernel of \(S\beta_a\).
+
+In dimension two, the annihilator-line map and covector-kernel-line map
+are induced by invertible linear maps: in a fixed basis the formula
+\((x,y)\mapsto(-y,x)\) supplies an annihilator or kernel vector.
+This is invertible in every characteristic. Since R and S are also
+invertible, the four operators
+
+$$ M_a=w_a s_a\in\operatorname{End}(V) $$
+
+are nonzero scalar multiples of the images of the four \(F_a\)'s
+under a single linear isomorphism \(K^2\otimes K^2\simeq
+\operatorname{End}(V)\). More explicitly, send the first factor by
+the invertible map determining \(s_a\), the second by the invertible
+map determining \(w_a\), and switch the order to form the outer
+product. Scalar multiples arise only from the choice of generators
+of the annihilator lines. Therefore the four \(M_a\)'s are a basis of
+\(\operatorname{End}(V)\).
+
+Define \(N_a=z_a t_a\in\operatorname{End}(L)\), a nonzero rank-one
+operator. The dual-basis identity \(\sum_a q_a p_a=I_{V\otimes L}\)
+becomes
+
+$$
+ \sum_a M_a\otimes N_a=I_V\otimes I_L.
+$$
+
+Write \(I_V=\sum_a c_a M_a\). Comparison of the four coefficients
+in the first-factor basis requires \(N_a=c_a I_L\) for every \(a\).
+This is impossible: \(N_a\) has rank one; \(c_a I_L\) has rank zero
+or two. This comparison does not divide by 2 or invoke a
+characteristic-zero argument.
+
+## 5. Cases where a kernel map has rank 1
+
+Suppose first that \(R\) has rank 1. Put
+
+$$ I=\{a:\alpha_a\in\ker R\}. $$
+
+The space \(\ker R\otimes K^2\) has dimension 2. Independence of the
+\(F_a\)'s therefore gives \(|I|\le2\). On the other hand, for
+\(a\notin I\), (X) places the independent \(p_a\)'s in the two-dimensional
+space \(\operatorname{Ann}(\operatorname{im}R)\otimes L^*\).
+Hence \(|I^c|\le2\), and \(|I|=|I^c|=2\).
+
+These two \(p_a\)'s with \(a\in I^c\) span that two-dimensional
+space. By duality each \(q_a\) with \(a\in I\) lies in its
+annihilator, namely
+
+$$ q_a\in (\operatorname{im}R)\otimes L \qquad(a\in I). \tag{1} $$
+
+Here the annihilator equality follows by completing a basis of the
+line \(\operatorname{im}R\) to a basis of V.
+
+**Case rank(R)=1, rank(S)=2.** For each \(a\in I\), (Y) also gives
+\(q_a\in\ker(S\beta_a)\otimes L\). Since \(q_a\ne0\), those two
+one-dimensional factors in V must coincide:
+\(\ker(S\beta_a)=\operatorname{im}R\). (Tensoring two distinct
+lines in V with L gives subspaces with zero intersection.)
+Invertibility of S then forces the two \(\beta_a\)'s, \(a\in I\),
+to be proportional. Their \(\alpha_a\)'s are also proportional,
+being in the line \(\ker R\). Therefore their \(F_a\)'s are
+proportional, contradicting independence.
+
+**Case rank(R)=2, rank(S)=1.** The preceding argument is symmetric
+after reversing the rows and columns and interchanging \(\alpha,R\)
+with \(\beta,S\).
+
+**Case rank(R)=rank(S)=1.** Put \(J=\{a:\beta_a\in\ker S\}\).
+The dual argument gives \(|J|=2\), and (Y) gives
+
+$$ q_a\in \ker(\operatorname{im}S)\otimes L \qquad(a\in J^c), \tag{2} $$
+
+where \(\ker(\operatorname{im}S)\) is the common kernel in V of the
+one-dimensional space of covectors \(\operatorname{im}S\).
+
+* If \(|I\cap J|=2\), the two corresponding \(F_a\)'s are in
+  the common one-dimensional space \(\ker R\otimes\ker S\).
+* If \(|I\cap J|=1\), take \(b\in I\setminus J\). Its nonzero \(q_b\)
+  lies in both spaces (1) and (2). The V factor lines must therefore
+  coincide. Then the three distinct basis vectors indexed by
+  \(I\cup J^c\) all lie in one two-dimensional space, a contradiction.
+* If \(|I\cap J|=0\), every \(F_a\) lies in
+  \((\ker R\otimes K^2)+(K^2\otimes\ker S)\). The two summands have
+  dimension 2 and intersect in dimension 1 (choose bases extending
+  the two kernel lines). Their sum has dimension 3, contradicting
+  four-vector independence.
+
+This exhausts the cases. No division by an integer, algebraic closure,
+genericity, sign, or characteristic hypothesis was used.
+
+## 6. Consequence for nonzero commutative rings
+
+If a realization over a nonzero commutative unital ring existed, choose
+a maximal ideal and apply the quotient homomorphism to all local tensor
+entries. Finite tensor contraction commutes with this homomorphism,
+which maps 0 and 1 to the distinct field elements 0 and 1. It would
+yield a realization of the same D4 over the residue field. The field
+proof excludes this.
+
+Thus both multiplicative cut inequalities (even with their exact
+minimum values attained) are insufficient in the arbitrary-width
+ordinary tensor model. This example is also consistent with a sufficiency
+result restricted to graphs whose edge dimensions are binary powers;
+rounding a trit down to one binary lane gives a three-cut with only three
+lanes.
+
+## 7. Concrete feasible upgrades
+
+This obstruction concerns the specified fixed dimensions, not graph
+topology alone. Upgrade just XB from dimension 3 to 4 and treat it as two
+binary lanes. Keep a single binary lane in YC (pin unused trit labels to
+zero in its local constraints). The following two edge-disjoint
+terminal-spanning subgraphs can independently route the two bits
+of the four-valued letter:
+
+* first lane: AX, BC, XB(1);
+* second lane: AY, XY, YC, XB(2).
+
+All these subgraphs are trees, and their paths may meet at vertices but
+not on the same binary lane. For each tree, enforce equality of its
+binary labels and the corresponding physical bit at every terminal.
+Multiply the two sets of equality constraints locally and fix every
+unused label. The result is exactly D4, with a unique assignment for
+equal physical letters, over any commutative semiring. Upgrading YC
+instead gives the reflected construction. Upgrading BC from 2 to 4
+also suffices via the two trees AX, BC(1), XB and AY, XY, YC, BC(2).
+
+The original width product is \(2^4 3^2=144\). A dimension-wise
+nondecreasing integer upgrade cannot reach feasibility without changing
+at least one dimension, hence increasing this product by at least
+\(4/3\). The XB or YC upgrade achieves product 192 and is therefore
+optimal **among dimension-wise nondecreasing upgrades** for the
+unweighted product. If nonmonotone modifications are allowed, setting
+XB to 4 and reducing YC to 2 gives the same solution at product 128.
+We do not claim optimality among all width assignments on the graph.
+
+The finite checker also reports that upgrading AX, AY or XY alone to
+4 leaves a rounded binary three-cut of size 3. This is only a statement
+about the rounded resource, not a proof of arbitrary-coefficient
+impossibility for those upgraded mixed-width cases.
+
+## 8. Independent finite checks
+
+The Python script reproduces the cut tables, verifies the explicit
+upgrade route edge sets, and exhausts 165,888 candidate minimal local
+supports in the narrower nonnegative 0/1 unique-assignment model.
+For each of the four equal physical triples such a realization must
+have one witness. Two distinct witnesses cannot use the same local
+pair at any terminal, since swapping just that terminal's physical
+letter would allow an unequal triple. Relabeling the four letters
+allows the four pairs at A to be fixed to (0,0),(0,1),(1,0),(1,1).
+The script chooses the remaining labels in every possible witness,
+requiring distinct terminal pairs at B and C; then enumerates all
+assignments admitted by the union of these four local supports.
+Every candidate has an off-diagonal assignment or a nonunique equal
+assignment. This exhaustive check is a consistency check, **not**
+the proof over fields.
+
+To reproduce the finite checks:
+
+    python3 check_small.py
+    lean --trust=0 -DwarningAsError=true --stdin < CutCertificate.lean
+
+Both were run successfully with Python 3.12 and Lean 4.19.0.
+The four finite Lean lemmas use only propext (verified by the included
+print-axioms commands), with no admitted propositions or native
+decision axioms. The all-fields proof in Sections 2--6 remains written
+mathematics; the finite certificate does not formalize it.
+
+## Related literature and priority
+
+This is a three-terminal exact copy-tensor obstruction, not a claim that
+the general quantum max-flow/min-cut counterexample phenomenon is new.
+See, for example, Cui, Freedman, Sattath, Stong and Minton,
+[Quantum Max-flow/Min-cut](https://arxiv.org/abs/1508.04644), for
+matrix-rank flow versus cut products, and Vrana and Christandl,
+[Entanglement distillation from Greenberger-Horne-Zeilinger shares](https://arxiv.org/abs/1603.03964),
+for asymptotic tensor conversion. The present finite obstruction applies
+to a fixed D4 target even after imposing the stronger three-partition
+cut inequality, not just the ordinary two-way flattening rank bounds.
+No literature-priority claim is made.
