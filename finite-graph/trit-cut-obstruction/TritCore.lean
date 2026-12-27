@@ -236,6 +236,144 @@ theorem dual_complete_annihilator_zero
   rw [dual_expand_row pBase qBase hInv p 0 (fun b _ => ann b) k,
     ann 0, ScalarLaws.zero_mul]
 
+class SignedInverseLaws (K : Type u)
+    [Zero K] [OfNat K 1] [Add K] [Mul K] [Neg K] : Prop where
+  add_neg : ∀ x : K, x + (-x) = 0
+  neg_mul : ∀ x y : K, (-x)*y = -(x*y)
+  neg_mul_neg : ∀ x y : K, (-x)*(-y) = x*y
+  exists_inverse : ∀ x : K, x ≠ 0 → ∃ y : K, x*y=1
+
+section Factoring
+variable [Neg K] [SignedInverseLaws K]
+theorem add_eq_zero_eq_neg (x y : K) (h : x+y=0) : x = -y := by
+  calc
+    x = x+0 := (ScalarLaws.add_zero x).symm
+    _ = x+(y+(-y)) := by rw [SignedInverseLaws.add_neg]
+    _ = (x+y)+(-y) := (Std.Associative.assoc x y (-y)).symm
+    _ = -y := by rw [h,ScalarLaws.zero_add]
+
+def perp (v : Fin 2 → K) (k : Fin 2) : K := if k=0 then -(v 1) else v 0
+
+theorem perp_factor
+    (v : Fin 2 → K) (p : Fin 2 → Fin 2 → K)
+    (hv : v 0 ≠ 0 ∨ v 1 ≠ 0)
+    (ann : ∀ l, v 0*p 0 l + v 1*p 1 l = 0) :
+    ∃ t : Fin 2 → K, ∀ k l, p k l = perp v k * t l := by
+  by_cases h0 : v 0 = 0
+  · have h1 : v 1 ≠ 0 := Or.resolve_left hv (by exact fun h => h h0)
+    obtain ⟨w,hw⟩ := SignedInverseLaws.exists_inverse (v 1) h1
+    refine ⟨fun l => -(w*p 0 l),?_⟩
+    intro k l
+    have hk : k=0 ∨ k=1 := by omega
+    rcases hk with rfl | rfl
+    · change p 0 l = (-v 1) * (-(w*p 0 l))
+      rw [SignedInverseLaws.neg_mul_neg,← Std.Associative.assoc (op:=(·*·)),hw,ScalarLaws.one_mul]
+    · have hh := ann l
+      rw [h0,ScalarLaws.zero_mul,ScalarLaws.zero_add] at hh
+      have h' : w*(v 1*p 1 l)=w*0 := congrArg (fun x => w*x) hh
+      rw [← Std.Associative.assoc (op:=(·*·)),Std.Commutative.comm (op:=(·*·)) w (v 1),hw,
+        ScalarLaws.one_mul,ScalarLaws.mul_zero] at h'
+      simpa [perp,h0,ScalarLaws.zero_mul] using h'
+  · obtain ⟨w,hw⟩ := SignedInverseLaws.exists_inverse (v 0) h0
+    refine ⟨fun l => w*p 1 l,?_⟩
+    intro k l
+    have hk : k=0 ∨ k=1 := by omega
+    rcases hk with rfl | rfl
+    · have hn := ann l
+      have h' : w*(v 0*p 0 l + v 1*p 1 l)=w*0 := congrArg (fun x => w*x) hn
+      rw [ScalarLaws.mul_add,← Std.Associative.assoc (op:=(·*·)) w (v 0) (p 0 l),
+        Std.Commutative.comm (op:=(·*·)) w (v 0),hw,ScalarLaws.one_mul,ScalarLaws.mul_zero] at h'
+      have hp := add_eq_zero_eq_neg _ _ h'
+      change p 0 l = (-v 1)*(w*p 1 l)
+      rw [SignedInverseLaws.neg_mul,hp]
+      congr 1
+      ac_rfl
+    · change p 1 l = v 0*(w*p 1 l)
+      rw [← Std.Associative.assoc (op:=(·*·)),hw,ScalarLaws.one_mul]
+
+end Factoring
+
+def fst4 (k : Fin 4) : Fin 2 := ⟨k.val/2, by omega⟩
+def snd4 (k : Fin 4) : Fin 2 := ⟨k.val%2, by omega⟩
+def tensorFlat (u v : Fin 2 → K) (k : Fin 4) : K := u (fst4 k) * v (snd4 k)
+def dot2 (u v : Fin 2 → K) : K := u 0*v 0 + u 1*v 1
+
+theorem tensorFlat_dot (u v s t : Fin 2 → K) :
+    dot4 (tensorFlat u v) (tensorFlat s t) = dot2 u s * dot2 v t := by
+  unfold dot4 sum4 tensorFlat dot2
+  have h00 : fst4 0=0 := rfl
+  have h01 : snd4 0=0 := rfl
+  have h10 : fst4 1=0 := rfl
+  have h11 : snd4 1=1 := rfl
+  have h20 : fst4 2=1 := rfl
+  have h21 : snd4 2=0 := rfl
+  have h30 : fst4 3=1 := rfl
+  have h31 : snd4 3=1 := rfl
+  simp only [h00,h01,h10,h11,h20,h21,h30,h31,ScalarLaws.add_mul,ScalarLaws.mul_add]
+  ac_rfl
+
+theorem tensorFlat_nonzero (u v : Fin 2→K) (nz : ∃ i j, u i*v j ≠ 0) :
+    ∃ k, tensorFlat u v k ≠ 0 := by
+  obtain ⟨i,j,h⟩ := nz
+  have hi : i=0 ∨ i=1 := by omega
+  have hj : j=0 ∨ j=1 := by omega
+  rcases hi with rfl|rfl <;> rcases hj with rfl|rfl
+  · exact ⟨0,h⟩
+  · exact ⟨1,h⟩
+  · exact ⟨2,h⟩
+  · exact ⟨3,h⟩
+
+theorem shared_first_factor_no_three
+    (p q : Fin 4 → Fin 4 → K) (r : Fin 3 → Fin 4)
+    (hr : ∀ i j, r i=r j → i=j)
+    (u : Fin 2 → K) (v : Fin 3 → Fin 2 → K)
+    (hp : ∀ i, p (r i) = tensorFlat u (v i))
+    (hpair : ∀ a b, dot4 (p a) (q b) = delta a b)
+    (one_ne_zero : (1:K) ≠ 0) : False := by
+  apply no_three_dual_subset_in_two_span p q
+    (fun z => tensorFlat u (fun k => delta z k)) r hr v _ hpair one_ne_zero
+  intro i k
+  rw [hp i]
+  have hk : snd4 k=0 ∨ snd4 k=1 := by omega
+  rcases hk with hk|hk <;>
+    simp [tensorFlat,hk,delta,ScalarLaws.mul_zero,ScalarLaws.mul_one,
+      ScalarLaws.zero_mul,ScalarLaws.one_mul,ScalarLaws.zero_add,
+      ScalarLaws.add_zero,Std.Commutative.comm (op:=(·*·))]
+
+theorem shared_second_factor_no_three
+    (p q : Fin 4 → Fin 4 → K) (r : Fin 3 → Fin 4)
+    (hr : ∀ i j, r i=r j → i=j)
+    (u : Fin 3 → Fin 2 → K) (v : Fin 2 → K)
+    (hp : ∀ i, p (r i) = tensorFlat (u i) v)
+    (hpair : ∀ a b, dot4 (p a) (q b) = delta a b)
+    (one_ne_zero : (1:K) ≠ 0) : False := by
+  apply no_three_dual_subset_in_two_span p q
+    (fun z => tensorFlat (fun k => delta z k) v) r hr u _ hpair one_ne_zero
+  intro i k
+  rw [hp i]
+  have hk : fst4 k=0 ∨ fst4 k=1 := by omega
+  rcases hk with hk|hk <;>
+    simp [tensorFlat,hk,delta,ScalarLaws.mul_zero,ScalarLaws.mul_one,
+      ScalarLaws.zero_mul,ScalarLaws.one_mul,ScalarLaws.zero_add,ScalarLaws.add_zero]
+
+theorem union_shared_kernels_false
+    (pBase : Fin 4 → Fin 4 → K)
+    (α β : Fin 4→Fin 2→K)
+    (hInv : ∀ m k, sum4 (fun b => tensorFlat (α b) (β b) m * pBase b k) = delta m k)
+    (u v : Fin 2 → K)
+    (nz : ∃ i j, u i*v j ≠ 0)
+    (ann : ∀ a, dot2 u (α a)=0 ∨ dot2 v (β a)=0) : False := by
+  have hAnn : ∀ a, dot4 (tensorFlat u v) (tensorFlat (α a) (β a))=0 := by
+    intro a
+    rw [tensorFlat_dot]
+    rcases ann a with ha|ha
+    · rw [ha,ScalarLaws.zero_mul]
+    · rw [ha,ScalarLaws.mul_zero]
+  have hzero := dual_complete_annihilator_zero pBase
+    (fun a => tensorFlat (α a) (β a)) hInv (tensorFlat u v) hAnn
+  obtain ⟨k,hk⟩ := tensorFlat_nonzero u v nz
+  exact hk (hzero k)
+
 end TritCore
 #print axioms TritCore.coeff_comparison
 #print axioms TritCore.product_basis_false
@@ -246,3 +384,8 @@ end TritCore
 #print axioms TritCore.three_dual_vectors_in_two_span_false
 #print axioms TritCore.no_three_dual_subset_in_two_span
 #print axioms TritCore.dual_complete_annihilator_zero
+#print axioms TritCore.perp_factor
+#print axioms TritCore.tensorFlat_dot
+#print axioms TritCore.shared_first_factor_no_three
+#print axioms TritCore.shared_second_factor_no_three
+#print axioms TritCore.union_shared_kernels_false
