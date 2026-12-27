@@ -3,7 +3,7 @@
 **AI-developed mathematical argument; independent AI review.** No claim of
 academic priority is made. The all-fields result below is a written proof,
 not yet a Lean-formalized impossibility theorem. The accompanying Lean file
-certifies the finite cut inequalities.
+certifies the finite cut inequalities, and a separate Lean module checks several algebraic core implications.
 
 ## Statement and scope
 
@@ -342,7 +342,23 @@ Both were run successfully with Python 3.12 and Lean 4.19.0.
 The four finite Lean lemmas use only propext (verified by the included
 print-axioms commands), with no admitted propositions or native
 decision axioms. The all-fields proof in Sections 2--6 remains written
-mathematics; the finite certificate does not formalize it.
+mathematics; the finite certificate does not formalize it end to end.
+
+A second module, `TritCore.lean`, independently kernel-checks the pure
+finite algebra used in Sections 2 and 4: expansion of a row or column
+against a supplied dual-completeness identity, bilinear scaling,
+coefficient extraction against a supplied left inverse of the M-basis
+matrix, and the contradiction that a nonzero outer product equals a
+scalar identity (using the hypothesis that a scalar with square zero is
+zero). This module uses only Std and explicit scalar-law assumptions.
+It does not derive those basis/inverse hypotheses from arbitrary local
+tensors, nor formalize the rank-one-map cases, graph semantics, or
+residue-field reduction. Its five printed endpoints depend only on
+`propext` and `Quot.sound`; the independent replay command was
+
+    lean --trust=0 -DwarningAsError=true --stdin < TritCore.lean
+
+Both Lean files compiled without warnings.
 
 ## Related literature and priority
 
