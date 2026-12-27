@@ -165,6 +165,14 @@ The projection is therefore exactly the two-dimensional diagonal subspace, with 
 
 Actual exhaustive test: all 33,864 labeled simple graphs on n=3,...,6 with three fixed distinct terminal labels; 16,015 pass the independently enumerated cuts and 17,849 fail. Both constructors verified an explicit local-equation certificate for every passing graph and rejected every failing graph. Additionally 12 deterministic overlapping-interval fixtures (length 1 to 12, exercising both parities), and eight multigraph/loop/repeated-terminal/disconnected/standard butterfly fixtures passed. See verification.txt for the command output. The construction and checker are Python, not a general Lean formalization.
 
+### Lean-checked arithmetic component
+
+[Rounding.lean](Rounding.lean) is an independent Lean 4.19.0 / Std-only module. The endpoints two_cut_round, three_cut_round, unit_pow_le, triangle_forced and no_trit_bundle_triangle have actual checked proofs. They formalize the exact arithmetic underlying Section 7: preservation of the product cut bounds under the specified integer-line rounding, the available-label inequality when no width is 3, and the forced binary triangle in the small-product case. Run:
+
+    lean --trust=0 -DwarningAsError=true finite-graph/binary-d4/Rounding.lean
+
+All five endpoints depend only on standard Lean axioms (the first three on propext/Quot.sound). This is **not** the formalization of Sections 2-6, Menger's theorem, or the certificate checker.
+
 ## 9. Relation to prior work and scope
 
 The classical butterfly itself and XOR strategy are not new. Directed two-sink network coding classifications, e.g. [Classifying Networks for Network Coding (2011)](https://micsymposium.org/mics_2011_proceedings/mics2011_submission_25.pdf), concern a related but different setting (in particular directed acyclic networks); that is not used as a theorem about this undirected tensor model. The related graph literature includes Steiner-tree packing for strongly edge-connected terminal sets (Kriesell), and [Bérczi, Chandrasekaran, Király and Kulkarni, *Splitting-off in Hypergraphs*](https://arxiv.org/abs/2307.08555). The earlier independent [splitting obstruction branch](https://github.com/gyx267/z4-tree-wiring-lean/tree/d58a958c7614f36996177529e2f62acf132a0a28/finite-graph/splitting-obstruction) illustrates that connectivity-preserving hypergraph splitting-off may lose the three-partition bound even on the butterfly; our proof instead uses alternative cycles and actual local bit coding.
