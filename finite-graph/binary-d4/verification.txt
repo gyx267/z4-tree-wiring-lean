@@ -1,0 +1,19 @@
+Binary D4 constructive verification
+AI-developed proof and test harness. Not a Lean check of the general theorem.
+
+Executed source exactly as stored in construct.py, via stdin (no external packages):
+python3 - --small 6 < construct.py
+Equivalent command from the repo: python3 finite-graph/binary-d4/construct.py --small 6
+
+n 3 cumulative graphs 8 feasible 0
+n 4 cumulative graphs 72 feasible 7
+n 5 cumulative graphs 1096 feasible 291
+n 6 cumulative graphs 33864 feasible 16015
+checked labeled simple graphs 33864 feasible 16015 infeasible 17849
+both algorithms verified every result; 12 interval-chain fixtures and 8 parallel/repeated-terminal/other fixtures
+flow proof branch counts {'terminal-opposite': 15447, 'articulation': 4646, 'pair': 722, 'theta': 250, 'butterfly': 31, 'anchor-new-cycle': 6, 'anchor-distinct': 6, 'one-site': 1}
+chain proof branch counts {'terminal-opposite': 15447, 'articulation': 4646, 'pair': 722, 'theta': 250, 'butterfly': 31, 'chain-odd-new-cycle': 6, 'chain-even': 6, 'one-site': 1}
+
+Exit 0. The theorem is a written proof; solver and verifier are finite executable checks
+of actual local 0/1 indicator tables. The verifier validates their locality,
+dimension-two solution space, injective physical projection and diagonal support.
