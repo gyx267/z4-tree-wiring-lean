@@ -1,3 +1,249 @@
-Independent clean rebuild and strict kernel replay succeeded.
-VERIFIED modules=33 declarations=1041 theoremDeclarations=649 axioms=#[propext, Classical.choice, Quot.sound]
-Fresh .olean files: all 33 compiled, warnings as errors, trust zero. Existing verifier unchanged. Pinned Lean and Mathlib dependency locks verified; source screened. Public theorem signatures checked. The two exact-cost and cut-relaxation endpoints explicitly require ConnectedUnitWitness; this is not a project axiom. The finite graph structural premise has not been proved in this branch.
+Fresh-source replay using the repository's unchanged triangle-gap/replay.py and Replay.lean.
+All 33 inherited sources from c7cf52f66f971eb3b7d736a15334664e7789d760 are byte-for-byte unchanged. Six added sources are identified by SHA256SUMS.
+An initial checker invocation on ordinary computable definitions rejected compiler-generated unsafe specialization of the net-flow sum (not a logical axiom). The release copies explicitly mark those auxiliary definitions noncomputable, leaving theorem bodies and definitions unchanged otherwise. No verifier rule was weakened. The final clean 39-source build and kernel replay below both passed.
+
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean-commit 6caaee842e9495688c1567e78c0e68dbb96942aa
+verifier-sha256 1c0fa6abf54b13bd804fe923b01764308964938ac3e8e6dbb655d32458241543
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets c4919189477c3221e6a204008998b0d724f49904
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries f5d04a9c4973d401c8c92500711518f7c656f034
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+SOURCE SCREEN passed (including no project axiom/sorry/admit/unsafe/native_decide); fresh LEAN_PATH
+BUILT PlacementMetric warnings=0
+BUILT TriangleModel warnings=0
+BUILT TriangleEPR warnings=0
+BUILT PlacementBits warnings=0
+BUILT TriangleCuts warnings=0
+BUILT TriangleEPRBound warnings=0
+BUILT TriangleFieldLower warnings=0
+BUILT TriangleExact warnings=0
+BUILT TriangleModuli warnings=0
+BUILT TriangleSeparation warnings=0
+BUILT CycleThreshold warnings=0
+BUILT FiniteWire warnings=0
+BUILT PathTransfer warnings=0
+BUILT PathExpansion warnings=0
+BUILT CycleBridge warnings=0
+BUILT Attachments warnings=0
+BUILT Branches warnings=0
+BUILT Certificates warnings=0
+BUILT PairRoutes warnings=0
+BUILT Distance warnings=0
+BUILT WireMetric warnings=0
+BUILT Partitions warnings=0
+BUILT Weighted warnings=0
+BUILT MetricLower warnings=0
+BUILT WeightedEPR warnings=0
+BUILT PlacementCode warnings=0
+BUILT PlacementUpper warnings=0
+BUILT WeightedSteiner warnings=0
+BUILT PlacementLower warnings=0
+BUILT LowerRounding warnings=0
+BUILT LowerPrice warnings=0
+BUILT LaneBridge warnings=0
+BUILT CutRelaxationExact warnings=0
+BUILT EdgeFlow warnings=0
+BUILT PairTrails warnings=0
+BUILT AnchorFlow warnings=0
+BUILT StructuralWitness warnings=0
+BUILT ExactD4 warnings=0
+BUILT FixedWidths warnings=0
+REPLAY PlacementMetric declarations=13 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleModel declarations=2 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleEPR declarations=40 compilerSymbolsSkipped=33 identicalDuplicates=0
+REPLAY PlacementBits declarations=11 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleCuts declarations=11 compilerSymbolsSkipped=0 identicalDuplicates=1
+REPLAY TriangleEPRBound declarations=3 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleFieldLower declarations=13 compilerSymbolsSkipped=0 identicalDuplicates=1
+REPLAY TriangleExact declarations=1 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleModuli declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleSeparation declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY CycleThreshold declarations=41 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY FiniteWire declarations=52 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PathTransfer declarations=19 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PathExpansion declarations=7 compilerSymbolsSkipped=8 identicalDuplicates=0
+REPLAY CycleBridge declarations=63 compilerSymbolsSkipped=5 identicalDuplicates=0
+REPLAY Attachments declarations=57 compilerSymbolsSkipped=15 identicalDuplicates=0
+REPLAY Branches declarations=110 compilerSymbolsSkipped=13 identicalDuplicates=0
+REPLAY Certificates declarations=75 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PairRoutes declarations=37 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Distance declarations=55 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY WireMetric declarations=59 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Partitions declarations=51 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Weighted declarations=23 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY MetricLower declarations=40 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY WeightedEPR declarations=31 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PlacementCode declarations=25 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PlacementUpper declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY WeightedSteiner declarations=12 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PlacementLower declarations=18 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY LowerRounding declarations=87 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY LowerPrice declarations=16 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY LaneBridge declarations=52 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY CutRelaxationExact declarations=2 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY EdgeFlow declarations=67 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PairTrails declarations=18 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY AnchorFlow declarations=21 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY StructuralWitness declarations=46 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY ExactD4 declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY FixedWidths declarations=7 compilerSymbolsSkipped=0 identicalDuplicates=0
+VERIFIED modules=39 declarations=1205 theoremDeclarations=759 axioms=#[propext, Classical.choice, Quot.sound]
+PASS: project source build + safe declaration kernel replay + public theorem and axiom checks.
+
+@TriangleGap.Branch.Placement.EdgeFlow.two_directed_trails : ∀ {N : TriangleGap.Branch.Net}
+  {l r : TriangleGap.Branch.Net.E N → TriangleGap.Branch.Net.V N} {S : Finset.{0} (TriangleGap.Branch.Net.E N)}
+  {x : TriangleGap.Branch.Net.V N} (T : TriangleGap.Branch.Net.V N → Prop),
+  (∀ (b : TriangleGap.Branch.Net.V N → Bool),
+      TriangleGap.Branch.Placement.EdgeFlow.sep T x b →
+        LE.le.{0} 2 (Finset.card.{0} (TriangleGap.Branch.Placement.EdgeFlow.cut l r S b))) →
+    Exists.{1} fun (y : TriangleGap.Branch.Net.V N) =>
+      Exists.{1} fun (z : TriangleGap.Branch.Net.V N) =>
+        And (T y)
+          (And (T z)
+            (Exists.{1} fun (U : Finset.{0} (TriangleGap.Branch.Net.E N)) =>
+              Exists.{1} fun (V : Finset.{0} (TriangleGap.Branch.Net.E N)) =>
+                And (Subset.{0} U S)
+                  (And (Subset.{0} V S)
+                    (And (Disjoint.{0} U V)
+                      (And
+                        (TriangleGap.Branch.Placement.EdgeFlow.DTrail l r
+                          (TriangleGap.Branch.Placement.EdgeFlow.Through l r T) x U y)
+                        (TriangleGap.Branch.Placement.EdgeFlow.DTrail l r
+                          (TriangleGap.Branch.Placement.EdgeFlow.Through l r T) x V z))))))
+'TriangleGap.Branch.Placement.EdgeFlow.two_directed_trails' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Branch.Placement.EdgeFlow.pair_or_double : ∀ {N : TriangleGap.Branch.Net}
+  {l r : TriangleGap.Branch.Net.E N → TriangleGap.Branch.Net.V N},
+  (TriangleGap.Branch.Lower.UnitCuts l r (TriangleGap.Branch.Net.pos N) fun (x : TriangleGap.Branch.Net.E N) => 1) →
+    (∀ (v : TriangleGap.Branch.Net.V N) (e : TriangleGap.Branch.Net.E N),
+        Iff (TriangleGap.Branch.Net.G N v e) (Or (Eq.{1} v (l e)) (Eq.{1} v (r e)))) →
+      (∀ (e : TriangleGap.Branch.Net.E N), Ne.{1} (l e) (r e)) →
+        Or (TriangleGap.Branch.Placement.EdgeFlow.DoubleSpan N) (TriangleGap.Branch.Placement.EdgeFlow.PairTrails N)
+'TriangleGap.Branch.Placement.EdgeFlow.pair_or_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Branch.Placement.EdgeFlow.anchored_two_or_cut : ∀ {N : TriangleGap.Branch.Net}
+  {l r : TriangleGap.Branch.Net.E N → TriangleGap.Branch.Net.V N} {S : Finset.{0} (TriangleGap.Branch.Net.E N)}
+  {x y : TriangleGap.Branch.Net.V N} {L R : TriangleGap.Branch.Net.V N → Prop}
+  {P : Finset.{0} (TriangleGap.Branch.Net.E N)},
+  (∀ (v : TriangleGap.Branch.Net.V N) (e : TriangleGap.Branch.Net.E N),
+      Iff (TriangleGap.Branch.Net.G N v e) (Or (Eq.{1} v (l e)) (Eq.{1} v (r e)))) →
+    (∀ (e : TriangleGap.Branch.Net.E N), Ne.{1} (l e) (r e)) →
+      TriangleGap.Branch.Trail N x P y →
+        Subset.{0} P S →
+          L x →
+            R y →
+              Or
+                (Exists.{1} fun (z : TriangleGap.Branch.Net.V N) =>
+                  Exists.{1} fun (w : TriangleGap.Branch.Net.V N) =>
+                    And (L z)
+                      (And (R w)
+                        (Exists.{1} fun (U : Finset.{0} (TriangleGap.Branch.Net.E N)) =>
+                          Exists.{1} fun (V : Finset.{0} (TriangleGap.Branch.Net.E N)) =>
+                            And (Subset.{0} U S)
+                              (And (Subset.{0} V S)
+                                (And (Disjoint.{0} U V)
+                                  (Or (And (TriangleGap.Branch.Trail N x U y) (TriangleGap.Branch.Trail N z V w))
+                                    (And (TriangleGap.Branch.Trail N x U w) (TriangleGap.Branch.Trail N z V y))))))))
+                (Exists.{1} fun (b : TriangleGap.Branch.Net.V N → Bool) =>
+                  And (TriangleGap.Branch.Placement.EdgeFlow.sepSets L R b)
+                    (Eq.{1} (Finset.card.{0} (TriangleGap.Branch.Placement.EdgeFlow.cut l r S b)) 1))
+'TriangleGap.Branch.Placement.EdgeFlow.anchored_two_or_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Branch.Placement.EdgeFlow.good_or_coloring : ∀ {N : TriangleGap.Branch.Net}
+  {l r : TriangleGap.Branch.Net.E N → TriangleGap.Branch.Net.V N} {A B C : TriangleGap.Branch.Net.V N}
+  {P Q R : Finset.{0} (TriangleGap.Branch.Net.E N)},
+  TriangleGap.Branch.Trail N A P B →
+    TriangleGap.Branch.Trail N A Q C →
+      TriangleGap.Branch.Trail N B R C →
+        Disjoint.{0} P Q →
+          Disjoint.{0} P R →
+            Disjoint.{0} Q R →
+              (∀ (v : TriangleGap.Branch.Net.V N) (e : TriangleGap.Branch.Net.E N),
+                  Iff (TriangleGap.Branch.Net.G N v e) (Or (Eq.{1} v (l e)) (Eq.{1} v (r e)))) →
+                (∀ (e : TriangleGap.Branch.Net.E N), Ne.{1} (l e) (r e)) →
+                  TriangleGap.Branch.Binary N →
+                    Or (TriangleGap.Branch.Placement.EdgeFlow.Good N A B C)
+                      (Exists.{1} fun (c : TriangleGap.Branch.Net.V N → Fin 3) =>
+                        And (Eq.{1} (c A) 0)
+                          (And (Eq.{1} (c B) 1)
+                            (And (Eq.{1} (c C) 2)
+                              (LE.le.{0}
+                                (Finset.card.{0}
+                                  (Finset.filter.{0}
+                                    (fun (e : TriangleGap.Branch.Net.E N) => Ne.{1} (c (l e)) (c (r e)))
+                                    Finset.univ.{0}))
+                                3))))
+'TriangleGap.Branch.Placement.EdgeFlow.good_or_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleGap.Branch.Placement.connected_unit_witness : TriangleGap.Branch.Placement.ConnectedUnitWitness
+'TriangleGap.Branch.Placement.connected_unit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Branch.Placement.weighted_D4_exact.{u_1} : ∀ {N : TriangleGap.Branch.Net}
+  {l r : TriangleGap.Branch.Net.E N → TriangleGap.Branch.Net.V N},
+  (∀ (v : TriangleGap.Branch.Net.V N) (e : TriangleGap.Branch.Net.E N),
+      Iff (TriangleGap.Branch.Net.G N v e) (Or (Eq.{1} v (l e)) (Eq.{1} v (r e)))) →
+    ∀ (w : TriangleGap.Branch.Net.E N → Real),
+      (∀ (e : TriangleGap.Branch.Net.E N), LE.le.{0} 0 (w e)) →
+        ∀ (hc : TriangleGap.Branch.Connected N) (R : Type u_1) [inst : CommRing.{u_1} R] [inst_1 : Nontrivial.{u_1} R],
+          And
+            (TriangleGap.Branch.OptCost.{u_1} N (TriangleGap.diagonal.{u_1} R) w
+              (TriangleGap.Branch.Placement.formula (TriangleGap.Branch.RealDistance.dist N w hc)
+                (TriangleGap.Branch.Net.pos N 0) (TriangleGap.Branch.Net.pos N 1) (TriangleGap.Branch.Net.pos N 2)))
+            (Exists.{1} fun (D : TriangleGap.Branch.Net.E N → Nat) =>
+              And (∀ (e : TriangleGap.Branch.Net.E N), Or (Eq.{1} (D e) 1) (Or (Eq.{1} (D e) 2) (Eq.{1} (D e) 4)))
+                (And (TriangleGap.Branch.Fits.{u_1} N (TriangleGap.diagonal.{u_1} R) D)
+                  (Eq.{1} (TriangleGap.Branch.Charge N w D)
+                    (TriangleGap.Branch.Placement.formula (TriangleGap.Branch.RealDistance.dist N w hc)
+                      (TriangleGap.Branch.Net.pos N 0) (TriangleGap.Branch.Net.pos N 1)
+                      (TriangleGap.Branch.Net.pos N 2)))))
+'TriangleGap.Branch.Placement.weighted_D4_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Branch.Placement.weighted_D4_cut_relaxations_exact.{u_1} : ∀ {N : TriangleGap.Branch.Net}
+  {l r : TriangleGap.Branch.Net.E N → TriangleGap.Branch.Net.V N},
+  (∀ (v : TriangleGap.Branch.Net.V N) (e : TriangleGap.Branch.Net.E N),
+      Iff (TriangleGap.Branch.Net.G N v e) (Or (Eq.{1} v (l e)) (Eq.{1} v (r e)))) →
+    ∀ (w : TriangleGap.Branch.Net.E N → Real),
+      (∀ (e : TriangleGap.Branch.Net.E N), LE.le.{0} 0 (w e)) →
+        ∀ (hc : TriangleGap.Branch.Connected N) (R : Type u_1) [inst : CommRing.{u_1} R] [inst_1 : Nontrivial.{u_1} R],
+          Exists.{1} fun (k : TriangleGap.Branch.Net.E N → Nat) =>
+            And (TriangleGap.Branch.Lower.UnitCuts l r (TriangleGap.Branch.Net.pos N) k)
+              (And
+                (TriangleGap.Branch.Fits.{u_1} N (TriangleGap.diagonal.{u_1} R) fun (e : TriangleGap.Branch.Net.E N) =>
+                  HPow.hPow.{0, 0, 0} 2 (k e))
+                (And
+                  (Eq.{1}
+                    (Finset.sum.{0, 0} Finset.univ.{0} fun (e : TriangleGap.Branch.Net.E N) =>
+                      HMul.hMul.{0, 0, 0} (w e) ↑(k e))
+                    (TriangleGap.Branch.Placement.formula (TriangleGap.Branch.RealDistance.dist N w hc)
+                      (TriangleGap.Branch.Net.pos N 0) (TriangleGap.Branch.Net.pos N 1)
+                      (TriangleGap.Branch.Net.pos N 2)))
+                  (∀ (D : TriangleGap.Branch.Net.E N → Nat),
+                    TriangleGap.Branch.Lower.ProductCuts l r (TriangleGap.Branch.Net.pos N) D →
+                      LE.le.{0}
+                        (Finset.sum.{0, 0} Finset.univ.{0} fun (e : TriangleGap.Branch.Net.E N) =>
+                          HMul.hMul.{0, 0, 0} (w e) ↑(k e))
+                        (TriangleGap.Branch.Charge N w D))))
+'TriangleGap.Branch.Placement.weighted_D4_cut_relaxations_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TriangleGap.Branch.Placement.fits_binary_iff.{u_1} : ∀ {N : TriangleGap.Branch.Net}
+  {l r : TriangleGap.Branch.Net.E N → TriangleGap.Branch.Net.V N} {R : Type u_1} [inst : CommRing.{u_1} R]
+  [inst_1 : Nontrivial.{u_1} R],
+  (∀ (v : TriangleGap.Branch.Net.V N) (e : TriangleGap.Branch.Net.E N),
+      Iff (TriangleGap.Branch.Net.G N v e) (Or (Eq.{1} v (l e)) (Eq.{1} v (r e)))) →
+    ∀ {k : TriangleGap.Branch.Net.E N → Nat},
+      (∀ (e : TriangleGap.Branch.Net.E N), LE.le.{0} (k e) 2) →
+        Iff
+          (TriangleGap.Branch.Fits.{u_1} N (TriangleGap.diagonal.{u_1} R) fun (e : TriangleGap.Branch.Net.E N) =>
+            HPow.hPow.{0, 0, 0} 2 (k e))
+          (TriangleGap.Branch.Lower.UnitCuts l r (TriangleGap.Branch.Net.pos N) k)
+'TriangleGap.Branch.Placement.fits_binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TriangleGap.Branch.Placement.fits_no3_iff.{u_1} : ∀ {N : TriangleGap.Branch.Net}
+  {l r : TriangleGap.Branch.Net.E N → TriangleGap.Branch.Net.V N} {D : TriangleGap.Branch.Net.E N → Nat} {R : Type u_1}
+  [inst : CommRing.{u_1} R] [inst_1 : Nontrivial.{u_1} R],
+  (∀ (v : TriangleGap.Branch.Net.V N) (e : TriangleGap.Branch.Net.E N),
+      Iff (TriangleGap.Branch.Net.G N v e) (Or (Eq.{1} v (l e)) (Eq.{1} v (r e)))) →
+    (∀ (e : TriangleGap.Branch.Net.E N), Ne.{1} (D e) 3) →
+      Iff (TriangleGap.Branch.Fits.{u_1} N (TriangleGap.diagonal.{u_1} R) D)
+        (TriangleGap.Branch.Lower.ProductCuts l r (TriangleGap.Branch.Net.pos N) D)
+'TriangleGap.Branch.Placement.fits_no3_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

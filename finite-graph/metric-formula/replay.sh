@@ -11,12 +11,13 @@ sources=()
 for path in "${modules[@]}"; do sources+=("$root/$path"); done
 python3 "$root/triangle-gap/replay.py" --lean "$1" --mathlib "$2" --out "$3" \
   --sha256 "$here/SHA256SUMS" \
-  --theorem TriangleGap.Branch.Placement.formula_attained \
-  --theorem TriangleGap.Branch.Placement.formula_upper \
-  --theorem TriangleGap.Branch.Placement.Witness.lower \
-  --theorem TriangleGap.Branch.Lower.round_priced \
-  --theorem TriangleGap.Branch.Placement.project_witness \
-  --theorem TriangleGap.Branch.Placement.ConnectedReduction.trim_cuts \
-  --theorem TriangleGap.Branch.Placement.exact_of_connected_witness \
-  --theorem TriangleGap.Branch.Placement.cut_relaxations_exact_of_connected_witness \
+  --theorem TriangleGap.Branch.Placement.EdgeFlow.two_directed_trails \
+  --theorem TriangleGap.Branch.Placement.EdgeFlow.pair_or_double \
+  --theorem TriangleGap.Branch.Placement.EdgeFlow.anchored_two_or_cut \
+  --theorem TriangleGap.Branch.Placement.EdgeFlow.good_or_coloring \
+  --theorem TriangleGap.Branch.Placement.connected_unit_witness \
+  --theorem TriangleGap.Branch.Placement.weighted_D4_exact \
+  --theorem TriangleGap.Branch.Placement.weighted_D4_cut_relaxations_exact \
+  --theorem TriangleGap.Branch.Placement.fits_binary_iff \
+  --theorem TriangleGap.Branch.Placement.fits_no3_iff \
   "${sources[@]}"

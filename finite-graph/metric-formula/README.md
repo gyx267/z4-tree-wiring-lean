@@ -1,57 +1,55 @@
-# Exact D4 metric formula: ordinary wiring and finite-graph bridge
+# Exact D4 metric formula: unconditional Lean theorem
 
-AI-developed, with independent code and mathematical review. **This branch contains a conditional end-to-end Lean theorem, not an unconditional formalization of the full graph-theoretic classification.** The one explicitly stated structural graph premise remains separate. No priority or novelty claim is made.
+AI-developed, with independent mathematical review and source audit. No claim of priority or novelty is made.
 
-## Metric objective
+## Result
 
-For a finite connected undirected incidence graph $N$ with three marked vertices $A,B,C$ (which may coincide) and nonnegative real edge rates $w$, write $d$ for its shortest-path distance. Set
-
-$$
-s_d(P,Q,W)=\min_U\{d(P,U)+d(Q,U)+d(W,U)\},
-$$
+For a finite connected ordinary undirected incidence graph $N$ with three marked vertices $A,B,C$ (which may coincide), arbitrary nonnegative real rates $w_e$, and coefficients in any nonzero commutative ring, put $d$ for the shortest-path metric with these rates (a pseudometric if some rates vanish). Define
 
 $$
-F_d(A,B,C)=\min_W(s_d(A,B,W)+s_d(A,C,W)+s_d(B,C,W)).
+s_d(P,Q,W)=\min_U [d(P,U)+d(Q,U)+d(W,U)],
 $$
 
-The equivalent nine-distance placement formula and attainment are checked in Lean. Over a nonzero commutative ring, the intended exact ordinary-wire optimum is the minimum of $\sum_e w_e \log_2 D_e$ over positive integer dimensions giving the three-terminal four-letter copy tensor $D_4$.
+$$
+F_d(A,B,C)=\min_W[s_d(A,B,W)+s_d(A,C,W)+s_d(B,C,W)].
+$$
 
-## What is formalized
+The exact ordinary one-shot D4 log cost, over all positive integer edge dimensions $D_e$ of genuine local wiring tensors, is $F_d(A,B,C)$. A minimizer exists with every $D_e\in\{1,2,4\}$. Both the bounded integer binary-lane cut program and the integer product-cut relaxation attain the same optimal value. The metric formula is equivalent to a nine-distance placement minimum; in ordinary graphs $s_d$ is the three-terminal Steiner tree minimum. The formula gives a polynomial-time algorithm by computing all-pairs shortest paths and the three independent median minima for each possible $W$.
 
-- `PlacementMetric`: independent finite minima, equality to the nine-distance placement objective, attainment.
-- `PlacementBits`, `PlacementCode`: even-parity binary indicator code on overlapping supports, using at most two bits per edge. The local constraints and unique global wire-label assignment are checked over any commutative semiring. 
-- `PlacementUpper`: actual ordinary `Net` tables of widths 1, 2, 4 achieve cost at most $F_d$ unconditionally for the hypotheses of connectedness and nonnegative weights. It uses the genuine shortest-path support construction in the weighted-metric modules.
-- `LowerRounding`, `LowerPrice`: cut-product inequalities and simultaneous ternary-to-binary cost rounding by tight-cut uncrossing, with explicit coordinatewise product inequalities. This is a relaxation on arbitrary integer dimensions, not a claim that every product-cut feasible vector can realize (D_4).
-- `PlacementLower`: cost of either of two spanning supports or three pair-supports with a common root is at least (F_d) when the certificate's edge multiplicities fit the capacity; this includes the explicit `touching_witness` operation.
-- `LaneBridge`: expand each integer capacity to distinct parallel unit lanes; project supports and edge-use accounting back onto original edge identities; restrict any such graph to its terminal-bearing connected component and delete loops; transfer all unit cut constraints; restore the resulting graph witness. No additional graph assumption is concealed in these reductions.
-- `CutRelaxationExact`: conditional equality of the actual ordinary-wire optimum, the bounded binary-lane cut minimum, and the arbitrary-integer product-cut minimum, with attainment at actual realizable widths ({1,2,4}).
+This is an exact result about the three-terminal four-letter copy tensor, not arbitrary tensors or hypergraphs. The public weighted cost theorem assumes graph connectedness; repeated terminal marks, parallel edges and loops are permitted. The underlying unit-witness theorem does not require the connectedness hypothesis.
 
-## The sole remaining graph premise
+## Formal endpoints
 
-`TriangleGap.Branch.Placement.ConnectedUnitWitness` is the following explicitly defined proposition in `LaneBridge.lean`:
+All names are in `TriangleGap.Branch.Placement`:
 
-```lean
-∀ (M : Net) (a b : M.E → M.V),
-  (∀ v e, M.G v e ↔ v = a e ∨ v = b e) →
-  (∀ e, a e ≠ b e) → Connected M →
-  Lower.UnitCuts a b M.pos (fun _ => 1) →
-  Witness M (fun _ => 1)
-```
+- `weighted_D4_exact` is an actual ordinary-wire optimum and attained-width statement (not an inequality for idealized witnesses).
+- `weighted_D4_cut_relaxations_exact` supplies an integer lane vector $k_e\in\{0,1,2\}$ with `UnitCuts`, a genuine fit at $D_e=2^{k_e}$, cost equal to the metric formula, and optimality against every arbitrary integer `ProductCuts` vector.
+- `lower_productCuts` gives an unconditional lower bound for every integer product-cut feasible dimension vector.
+- `unit_witness` proves the structural witness from unit cuts on all finite ordinary graphs, with no hidden graph or coding premise.
 
-Here `UnitCuts` requires every nontrivial terminal two-cut to cross at least two unit lanes and every three-terminal partition to cross at least four. `Witness` is either two simultaneous supports spanning all three marks, with per-edge use at most one, or three simultaneous rooted pair-supports using each edge at most once. The source uses the graph statement only as an ordinary theorem premise, never as an added axiom.
+The separate public endpoint `fits_no3_iff` proves pointwise feasibility iff the product cuts for every finite ordinary incidence graph and any integer dimensions omitting 3 (including 1, 2 and all dimensions at least 4). The endpoint `fits_binary_iff` states the equivalent unit-cut criterion for power-of-two dimensions with exponents at most 2. These fixed-width results permit disconnected graphs, loops, parallel edges and repeated marks. Sufficiency even holds over commutative semirings; the iff statements use nonzero commutative rings for the necessary rank bounds.
 
-Given this premise, the public endpoints `exact_of_connected_witness` and `cut_relaxations_exact_of_connected_witness` establish the exact cost formula on actual ordinary tensor-contraction tables, including the existence of an actual minimum. They still retain the explicit premise above. No theorem silently assumes pointwise nonbinary feasibility.
+Pointwise feasibility for arbitrary fixed mixed dimension-3 vectors is **not** implied by the cost equality. In particular the separate trit obstruction research is compatible with this result. Continuous relaxation, asymptotic cost, arbitrary tensors and general hypergraphs are not claimed here.
 
-The graph-theoretic proof of the premise is a separate research step; until it is incorporated as a checked Lean theorem, the full optimal-cost statement is conditional in Lean.
+## How the gap was closed
+
+The earlier conditional branch `c7cf52f66f971eb3b7d736a15334664e7789d760` established the full upper bound, binary price rounding and lower bound from a structural witness. Its sole missing premise was `ConnectedUnitWitness`, now proved rather than assumed. All 33 earlier sources are unchanged.
+
+- `EdgeFlow`: directed edge-disjoint path theorem from cut bounds. Starting at zero signed integral flow, two residual augmentations construct a unit edge-capacitated signed flow; directed reachability gives a saturated separating cut if augmentation is impossible. Positive-flow path extraction and subtraction produce two edge-disjoint trails, without invoking a graph Menger axiom.
+- `PairTrails`: two disjoint terminal spanning supports, or three edge-disjoint supports connecting the three terminal pairs. First take two A-B trails. Two C-to-their-vertex-set trails either attach to different A-B trails or split one into disjoint pieces, producing the pair supports. This works even for repeated marks; no block decomposition or simple common cycle is assumed.
+- `AnchorFlow`: signed-flow augmentation between arbitrary source/target anchor sets, retaining the original trail endpoint divergence. The result either yields two disjoint trails with original and new endpoint pairing, or a one-edge separating cut. It allows shared vertices and does not require the original trail's interior to avoid anchors.
+- `StructuralWitness`: apply anchored augmentation on each pair support together with all unused edges. If augmented paths connect crosswise, add the two remaining pair supports to obtain disjoint spanning supports. Otherwise either split the two paths at a shared vertex or use an unused connector and the other path to obtain the touching witness. If none of the three arcs augments, three one-edge cuts glue consistently into a three-terminal coloring with at most three crossing edges. The gluing uses monochromatic unused-edge components and shared-terminal anchor colors, without a graph planarity or interval-order assumption. The three-cut lower bound rules this out.
+- `ExactD4`: instantiates the now-proved structural theorem in the earlier ordinary incidence, lane expansion and price machinery. The final weighted and cut relaxation endpoints contain no structural premise.
+- `FixedWidths`: realizes any witness by the local binary indicator code, including the dual-span case with two full bit supports, and proves ordinary-wire zero padding preserves the contraction. The no-trit rounding lemma then supplies exact fixed-width sufficiency.
+
+Previously checked modules include the local even-parity indicator construction (genuine tensor tables), exact finite minima, necessary cut inequalities over nonzero commutative rings, simultaneous tight-cut rounding for arbitrary integer dimensions, witness pricing, and the loop/component restoration machinery.
 
 ## Reproduction
 
-From this branch, using Lean 4.19.0 and the pinned Mathlib checkout and dependencies:
+From the branch use Lean 4.19.0 and the pinned Mathlib checkout and dependencies:
 
 ```bash
 bash finite-graph/metric-formula/replay.sh /absolute/path/to/lean /absolute/path/to/mathlib NEW_OUTPUT_DIR
 ```
 
-The exact topological source list and SHA256 hashes are included in `module-paths.txt` and `SHA256SUMS`. Eighteen inherited main-branch source blobs and six shared butterfly/weighted-metric blobs were preserved byte-for-byte. Work's new source modules were copied to this branch; computationally irrelevant definitions in eight modules are explicitly marked `noncomputable` in release copies to prevent Lean compiler specialization symbols during the repository's existing strict replay, without changing their definitions or theorem statements.
-
-The existing verifier screens source, recompiles all project .olean files in a fresh directory (warnings as errors, trust zero), replays kernel declarations with only the three standard Lean axioms, and prints public theorem signatures. See `verification.txt` for the observed result.
+The exact topological source list and SHA256 hashes are provided in `module-paths.txt` and `SHA256SUMS`. See `verification.txt` for the observed fresh-source check.

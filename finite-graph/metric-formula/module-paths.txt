@@ -31,3 +31,9 @@ finite-graph/metric-formula/LowerRounding.lean
 finite-graph/metric-formula/LowerPrice.lean
 finite-graph/metric-formula/LaneBridge.lean
 finite-graph/metric-formula/CutRelaxationExact.lean
+finite-graph/metric-formula/EdgeFlow.lean
+finite-graph/metric-formula/PairTrails.lean
+finite-graph/metric-formula/AnchorFlow.lean
+finite-graph/metric-formula/StructuralWitness.lean
+finite-graph/metric-formula/ExactD4.lean
+finite-graph/metric-formula/FixedWidths.lean
