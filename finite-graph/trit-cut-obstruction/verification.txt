@@ -1,0 +1,243 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lean-commit 6caaee842e9495688c1567e78c0e68dbb96942aa
+verifier-sha256 1c0fa6abf54b13bd804fe923b01764308964938ac3e8e6dbb655d32458241543
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b
+proofwidgets c4919189477c3221e6a204008998b0d724f49904
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02
+batteries f5d04a9c4973d401c8c92500711518f7c656f034
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0
+source f20125f603c2540c14b82f03f40952124a8d3e4d15cb33be33d8b949e687184f  TriangleModel.lean
+source 0fb332cbe875478fdc659d6aa6f3b2557363d090866e6a7798bd2b7a2e8190d8  TriangleCuts.lean
+source 5c83dd692ed79a5a7c04dbe6360335fdc4e9dfc1eacbf400b255b85bac875f61  TriangleFieldLower.lean
+source 069401137c3842d742f4193be8f714815798c4bd24bc9311552682c8fc044a2b  TriangleExact.lean
+source 986fa638869855fd166fccbc6bc2847bbf8c3295eaf4a9d6c52b38ebd8ae519e  TriangleModuli.lean
+source 49168fa75275d12e1c2c540d6f00babfb3fb762c68eb30ce0efaa3a64648f232  TriangleEPR.lean
+source c549800877bd9ffa4ea5d88f99770f903f57f62f5a6f095bfd8312b7c9b909fe  TriangleEPRBound.lean
+source 4a8e5d678ee15a85ab717c743d679fda38552825193388cd47fe3469897dad18  TriangleSeparation.lean
+source 27160ebf4c684c2be61c29a98e0a8cc82b9659084d41635a25cc935df31be4c8  CycleThreshold.lean
+source cd1efcb42fb68fff8dc90c7e44155b26cee58938c80d6bd95d694171f8583070  FiniteWire.lean
+source 6d6cf5e6bc1e5563b65217bea8837e68d02ece350541f4abcc47a037b585bc7f  PathTransfer.lean
+source e036142e871f23f319ad0b2b6ff180af5f0b9d151e1a9b040d7450715c556deb  PathExpansion.lean
+source 9442dc08a54f3267b8e96ce976ec816cae45d6d9fd1a97f96ffc951af86e792b  CycleBridge.lean
+source 8141a486a0a1aa1acc414371d2c653db2e0362f8212f5da5d9a56ba9b8304e3b  Attachments.lean
+source a204994fb36256bee752509684cfb7b49c25f2dc12847ccb90f42f7e00702427  Branches.lean
+source 17227f3ca07561947c7af14f0b6aecf625e720a7d4d018a13b6c1d4afd144409  Certificates.lean
+source 99cbc108b8f31460cd3674a5f84f155ea9144b36a4951b046879d7e4e288695e  PairRoutes.lean
+source ae8ef61bc7d9d73fc171c0159fd4cdc229ea0ebd26dd04a8e730c205317e8ca4  Distance.lean
+source 883e85365e23fc01e8b08c2703d1c403692580e51dd46d430d4ff33f36fbabee  WireMetric.lean
+source bc6828460a4ed65d8d715f7b6299ddcc5bc0e6b1e59e346563d5f5619eb76e80  Partitions.lean
+source 7f553539f37d816fbac74a26b7fdb17cc5143a501f9d5890450e6529de1b111f  Weighted.lean
+source e1ac4fbb625198b620523863dd79600b2c29803a68ad39fb7aaefd51f1bf9972  CutCertificate.lean
+source 1242fb5b10b3fd1dd779133a3ca3c7fe4984b9f58028239b1353fd3389e9cadc  TritCore.lean
+source 5d1fae22e8019daee29b14dbe2799670255f63aa82afbd3ab848b7ea9266b8ab  TritFactor.lean
+source 9df4075a3b1b8fbb10dda695f1448044f7acf39baed24759d4b3475cb775e8e7  RankCases.lean
+source c119c2d5a387f9fb8375e8b2e2142699742a0565d87c229423865b230ab7f8b4  TritContraction.lean
+source ec156b446b1e44f2cdfa3827b89d08cf1d158a30937c57c05618dffdbb1158d9  TritObstruction.lean
+SOURCE SCREEN passed (including no project axiom/sorry/admit/unsafe/native_decide); fresh LEAN_PATH
+BUILT TriangleModel warnings=0
+BUILT TriangleCuts warnings=0
+BUILT TriangleFieldLower warnings=0
+'TriangleGap.triangle_lower_of_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.rank_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleExact warnings=0
+'TriangleGap.diagonal_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.cut_only_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleModuli warnings=0
+'TriangleGap.map_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.zmod_reduce_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.diagonal_zmod_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.diagonal_commRing_exact_product_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT TriangleEPR warnings=0
+BUILT TriangleEPRBound warnings=0
+BUILT TriangleSeparation warnings=0
+'TriangleGap.equal_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.generator_count_of_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.reverse_generator_count_of_rank_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.epr_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.triangle_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TriangleGap.no_cut_rank_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILT CycleThreshold warnings=0
+BUILT FiniteWire warnings=0
+BUILT PathTransfer warnings=0
+BUILT PathExpansion warnings=0
+BUILT CycleBridge warnings=0
+BUILT Attachments warnings=0
+BUILT Branches warnings=0
+BUILT Certificates warnings=0
+BUILT PairRoutes warnings=0
+BUILT Distance warnings=0
+BUILT WireMetric warnings=0
+BUILT Partitions warnings=0
+BUILT Weighted warnings=0
+BUILT CutCertificate warnings=0
+'TritCutObstruction.two_cut_lower' depends on axioms: [propext]
+'TritCutObstruction.two_cut_attained' depends on axioms: [propext]
+'TritCutObstruction.three_cut_lower' depends on axioms: [propext]
+'TritCutObstruction.three_cut_attained' depends on axioms: [propext]
+BUILT TritCore warnings=0
+'TritCore.coeff_comparison' depends on axioms: [propext, Quot.sound]
+'TritCore.product_basis_false' depends on axioms: [propext, Quot.sound]
+'TritCore.dual_expand_row' depends on axioms: [propext, Quot.sound]
+'TritCore.dual_expand_col' depends on axioms: [propext, Quot.sound]
+'TritCore.dot4_scale_outer' depends on axioms: [propext, Quot.sound]
+'TritCore.rank2_cannot_span_three' depends on axioms: [propext, Quot.sound]
+'TritCore.three_dual_vectors_in_two_span_false' depends on axioms: [propext, Quot.sound]
+'TritCore.no_three_dual_subset_in_two_span' depends on axioms: [propext, Quot.sound]
+'TritCore.dual_complete_annihilator_zero' depends on axioms: [propext, Quot.sound]
+'TritCore.perp_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TritCore.tensorFlat_dot' depends on axioms: [propext, Quot.sound]
+'TritCore.shared_first_factor_no_three' depends on axioms: [propext, Quot.sound]
+'TritCore.shared_second_factor_no_three' depends on axioms: [propext, Quot.sound]
+'TritCore.union_shared_kernels_false' depends on axioms: [propext, Quot.sound]
+BUILT TritFactor warnings=0
+BUILT RankCases warnings=0
+BUILT TritContraction warnings=0
+BUILT TritObstruction warnings=0
+BASE imports=3204; direct=#[Init, Mathlib.Algebra.Ring.Defs, Mathlib.Data.Fintype.BigOperators, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Fintype.Basic, Mathlib.Data.Matrix.Rank, Mathlib.Tactic.Ring, Mathlib.Tactic.FinCases, Mathlib.Algebra.BigOperators.Fin, Mathlib.LinearAlgebra.Matrix.ToLin, Mathlib.LinearAlgebra.FiniteDimensional.Lemmas, Mathlib.LinearAlgebra.Dimension.Constructions, Mathlib.Algebra.Field.ZMod, Mathlib.RingTheory.Ideal.Quotient.Basic, Mathlib.RingTheory.Ideal.Maximal, Mathlib.Data.Fintype.Prod, Mathlib.LinearAlgebra.FreeModule.StrongRankCondition, Mathlib.Analysis.SpecialFunctions.Log.Basic, Std, Mathlib.LinearAlgebra.Matrix.NonsingularInverse, Mathlib.LinearAlgebra.Matrix.SemiringInverse]; trust=0
+REPLAY TriangleModel declarations=2 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleCuts declarations=12 compilerSymbolsSkipped=0 identicalDuplicates=0
+DUPLICATE-IDENTICAL	TriangleFieldLower	TriangleGap.diagonal.eq_1
+REPLAY TriangleFieldLower declarations=13 compilerSymbolsSkipped=0 identicalDuplicates=1
+REPLAY TriangleExact declarations=1 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleModuli declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+DUPLICATE-IDENTICAL	TriangleEPR	TriangleGap.diagonal.eq_1
+REPLAY TriangleEPR declarations=39 compilerSymbolsSkipped=33 identicalDuplicates=1
+REPLAY TriangleEPRBound declarations=3 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TriangleSeparation declarations=5 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY CycleThreshold declarations=41 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY FiniteWire declarations=52 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PathTransfer declarations=19 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PathExpansion declarations=7 compilerSymbolsSkipped=8 identicalDuplicates=0
+REPLAY CycleBridge declarations=63 compilerSymbolsSkipped=5 identicalDuplicates=0
+REPLAY Attachments declarations=57 compilerSymbolsSkipped=15 identicalDuplicates=0
+REPLAY Branches declarations=110 compilerSymbolsSkipped=13 identicalDuplicates=0
+REPLAY Certificates declarations=75 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY PairRoutes declarations=37 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Distance declarations=55 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY WireMetric declarations=59 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Partitions declarations=51 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Weighted declarations=23 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY CutCertificate declarations=6 compilerSymbolsSkipped=6 identicalDuplicates=0
+REPLAY TritCore declarations=76 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TritFactor declarations=40 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY RankCases declarations=19 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY TritContraction declarations=26 compilerSymbolsSkipped=12 identicalDuplicates=0
+REPLAY TritObstruction declarations=20 compilerSymbolsSkipped=0 identicalDuplicates=0
+VERIFIED modules=27 declarations=916 theoremDeclarations=530 axioms=#[propext, Classical.choice, Quot.sound]
+Mixed.Five.field_impossible.{u_1} : ∀ (K : Type u_1) [inst : Field.{u_1} K],
+  Not (TriangleGap.Branch.Fits.{u_1} Mixed.Five.net (TriangleGap.diagonal.{u_1} K) Mixed.Five.dims)
+'Mixed.Five.field_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mixed.Five.impossible.{u_1} : ∀ (K : Type u_1) [inst : CommRing.{u_1} K] [inst_1 : Nontrivial.{u_1} K],
+  Not (TriangleGap.Branch.Fits.{u_1} Mixed.Five.net (TriangleGap.diagonal.{u_1} K) Mixed.Five.dims)
+'Mixed.Five.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Mixed.Five.ordinary_impossible.{u_1} : ∀ {I : Type} [inst : Fintype.{0} I] [inst_1 : DecidableEq.{1} I]
+  (L : WireGraph.Layout (TriangleGap.Branch.Net.V Mixed.Five.net) (TriangleGap.Branch.Net.E Mixed.Five.net) I),
+  Eq.{1} (WireGraph.width L) Mixed.Five.dims →
+    ∀ {K : Type u_1} [inst_2 : CommRing.{u_1} K] [inst_3 : Nontrivial.{u_1} K]
+      (U :
+        WireGraph.RawLocal.{u_1} L (TriangleGap.Branch.Net.G Mixed.Five.net) (TriangleGap.Branch.Box Mixed.Five.net) K),
+      Ne.{u_1 + 1} (WireGraph.raw.{u_1} L (TriangleGap.Branch.Net.G Mixed.Five.net) U)
+        fun (x : (v : TriangleGap.Branch.Net.V Mixed.Five.net) → TriangleGap.Branch.Box Mixed.Five.net v) =>
+        TriangleGap.Branch.eval.{u_1} (TriangleGap.diagonal.{u_1} K) (TriangleGap.Branch.readWord Mixed.Five.net x)
+'Mixed.Five.ordinary_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mixed.Five.obstruction.{u_1} : ∀ (K : Type u_1) [inst : CommRing.{u_1} K] [inst_1 : Nontrivial.{u_1} K],
+  And (TriangleGap.Branch.Connected Mixed.Five.net)
+    (And (TriangleGap.Branch.Binary Mixed.Five.net)
+      (And (Function.Injective.{1, 1} (TriangleGap.Branch.Net.pos Mixed.Five.net))
+        (And (∀ (e : Fin 6), LT.lt.{0} 0 (Mixed.Five.dims e))
+          (And
+            (∀ (col : TriangleGap.Branch.Net.V Mixed.Five.net → Fin 2),
+              Or
+                  (Ne.{1} (col (TriangleGap.Branch.Net.pos Mixed.Five.net 1))
+                    (col (TriangleGap.Branch.Net.pos Mixed.Five.net 0)))
+                  (Ne.{1} (col (TriangleGap.Branch.Net.pos Mixed.Five.net 2))
+                    (col (TriangleGap.Branch.Net.pos Mixed.Five.net 0))) →
+                LE.le.{0} 4 (Mixed.Five.cross col))
+            (And
+              (Exists.{1} fun (col : TriangleGap.Branch.Net.V Mixed.Five.net → Fin 2) =>
+                And
+                  (Ne.{1} (col (TriangleGap.Branch.Net.pos Mixed.Five.net 1))
+                    (col (TriangleGap.Branch.Net.pos Mixed.Five.net 0)))
+                  (Eq.{1} (Mixed.Five.cross col) 4))
+              (And
+                (∀ (col : TriangleGap.Branch.Net.V Mixed.Five.net → Fin 3),
+                  Function.Injective.{1, 1} (Function.comp.{1, 1, 1} col (TriangleGap.Branch.Net.pos Mixed.Five.net)) →
+                    LE.le.{0} 16 (Mixed.Five.cross col))
+                (And
+                  (Exists.{1} fun (col : TriangleGap.Branch.Net.V Mixed.Five.net → Fin 3) =>
+                    And
+                      (Function.Injective.{1, 1}
+                        (Function.comp.{1, 1, 1} col (TriangleGap.Branch.Net.pos Mixed.Five.net)))
+                      (Eq.{1} (Mixed.Five.cross col) 16))
+                  (Not
+                    (TriangleGap.Branch.Fits.{u_1} Mixed.Five.net (TriangleGap.diagonal.{u_1} K)
+                      Mixed.Five.dims)))))))))
+'Mixed.Five.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Mixed.rank_false.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K] (R S : Matrix.{0, 0, u_1} Mixed.B Mixed.B K)
+  (α β : Mixed.F → Mixed.B → K) (p q : Mixed.F → Mixed.J → K) (G : Matrix.{0, 0, u_1} Mixed.J Mixed.F K),
+  Ne.{u_1 + 1} R 0 →
+    Ne.{u_1 + 1} S 0 →
+      (∀ (a b : Mixed.F),
+          Eq.{u_1 + 1}
+            (Finset.sum.{0, u_1} Finset.univ.{0} fun (z : Mixed.J) =>
+              HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (α a z.1) (β a z.2)) (G z b))
+            (ite.{u_1 + 1} (Eq.{1} a b) 1 0)) →
+        (∀ (a b : Mixed.F),
+            Eq.{u_1 + 1}
+              (Finset.sum.{0, u_1} Finset.univ.{0} fun (z : Mixed.J) => HMul.hMul.{u_1, u_1, u_1} (p a z) (q b z))
+              (ite.{u_1 + 1} (Eq.{1} a b) 1 0)) →
+          (∀ (z z' : Mixed.J),
+              Eq.{u_1 + 1}
+                (Finset.sum.{0, u_1} Finset.univ.{0} fun (a : Mixed.F) => HMul.hMul.{u_1, u_1, u_1} (q a z) (p a z'))
+                (ite.{u_1 + 1} (Eq.{1} z z') 1 0)) →
+            (∀ (a : Mixed.F) (l : Mixed.B),
+                Eq.{u_1 + 1}
+                  (Finset.sum.{0, u_1} Finset.univ.{0} fun (k : Mixed.B) =>
+                    HMul.hMul.{u_1, u_1, u_1} (Matrix.mulVec.{u_1, 0, 0} R (α a) k) (p a (Prod.mk.{0, 0} k l)))
+                  0) →
+              (∀ (a : Mixed.F) (l : Mixed.B),
+                  Eq.{u_1 + 1}
+                    (Finset.sum.{0, u_1} Finset.univ.{0} fun (k : Mixed.B) =>
+                      HMul.hMul.{u_1, u_1, u_1} (Matrix.mulVec.{u_1, 0, 0} S (β a) k) (q a (Prod.mk.{0, 0} k l)))
+                    0) →
+                False
+'Mixed.rank_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Mixed.Five.unfold_contraction.{u_1} : ∀ {K : Type u_1} [inst : CommSemiring.{u_1} K]
+  (U : TriangleGap.Branch.Tables.{u_1} Mixed.Five.net Mixed.Five.dims K) (a b c : Mixed.Factor.Site),
+  Eq.{u_1 + 1}
+    (WireGraph.grouped.{u_1} (TriangleGap.Branch.Net.G Mixed.Five.net) Mixed.Five.dims U
+      (TriangleGap.Branch.view Mixed.Five.net (TriangleGap.Branch.triple a b c)))
+    (Finset.sum.{0, u_1} Finset.univ.{0} fun (t : Mixed.Factor.Pair) =>
+      HMul.hMul.{u_1, u_1, u_1} (Mixed.Five.terminal.{u_1} U a t)
+        (Mixed.Factor.prod.{u_1} (Mixed.Factor.half.{u_1} (Mixed.Five.auxX.{u_1} U) (Mixed.Five.west.{u_1} U))
+          (Mixed.Factor.half.{u_1} (Mixed.Five.auxY.{u_1} U) (Mixed.Five.east.{u_1} U)) b c t))
+'Mixed.Five.unfold_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Mixed.Factor.extract_dual.{u_1} : ∀ {K : Type u_1} [inst : Field.{u_1} K]
+  (A : Matrix.{0, 0, u_1} Mixed.Factor.Site Mixed.Factor.Pair K)
+  (P Q : Mixed.Factor.Site → Mixed.Factor.Bit → Mixed.Factor.Pair → K),
+  (∀ (a b c : Mixed.Factor.Site),
+      Eq.{u_1 + 1}
+        (Finset.sum.{0, u_1} Finset.univ.{0} fun (t : Mixed.Factor.Pair) =>
+          HMul.hMul.{u_1, u_1, u_1} (A a t) (Mixed.Factor.prod.{u_1} P Q b c t))
+        (TriangleGap.diagonal.{u_1} K a b c)) →
+    Nonempty.{u_1 + 1} (Mixed.Factor.Dual.{u_1} P Q)
+'Mixed.Factor.extract_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: project source build + safe declaration kernel replay + public theorem and axiom checks.
+
+Independent finite Python cross-check (exit 0):
+AX upgraded to 4: lane cuts (2, 3) width product 288
+AY upgraded to 4: lane cuts (2, 3) width product 288
+XY upgraded to 4: lane cuts (2, 3) width product 288
+BC upgraded to 4: lane cuts (2, 4) width product 288
+XB upgraded to 4: lane cuts (2, 4) width product 192
+YC upgraded to 4: lane cuts (2, 4) width product 192
+2-cut table [[6, 8, 72, 24], [6, 72, 8, 24], [9, 12, 12, 4]]
+3-cut table [[18, 72, 24], [24, 24, 16], [72, 144, 24]]
+two disjoint spanning subgraphs BC ['AX', 'BC', 'XB'] ['AY', 'XY', 'YC', "BC'"]
+two disjoint spanning subgraphs XB ['AX', 'BC', 'XB'] ['AY', 'XY', 'YC', "XB'"]
+two disjoint spanning subgraphs YC ['AY', 'BC', 'YC'] ['AX', 'XY', 'XB', "YC'"]
+0/1 unique-witness support candidates exhausted: 165888

@@ -2,6 +2,7 @@ import Std
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 namespace TritCore
+noncomputable section
 universe u
 class ScalarLaws (K : Type u) [Zero K] [OfNat K 1] [Add K] [Mul K] : Prop where
   zero_add : ∀ x : K, 0+x=x
@@ -15,8 +16,8 @@ class ScalarLaws (K : Type u) [Zero K] [OfNat K 1] [Add K] [Mul K] : Prop where
 variable {K : Type u} [Zero K] [OfNat K 1] [Add K] [Mul K] [ScalarLaws K]
   [Std.Associative (α:=K) (·+·)] [Std.Commutative (α:=K) (·+·)]
   [Std.Associative (α:=K) (·*·)] [Std.Commutative (α:=K) (·*·)]
-def sum4 (f : Fin 4 → K) : K := f 0 + f 1 + f 2 + f 3
-def delta {n : Nat} (a b : Fin n) : K := if a=b then 1 else 0
+noncomputable def sum4 (f : Fin 4 → K) : K := f 0 + f 1 + f 2 + f 3
+noncomputable def delta {n : Nat} (a b : Fin n) : K := if a=b then 1 else 0
 
 theorem sum4_delta (a : Fin 4) (f : Fin 4 → K) :
     sum4 (fun b => (delta a b : K) * f b) = f a := by
@@ -106,7 +107,7 @@ theorem sum4_delta_off (a : Fin 4) (f : Fin 4 → K)
     sum4 f = sum4 (fun b => delta a b * f b) := congrArg sum4 (funext e)
     _ = f a := sum4_delta a f
 
-def dot4 (p q : Fin 4 → K) : K := sum4 (fun k => p k * q k)
+noncomputable def dot4 (p q : Fin 4 → K) : K := sum4 (fun k => p k * q k)
 
 theorem dual_expand_row
     (pBase qBase : Fin 4 → Fin 4 → K)
@@ -252,7 +253,7 @@ theorem add_eq_zero_eq_neg (x y : K) (h : x+y=0) : x = -y := by
     _ = (x+y)+(-y) := (Std.Associative.assoc x y (-y)).symm
     _ = -y := by rw [h,ScalarLaws.zero_add]
 
-def perp (v : Fin 2 → K) (k : Fin 2) : K := if k=0 then -(v 1) else v 0
+noncomputable def perp (v : Fin 2 → K) (k : Fin 2) : K := if k=0 then -(v 1) else v 0
 
 theorem perp_factor
     (v : Fin 2 → K) (p : Fin 2 → Fin 2 → K)
@@ -293,10 +294,10 @@ theorem perp_factor
 
 end Factoring
 
-def fst4 (k : Fin 4) : Fin 2 := ⟨k.val/2, by omega⟩
-def snd4 (k : Fin 4) : Fin 2 := ⟨k.val%2, by omega⟩
-def tensorFlat (u v : Fin 2 → K) (k : Fin 4) : K := u (fst4 k) * v (snd4 k)
-def dot2 (u v : Fin 2 → K) : K := u 0*v 0 + u 1*v 1
+noncomputable def fst4 (k : Fin 4) : Fin 2 := ⟨k.val/2, by omega⟩
+noncomputable def snd4 (k : Fin 4) : Fin 2 := ⟨k.val%2, by omega⟩
+noncomputable def tensorFlat (u v : Fin 2 → K) (k : Fin 4) : K := u (fst4 k) * v (snd4 k)
+noncomputable def dot2 (u v : Fin 2 → K) : K := u 0*v 0 + u 1*v 1
 
 theorem tensorFlat_dot (u v s t : Fin 2 → K) :
     dot4 (tensorFlat u v) (tensorFlat s t) = dot2 u s * dot2 v t := by
@@ -374,6 +375,7 @@ theorem union_shared_kernels_false
   obtain ⟨k,hk⟩ := tensorFlat_nonzero u v nz
   exact hk (hzero k)
 
+end
 end TritCore
 #print axioms TritCore.coeff_comparison
 #print axioms TritCore.product_basis_false

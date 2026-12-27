@@ -1,9 +1,10 @@
 # A mixed-width obstruction to the three-terminal D4 cut criterion
 
 **AI-developed mathematical argument; independent AI review.** No claim of
-academic priority is made. The all-fields result below is a written proof,
-not yet a Lean-formalized impossibility theorem. The accompanying Lean file
-certifies the finite cut inequalities, and a separate Lean module checks several algebraic core implications.
+academic priority is made. Sections 1–8 present an independently reviewed written proof
+and its early standalone finite and algebraic certificates. Section 9 gives
+the complete Lean-formalized impossibility theorem for arbitrary nonzero
+commutative rings and the connected ordinary wire model.
 
 ## Statement and scope
 
@@ -352,8 +353,9 @@ To reproduce the finite checks:
 Both were run successfully with Python 3.12 and Lean 4.19.0.
 The four finite Lean lemmas use only propext (verified by the included
 print-axioms commands), with no admitted propositions or native
-decision axioms. The all-fields proof in Sections 2--6 remains written
-mathematics; the finite certificate does not formalize it end to end.
+decision axioms. The finite certificate alone does not formalize the all-fields proof.
+The complete end-to-end formalization is now provided separately below,
+using a simpler projected-column argument.
 
 A second module, `TritCore.lean`, independently kernel-checks the pure
 finite algebra used in Sections 2, 4 and 5: expansion of a row or column
@@ -375,7 +377,103 @@ The independent replay command was
 
     lean --trust=0 -DwarningAsError=true --stdin < TritCore.lean
 
-Both Lean files compiled without warnings.
+Both standalone Lean files compiled without warnings.
+
+## 9. Complete Lean formalization in the ordinary model
+
+The earlier rank-case argument in Sections 2--6 has also been replaced
+in Lean by a single projected-column lemma which does not split into
+four possibilities. This is a complete formal proof of the same fixed
+mixed-width nonrealizability, including the graph contraction,
+not merely a conditional algebraic sublemma.
+
+The following files assemble the theorem:
+
+* [TritFactor.lean](TritFactor.lean): a four-dimensional slice gives
+  inverse square matrices from the three-terminal diagonal contraction;
+  diagonal and off-diagonal products extract normalized dual bases,
+  together with independent product coefficients. The two trit
+  contractions provide the two nonzero 2-by-2 kernel maps.
+* [RankCases.lean](RankCases.lean): **one proof handles singular and
+  nonsingular kernel maps and every field characteristic**. Project the
+  first factor of each dual vector along the transpose of its kernel
+  map. The result is perpendicular to the corresponding original
+  nonzero coefficient vector. Signed quarter-turn identifies the
+  one-dimensional annihilator; this conclusion does not require a
+  nonzero projected vector, so the proportionality multiplier can be
+  zero. Comparing coefficients in the signed-permuted product basis
+  yields a scalar identity equal to an outer product on the second
+  binary factor, forcing the product to vanish. Thus the two kernel
+  maps have zero cross-pairing matrix. The original product basis
+  detects some pair of nonzero images, which must be perpendicular.
+  Their local annihilator lines are therefore perpendicular in the
+  binary factor. This forces the corresponding dual inner product to
+  vanish, contradicting its value 1. There is no division by 2.
+* [TritContraction.lean](TritContraction.lean): the actual six-edge
+  incidence graph, the explicit equivalence between its 144 grouped
+  labelings and the paired binary/trit variables, and exact sum/product
+  factorization into the five local arrays. There are no extra symmetry,
+  nonnegativity, or support assumptions on local arrays.
+* [TritObstruction.lean](TritObstruction.lean): `Mixed.Five.field_impossible`
+  rules out the grouped contraction over every field; `Mixed.Five.impossible`
+  maps an arbitrary nonzero commutative ring to the residue field of a
+  maximal ideal. `Mixed.Five.ordinary_impossible` transfers the result
+  to the ordinary wire model using normalization, for every layout with
+  the specified grouped widths. `Mixed.Five.obstruction` combines the
+  exact attained two-cut product minimum 4 and three-partition product
+  minimum 16 on this same connected binary-incidence graph with the
+  nonrealizability conclusion. Here **binary incidence** means at most
+  two endpoint vertices per edge, not binary *widths*. Each edge of this
+  particular graph has exactly two endpoint vertices.
+
+The three files in `../butterfly/` used by the import chain are verbatim
+copies of the existing verified dependency source (commit
+`fa84851ecafc58ae43c33393424cab1c8fd97d7f`); their Git blob hashes were
+checked against that commit. The independent formalization branch
+includes these three dependencies rather than depending on an unmerged
+branch at runtime. The earlier 14-endpoint Std core remains an independent
+supplement; the complete proof uses Mathlib and the ordinary graph model.
+The supplemental Std core and computable definitions in the new modules
+are marked explicitly `noncomputable` to suppress compiler specializations
+that the strict replay checker intentionally does not whitelist. No theorem
+statement or proof body was changed for this purpose.
+
+Replay from repository root with the pinned Lean 4.19.0 and Mathlib
+commit `c44e0c8ee63ca166450922a373c7409c5d26b00b` and its cache:
+
+    (cd "$MATHLIB" && lake exe cache get \
+      Mathlib.Algebra.BigOperators.Fin \
+      Mathlib.Algebra.BigOperators.Group.Finset.Basic \
+      Mathlib.Algebra.Field.ZMod \
+      Mathlib.Algebra.Ring.Defs \
+      Mathlib.Analysis.SpecialFunctions.Log.Basic \
+      Mathlib.Data.Fintype.Basic \
+      Mathlib.Data.Fintype.BigOperators \
+      Mathlib.Data.Fintype.Prod \
+      Mathlib.Data.Matrix.Rank \
+      Mathlib.LinearAlgebra.Dimension.Constructions \
+      Mathlib.LinearAlgebra.FiniteDimensional.Lemmas \
+      Mathlib.LinearAlgebra.FreeModule.StrongRankCondition \
+      Mathlib.LinearAlgebra.Matrix.NonsingularInverse \
+      Mathlib.LinearAlgebra.Matrix.SemiringInverse \
+      Mathlib.LinearAlgebra.Matrix.ToLin \
+      Mathlib.RingTheory.Ideal.Maximal \
+      Mathlib.RingTheory.Ideal.Quotient.Basic \
+      Mathlib.Tactic.FinCases \
+      Mathlib.Tactic.Ring)
+    bash finite-graph/trit-cut-obstruction/replay.sh "$LEAN_BIN" "$MATHLIB" /absolute/new-output-directory
+
+The unmodified project replay verifies the exact source manifest,
+rebuilds all 27 modules in a fresh output directory, rejects project
+axioms, admitted propositions, unapproved unsafe declarations, and native-decision
+axioms, and independently replays the safe kernel declarations. See
+[verification.txt](verification.txt) for the recorded clean build,
+kernel verdict, and public theorem signatures. The locked fresh replay
+completed successfully with 27 modules, 916 safe declarations and 530
+theorem declarations, using only `propext`, `Classical.choice`, and
+`Quot.sound`. All 27 source builds were warning-free. These are fixed-width
+statements, not a claim that the graph's unrestricted price optimization
+problem is solved by the counterexample.
 
 ## Related literature and priority
 
