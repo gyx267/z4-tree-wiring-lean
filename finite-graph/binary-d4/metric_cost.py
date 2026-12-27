@@ -192,7 +192,7 @@ def main():
     p.add_argument("--input",help="JSON n, edges, nonnegative rational weights, terminals")
     a=p.parse_args()
     if a.input:
-        x=json.load(open(a.input))
+        x=json.load(open(a.input),parse_float=Fraction)
         print(json.dumps(metric_witness(x["n"],x["edges"],x["weights"],x["terminals"]),indent=2))
     else:
         test()
