@@ -1,0 +1,3 @@
+Independent clean rebuild and strict kernel replay succeeded.
+VERIFIED modules=33 declarations=1041 theoremDeclarations=649 axioms=#[propext, Classical.choice, Quot.sound]
+Fresh .olean files: all 33 compiled, warnings as errors, trust zero. Existing verifier unchanged. Pinned Lean and Mathlib dependency locks verified; source screened. Public theorem signatures checked. The two exact-cost and cut-relaxation endpoints explicitly require ConnectedUnitWitness; this is not a project axiom. The finite graph structural premise has not been proved in this branch.
