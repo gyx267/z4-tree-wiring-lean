@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 302" width="850" height="302" role="img" aria-labelledby="title desc">
+<title id="title">The two networks used in the examples</title>
+<desc id="desc">Left, a butterfly with six edges of tariff two and three spokes of tariff one. Right, the five-vertex example with four wires of dimension two and two of dimension three. Filled vertices are physical terminals.</desc>
+<rect width="850" height="302" fill="#ffffff"/>
+<path stroke="#a6b7c7" stroke-width="1.4" d="M425 8V294"/>
+<g font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#153044" font-size="18">
+<text x="212" y="24" font-weight="bold">(a) Butterfly · tariffs</text>
+<text x="637" y="24" font-weight="bold">(b) Obstruction · dimensions</text>
+<g id="butterfly">
+<path data-edge="AU" data-value="2" stroke="#335e85" stroke-width="3" d="M212 62L96 112"/><text x="145" y="77" fill="#335e85" font-weight="bold">2</text>
+<path data-edge="AV" data-value="2" stroke="#335e85" stroke-width="3" d="M212 62L328 112"/><text x="279" y="77" fill="#335e85" font-weight="bold">2</text>
+<path data-edge="UB" data-value="2" stroke="#335e85" stroke-width="3" d="M96 112L96 217"/><text x="79" y="169.5" fill="#335e85" font-weight="bold">2</text>
+<path data-edge="VC" data-value="2" stroke="#335e85" stroke-width="3" d="M328 112L328 217"/><text x="345" y="169.5" fill="#335e85" font-weight="bold">2</text>
+<path data-edge="BX" data-value="2" stroke="#335e85" stroke-width="3" d="M96 217L212 260"/><text x="146" y="260.5" fill="#335e85" font-weight="bold">2</text>
+<path data-edge="CX" data-value="2" stroke="#335e85" stroke-width="3" d="M328 217L212 260"/><text x="278" y="260.5" fill="#335e85" font-weight="bold">2</text>
+<path data-edge="UW" data-value="1" stroke="#007269" stroke-width="3" d="M96 112L212 156"/><text x="152" y="157" fill="#007269" font-weight="bold">1</text>
+<path data-edge="VW" data-value="1" stroke="#007269" stroke-width="3" d="M328 112L212 156"/><text x="272" y="157" fill="#007269" font-weight="bold">1</text>
+<path data-edge="WX" data-value="1" stroke="#007269" stroke-width="3" d="M212 156L212 260"/><text x="228" y="214" fill="#007269" font-weight="bold">1</text>
+<circle cx="212" cy="62" r="17" stroke="#153044" stroke-width="2" fill="#153044"/><text x="212" y="68" fill="white" font-weight="bold">A</text>
+<circle cx="96" cy="112" r="17" stroke="#153044" stroke-width="2" fill="#ffffff"/><text x="96" y="118" fill="#153044" font-weight="bold">U</text>
+<circle cx="328" cy="112" r="17" stroke="#153044" stroke-width="2" fill="#ffffff"/><text x="328" y="118" fill="#153044" font-weight="bold">V</text>
+<circle cx="96" cy="217" r="17" stroke="#153044" stroke-width="2" fill="#153044"/><text x="96" y="223" fill="white" font-weight="bold">B</text>
+<circle cx="328" cy="217" r="17" stroke="#153044" stroke-width="2" fill="#153044"/><text x="328" y="223" fill="white" font-weight="bold">C</text>
+<circle cx="212" cy="260" r="17" stroke="#153044" stroke-width="2" fill="#ffffff"/><text x="212" y="266" fill="#153044" font-weight="bold">X</text>
+<circle cx="212" cy="156" r="17" stroke="#153044" stroke-width="2" fill="#ffffff"/><text x="212" y="162" fill="#153044" font-weight="bold">W</text>
+</g>
+<g id="obstruction">
+<path data-edge="AX" data-value="2" stroke="#335e85" stroke-width="3" d="M637 62L536 142"/><text x="573.5" y="95" fill="#335e85" font-weight="bold">2</text>
+<path data-edge="AY" data-value="2" stroke="#335e85" stroke-width="3" d="M637 62L738 142"/><text x="700.5" y="95" fill="#335e85" font-weight="bold">2</text>
+<path data-edge="XY" data-value="2" stroke="#335e85" stroke-width="3" d="M536 142L738 142"/><text x="637" y="131" fill="#335e85" font-weight="bold">2</text>
+<path data-edge="BC" data-value="2" stroke="#335e85" stroke-width="3" d="M536 250L738 250"/><text x="637" y="274" fill="#335e85" font-weight="bold">2</text>
+<path data-edge="XB" data-value="3" stroke="#a74618" stroke-width="5" d="M536 142L536 250"/><text x="517" y="202" fill="#a74618" font-weight="bold">3</text>
+<path data-edge="YC" data-value="3" stroke="#a74618" stroke-width="5" d="M738 142L738 250"/><text x="757" y="202" fill="#a74618" font-weight="bold">3</text>
+<circle cx="637" cy="62" r="17" stroke="#153044" stroke-width="2" fill="#153044"/><text x="637" y="68" fill="white" font-weight="bold">A</text>
+<circle cx="536" cy="142" r="17" stroke="#153044" stroke-width="2" fill="#ffffff"/><text x="536" y="148" fill="#153044" font-weight="bold">X</text>
+<circle cx="738" cy="142" r="17" stroke="#153044" stroke-width="2" fill="#ffffff"/><text x="738" y="148" fill="#153044" font-weight="bold">Y</text>
+<circle cx="536" cy="250" r="17" stroke="#153044" stroke-width="2" fill="#153044"/><text x="536" y="256" fill="white" font-weight="bold">B</text>
+<circle cx="738" cy="250" r="17" stroke="#153044" stroke-width="2" fill="#153044"/><text x="738" y="256" fill="white" font-weight="bold">C</text>
+</g>
+</g>
+</svg>

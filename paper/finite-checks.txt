@@ -1,0 +1,14 @@
+Original manuscript SHA-256 OK 09e903a76ff0333f34af30c9942671e9e3d1121f3ee5217887f3521544b51e03
+a: 39 source SHA-256 matches (86b81a0095043e3e3c10bf9feb8a5b99110ba098)
+c: 27 source SHA-256 matches (9c60fedf1e5cdf5c1dc2692fe1a6caa947af679e)
+Indicator contractions (223 -> D3, 233 -> D4, 224 -> D4): 27 + 64 + 64 entries OK
+CLVW g=5 leading triples: 4. KMZ border formula on 222, 223: 3, 4
+C bipartitions: [[6, 8, 72, 24], [6, 72, 8, 24], [9, 12, 12, 4]]
+C three-block partitions: [[18, 72, 24], [24, 24, 16], [72, 144, 24]]
+C rounded plans (4,2) and (2,4) cut minima: (4,16) each. Pointwise product OK
+All 4096 capped four-vertex inputs: {'bad assignments via 0': 48, 'bad assignments via 1': 60, 'bad assignments via 2': 12, 'binary sufficient': 2780, 'cut failure': 1222, 'triangle reduction': 94}
+Butterfly: 512 subgraphs, tree 8. Metric 15. 19683 integer plans, cut optimum 15
+Orientation 4 vertices, lane cap 2: 46656 assignments, 441/729 profiles feasible
+Orientation 5 vertices, lane cap 1: 59049 assignments, 284/1024 profiles feasible
+Proper folds of C satisfying product cuts by number of distinct marks: {1: 5, 2: 30, 3: 16}
+PASS. These finite checks do not prove the universal claims or rerun Lean.
