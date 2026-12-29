@@ -1,6 +1,6 @@
 # Two ternary bonds and one forbidden five-block image
 
-[General mathematical proof](TwoTrits.md) · [Lean scope](LeanScope.md) · [Lean log](lean-checks.txt) · [Finite log](finite-checks.txt) · [中文说明](Result.zh.md)
+[General mathematical proof](TwoTrits.md) · [Lean scope](LeanScope.md) · [Lean log](lean-checks.txt) · [Finite log](finite-checks.txt) · [Run the classifier](Decision.md) · [中文说明](Result.zh.md)
 
 For product-feasible three-terminal instances with at most two dimension-three edges, the written proof gives an exact criterion at every vertex count. Infeasibility is equivalent to the existence of the specified five-block image. The new Lean files separately establish the combinatorial reduction and the final interface contraction.
 

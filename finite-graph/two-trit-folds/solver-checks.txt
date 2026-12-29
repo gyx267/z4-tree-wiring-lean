@@ -1,0 +1,10 @@
+All critical six-vertex representatives: {'blocks': 3738, 'fold': 18}
+All critical labelings with varied edge order: {'blocks': 115641, 'fold': 540}
+9-vertex center: none of 512 complementary assignments spans twice.
+9 vertices, 12 edges: all 64 physical entries verified, one witness per letter.
+15 vertices, 21 edges: all 64 physical entries verified, one witness per letter.
+15-vertex routes, higher width, loop and unit wire checked without brute-force global cuts.
+8-vertex subdivided obstruction checked, including parallel edges.
+Residual rerouting: cancellation and two four-edge paths verified.
+480 seeded small multigraphs, literal partition comparison: {'binary': 217, 'three': 3, 'two': 260}
+PASS. Five out-of-domain inputs rejected.
