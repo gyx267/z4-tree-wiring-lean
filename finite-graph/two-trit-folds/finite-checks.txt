@@ -1,0 +1,28 @@
+All labeled width profiles (15 pairs, two trits): 167403915
+Fail a two-block cut: 8404632
+Pass two-block cuts but fail a three-block cut: 316575
+Pass all cuts and binary baseline: 158566527
+Pass all cuts but fail binary baseline: 116181
+Critical profiles with 1 bad partitions: 104526
+Critical profiles with 2 bad partitions: 5814
+Critical profiles with 3 bad partitions: 5298
+Critical profiles with 4 bad partitions: 18
+Critical profiles with 6 bad partitions: 342
+Critical profiles with 9 bad partitions: 171
+Critical profiles with 18 bad partitions: 9
+Critical profiles with 27 bad partitions: 3
+Generated (3,3,2) placements: 293544 distinct: 243900 pass: 116181
+Sorted critical file SHA-256: 84d8073de0b3a59b7e25a508f5c66242b2ad4a8445e04a06b531ecbee631c294
+Full census and critical generator agree byte for byte.
+Orbit representatives: 3756 {'fold': 18, 'pair': 3738}
+Labeled profiles: 116181 {'fold': 540, 'pair': 115641}
+Certificate TSV SHA-256: 88610a255b4cf25b9b07df114b6d1038a872c7cb76a3b4b15cbcab38f8c48917
+Exact orbit expansion equals the full census file.
+Expanded SHA-256: 84d8073de0b3a59b7e25a508f5c66242b2ad4a8445e04a06b531ecbee631c294
+Checked orbits: 3756 {'fold': 18, 'pair': 3738}
+Labeled profiles: 116181 {'fold': 540, 'pair': 115641}
+Direct five-map checks: 540864
+Negative orbits by number of valid maps: {2: 14, 4: 3, 10: 1}
+All dominated images here equal the five-vertex dimensions.
+Verified physical entries by exact integer contraction: 239232
+PASS. The finite comparison uses no numerical tensor search.
