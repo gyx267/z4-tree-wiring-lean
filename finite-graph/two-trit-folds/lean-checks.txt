@@ -1,0 +1,47 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+6caaee842e9495688c1567e78c0e68dbb96942aa
+1c0fa6abf54b13bd804fe923b01764308964938ac3e8e6dbb655d32458241543  ../../triangle-gap/Replay.lean
+72b535db7c0bc16092da7947b87fea2458b511bcf552454160f215c56552bcd5  Critical.lean
+BUILT Critical
+b1b4806d83b25dca43e3712ab03d785a88b25bb8f8fa0310d8d5bb5216a0c4cb  Frame.lean
+BUILT Frame
+'TwoTrits.raw_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+75300273d69cb32f8045306e1f4ac4e47c45d0de8ced7733f0cf148dbc5bd20b  Ports.lean
+BUILT Ports
+'TwoTrits.central' depends on axioms: [propext, Quot.sound]
+'TwoTrits.left' depends on axioms: [propext, Quot.sound]
+'TwoTrits.right' depends on axioms: [propext, Quot.sound]
+e24995eb8929db0150e24eff387f364142221793cacd154f75666995c8aa3500  Inner.lean
+BUILT Inner
+'TwoTrits.internal_triangle' depends on axioms: [propext, Quot.sound]
+5edf809227c278afb7d4946f15a8bb8633e8cfa81cc33017862123022df966d5  FiveFold.lean
+BUILT FiveFold
+'TwoTrits.fold_of_bad' depends on axioms: [propext, Quot.sound]
+'TwoTrits.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+6648c77939c5105859b6cfb56e7bd66e81a548720f521a9f9826ab846c5e015a  Table.lean
+BUILT Table
+'TwoTrits.Table.unique_rows' depends on axioms: [propext]
+'TwoTrits.Table.contract_all' depends on axioms: [propext]
+BASE imports=528; direct=#[Init, Std]; trust=0
+REPLAY Critical declarations=74 compilerSymbolsSkipped=29 identicalDuplicates=0
+REPLAY Frame declarations=48 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Ports declarations=19 compilerSymbolsSkipped=9 identicalDuplicates=0
+REPLAY Inner declarations=35 compilerSymbolsSkipped=9 identicalDuplicates=0
+REPLAY FiveFold declarations=43 compilerSymbolsSkipped=0 identicalDuplicates=0
+REPLAY Table declarations=17 compilerSymbolsSkipped=14 identicalDuplicates=0
+VERIFIED modules=6 declarations=236 theoremDeclarations=126 axioms=#[propext, Classical.choice, Quot.sound]
+TwoTrits.raw_alternative {V : Type} {g : TwoTrits.Net V} (h : TwoTrits.Cuts g) :
+  TwoTrits.BinaryCuts g ∨ ∃ d, TwoTrits.Framed g d
+TwoTrits.fold_of_bad {V : Type} {g : TwoTrits.Net V} {d : TwoTrits.Patch V} (hd : TwoTrits.Framed g d)
+  (cent : TwoTrits.Demands d 0 d.p d.q 2) {c : V → TwoTrits.R} (a : c (d.key 0) = 0) (p : c d.p = 1) (q : c d.q = 2)
+  (bad : TwoTrits.count c (TwoTrits.internal d 0) < 4) : TwoTrits.ExactFold g (TwoTrits.foldMap d c)
+TwoTrits.reduction {V : Type} {g : TwoTrits.Net V} (h : TwoTrits.Cuts g) :
+  TwoTrits.BinaryCuts g ∨ (∃ f, TwoTrits.ExactFold g f) ∨ ∃ d, TwoTrits.Constructive g d
+TwoTrits.Table.unique_rows (a b c : TwoTrits.Table.Letter) (x : TwoTrits.Table.Bit) (y z : TwoTrits.Table.Trit) :
+  TwoTrits.Table.Compatible a b c x y z ↔
+    a = b ∧ a = c ∧ x = TwoTrits.Table.r a ∧ y = TwoTrits.Table.s a ∧ z = TwoTrits.Table.t a
+TwoTrits.Table.contract_all (a b c : TwoTrits.Table.Letter) :
+  TwoTrits.Table.contraction a b c = if a = b ∧ a = c then 1 else 0
+'TwoTrits.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTrits.Table.contract_all' depends on axioms: [propext]
+PASS. Fresh project build, kernel replay and public endpoint checks.

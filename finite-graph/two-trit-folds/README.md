@@ -1,8 +1,14 @@
-# Six vertices with exactly two dimension-three edges
+# Two ternary bonds and one forbidden five-block image
+
+[General mathematical proof](TwoTrits.md) · [Lean scope](LeanScope.md) · [Lean log](lean-checks.txt) · [Finite log](finite-checks.txt) · [中文说明](Result.zh.md)
+
+For product-feasible three-terminal instances with at most two dimension-three edges, the written proof gives an exact criterion at every vertex count. Infeasibility is equivalent to the existence of the specified five-block image. The new Lean files separately establish the combinatorial reduction and the final interface contraction.
+
+## The six-vertex study
 
 An AI-developed finite study of the [five-block question](../../paper/NextQuestion.zh.md). It uses the ordinary exact-contraction model and A, B, C notation of the [pinned manuscript](https://github.com/gyx267/z4-tree-wiring-lean/blob/52078ec24923f369dac5eb1a230766bcb85e6aa2/paper/ThreeTerminalD4.revised.md). All claims of impossibility use the five-vertex theorem or the product cuts. The computation never interprets failed searches for tables as algebraic obstructions.
 
-## What was counted
+### What was counted
 
 The marked vertices are A, B, C and the helpers are X, Y, Z. There is one width on each unordered vertex pair in this order.
 
